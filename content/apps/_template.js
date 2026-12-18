@@ -73,16 +73,26 @@ export default {
   // "available", "coming-soon", "beta" or "in-development"
   status: "coming-soon",
   platforms: ["Android", "iOS"],
-  // Paste the store links once the app is live. Empty = "Coming soon" button.
+  // Once the app is live, paste its store link, or just its id:
+  //   googlePlay: "com.venzora.myapp"   (or the full play.google.com link)
+  //   appStore:   "6761335499"          (or the full apps.apple.com link)
+  // The buttons then open the store page directly (on a phone, the store
+  // app), with the visitor's own store first, and "Coming soon" goes away.
+  // Empty = "Coming soon" buttons and a "Get early access" email.
   stores: { googlePlay: "", appStore: "" },
+  // Optional: shown in "At a glance". Write "Free" only if nothing is for sale.
+  price: "",
   order: 10, // Lower numbers show first
   // Show it on the home page as one of your best apps. Every app is always
   // listed on the "All apps" page.
   featured: false,
 
   // ── App page ──────────────────────────────────────────────────────────────
+  // Start with one sentence AI assistants and search engines can quote:
+  // "<App> is a <kind of app> that helps <who> <do what> by <how>."
+  // Use the same words as the store listing.
   description: [
-    "First paragraph: what the app is and who it's for.",
+    "{app} is a … app that helps … by …",
     "Second paragraph: what makes it good.",
   ],
   features: [
@@ -90,8 +100,21 @@ export default {
     { title: "Feature two", text: "What it does, in one sentence." },
     { title: "Feature three", text: "What it does, in one sentence." },
   ],
-  // Optional phone screenshots in assets/screenshots/, e.g. ["screenshots/myapp-1.png"]
-  screenshots: [],
+  // Real screens from the app, shown as a row you can swipe on the app page.
+  // The first one also fills the phone on the home page (unless there's a
+  // demo). Put them in assets/screenshots/<slug>/: JPEG, about 640px wide.
+  // A caption says what the screen shows, in a few words.
+  screenshots: [
+    // { src: "screenshots/my-app/01.jpg", caption: "Today's plan at a glance" },
+  ],
+
+  // Questions people type into Google or ask ChatGPT, answered on the app
+  // page (and given to search engines and AI assistants). Write the question
+  // the way a person would ask it, and start the answer with a plain yes, no
+  // or fact that names the app. 5 to 7 is plenty. Only what's true.
+  faq: [
+    // { q: "Does {app} work offline?", a: "Yes. {app} keeps everything on your phone, so it works without internet." },
+  ],
 
   // ── Privacy policy ────────────────────────────────────────────────────────
   privacy: {
@@ -145,7 +168,7 @@ export default {
     analytics: false, // Does it use analytics (Firebase Analytics etc.)?
     tracking: false, // Does it track users across other companies' apps/websites?
 
-    minimumAge: 13, // 13 for most apps, 18 for dating/meetup/gambling-style apps
+    minimumAge: 13, // 13 for most apps, 18 for dating/meetup/gambling-style apps, 0 = all ages (only if it collects nothing)
 
     // Optional custom text. Leave out to use sensible defaults.
     // retention: "How long you keep data.",

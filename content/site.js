@@ -21,19 +21,22 @@ export default {
   email: "saleem.machlovi@gmail.com",
 
   // ── Home page ─────────────────────────────────────────────────────────────
-  // The kinds of apps you make. Each one becomes a coloured sticker in the big
-  // heading, linking to its apps on the "All apps" page.
-  //   name:  must match the category written in an app's file to link to it
-  //          (SpendSense says category: "Finance"). A kind with no apps yet is
-  //          shown as "in the works".
+  // The kinds of apps you make. Each kind that has at least one app becomes a
+  // coloured sticker in the big heading, linking to its apps on "All apps".
+  // A kind with no apps yet is listed under "on the way" instead, and moves
+  // into the heading by itself once you add an app with that category.
+  //   name:  must match the category written in an app's file
+  //          (SpendSense says category: "Finance").
   //   word:  how it reads in the heading.
-  //   icon:  moon, heart, coin, people, tools, book, leaf or spark.
+  //   icon:  moon, heart, coin, people, tools, book, leaf, spark, wave or game.
   //   color: the sticker's colour. Text on it turns dark or white by itself.
   categories: [
     { name: "Faith", word: "faith", icon: "moon", color: "#0E9384" },
     { name: "Health", word: "health", icon: "heart", color: "#E8475F" },
     { name: "Finance", word: "money", icon: "coin", color: "#7C5CFC" },
     { name: "Social", word: "friends", icon: "people", color: "#2563EB" },
+    { name: "Outdoors", word: "fishing trips", icon: "wave", color: "#2F8F5B" },
+    { name: "Games", word: "free time", icon: "game", color: "#D63AB8" },
     { name: "Utilities", word: "everyday tasks", icon: "tools", color: "#FFB020" },
   ],
 

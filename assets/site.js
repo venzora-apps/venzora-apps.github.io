@@ -170,19 +170,99 @@
     });
   });
 
+  // ── Store buttons: the visitor's own store first ──────────────────────────
+  // Both links work everywhere (on a phone they open the store app), this
+  // just saves an Android visitor from looking past the App Store, and back.
+  const ua = navigator.userAgent;
+  const mine = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";
+  if (mine) $$(".store-row").forEach((row) => { const b = row.querySelector(`[data-store="${mine}"]`); if (b) row.prepend(b); });
+
+  // ── Screenshots: arrow buttons for people without a trackpad ──────────────
+  $$("[data-shots]").forEach((list) => {
+    const nav = list.closest(".gallery")?.querySelector("[data-gallery-nav]");
+    if (!nav) return;
+    const [back, next] = nav.querySelectorAll("button");
+    const step = () => (list.querySelector("li")?.getBoundingClientRect().width || 240) + 24;
+    const sync = () => {
+      const max = list.scrollWidth - list.clientWidth - 2;
+      nav.hidden = max <= 0;
+      back.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft >= max;
+    };
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.disabled) return;
+      list.scrollBy({ left: Number(b.dataset.dir) * step() * (innerWidth > 900 ? 2 : 1), behavior: reduce ? "auto" : "smooth" });
+    });
+    list.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  });
+
   // ── Policies: mark the section you're reading in the Contents list ────────
+  // The section you're reading is the last one whose heading has passed a
+  // "reading line" a third of the way down the screen. Near the end of the
+  // page the last few sections can't scroll up that far, so over the last
+  // stretch the line slides down to the bottom of the screen: every section,
+  // Contact included, gets its turn.
   const links = $$(".toc a");
-  if (!links.length || !("IntersectionObserver" in window)) return;
-  const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  if (!links.length) return;
+  const toc = document.querySelector(".toc");
+  const byId = new Map(links.map((a) => [decodeURIComponent(a.getAttribute("href").slice(1)), a]));
   const sections = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
-  const visible = new Set();
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
-      const current = sections.find((s) => visible.has(s.id));
-      if (current) links.forEach((a) => a.classList.toggle("is-active", a === byId.get(current.id)));
-    },
-    { rootMargin: "0px 0px -60% 0px" }
+  if (!sections.length) return;
+  let pinned = null; // a section picked from the list stays marked until you scroll yourself
+  let current = null;
+
+  const mark = (id) => {
+    if (id === current) return;
+    current = id;
+    links.forEach((a) => {
+      const on = a === byId.get(id);
+      a.classList.toggle("is-active", on);
+      on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+    });
+    // Keep the marked entry in view inside a list that scrolls on its own.
+    const a = byId.get(id);
+    if (a && toc && toc.scrollHeight > toc.clientHeight) {
+      const top = a.offsetTop - toc.offsetTop;
+      if (top < toc.scrollTop || top + a.offsetHeight > toc.scrollTop + toc.clientHeight) {
+        toc.scrollTop = top - toc.clientHeight / 2;
+      }
+    }
+  };
+
+  const update = () => {
+    if (pinned) return mark(pinned);
+    const vh = window.innerHeight;
+    const left = document.documentElement.scrollHeight - vh - window.scrollY; // px still to scroll
+    const stretch = vh * 0.6;
+    const ease = Math.min(1, Math.max(0, 1 - left / stretch));
+    const line = vh / 3 + (vh - 24 - vh / 3) * ease;
+    let id = sections[0].id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) id = s.id;
+    mark(id);
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  };
+  const unpin = () => { if (pinned) { pinned = null; onScroll(); } };
+
+  links.forEach((a) =>
+    a.addEventListener("click", () => {
+      pinned = decodeURIComponent(a.getAttribute("href").slice(1));
+      mark(pinned);
+    })
   );
-  sections.forEach((s) => io.observe(s));
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((t) =>
+    window.addEventListener(t, (e) => { if (!(t === "pointerdown" && e.target.closest?.(".toc"))) unpin(); }, { passive: true })
+  );
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  if (location.hash && byId.has(decodeURIComponent(location.hash.slice(1)))) pinned = decodeURIComponent(location.hash.slice(1));
+  update();
 })();

@@ -30,6 +30,20 @@ for (const f of fs.readdirSync(APPS_DIR).filter((f) => f.endsWith(".js") && !f.s
 }
 apps.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.name.localeCompare(b.name));
 
+// Tidy what the app files allow to be written more than one way.
+for (const a of apps) {
+  // A screenshot is "path" or { src: "path", caption: "What it shows" }.
+  a.screenshots = (a.screenshots || []).map((s) => (typeof s === "string" ? { src: s, caption: "" } : { caption: "", ...s }));
+  // A store can be the full link, or just the Play package / App Store id.
+  const s = { ...(a.stores || {}) };
+  if (s.googlePlay && !/^https?:/.test(s.googlePlay)) s.googlePlay = `https://play.google.com/store/apps/details?id=${encodeURIComponent(s.googlePlay.trim())}`;
+  if (s.appStore && !/^https?:/.test(s.appStore)) s.appStore = `https://apps.apple.com/app/id${String(s.appStore).trim().replace(/^id/i, "")}`;
+  a.stores = s;
+  // Once a store link is in, the app is out: no more "Coming soon".
+  if ((s.googlePlay || s.appStore) && (!a.status || a.status === "coming-soon")) a.status = "available";
+  a.faq = a.faq || [];
+}
+
 site.url = String(site.url || "").replace(/\/+$/, "");
 const SITE_PATH = (() => {
   try { return new URL(site.url).pathname.replace(/\/?$/, "/"); } catch { return "/"; }
@@ -39,6 +53,8 @@ const VERSION = Date.now().toString(36);
 // ── Checks ──────────────────────────────────────────────────────────────────
 const problems = [];
 const warnings = [];
+const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "game"];
+const CAT_NAMES = (site.categories || []).map((c) => c.name);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const need = (ok, file, msg) => { if (!ok) problems.push(`${file}: ${msg}`); };
 
@@ -48,7 +64,7 @@ need(site.developer, "content/site.js", "developer (your name) is missing");
 for (const c of site.categories || []) {
   need(c.name && c.word, "content/site.js", "every category needs a name and a word");
   need(/^#[0-9a-f]{6}$/i.test(c.color || ""), "content/site.js", `category "${c.name}" needs a color like "#0E9384"`);
-  need(!c.icon || ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark"].includes(c.icon), "content/site.js", `category "${c.name}": icon must be moon, heart, coin, people, tools, book, leaf or spark`);
+  need(!c.icon || ICON_NAMES.includes(c.icon), "content/site.js", `category "${c.name}": icon must be one of ${ICON_NAMES.join(", ")}`);
 }
 need(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email || ""), "content/site.js", "email is missing or isn't a valid address");
 if (/@example\.(com|org|net)$/i.test(site.email || "")) {
@@ -66,7 +82,9 @@ for (const a of apps) {
   need(Array.isArray(a.description) && a.description.length, f, "description needs at least one paragraph");
   need(!a.accent || /^#[0-9a-f]{6}$/i.test(a.accent), f, 'accent must be a colour like "#2563EB"');
   if (a.icon) need(fs.existsSync(path.join(ASSETS, a.icon)), f, `icon not found at assets/${a.icon}`);
-  for (const s of a.screenshots || []) need(fs.existsSync(path.join(ASSETS, s)), f, `screenshot not found at assets/${s}`);
+  for (const s of a.screenshots) need(s.src && fs.existsSync(path.join(ASSETS, s.src)), f, `screenshot not found at assets/${s.src}`);
+  for (const q of a.faq) need(q && q.q && q.a, f, "every faq item needs a question (q) and an answer (a)");
+  if (a.category && CAT_NAMES.length) need(CAT_NAMES.includes(a.category), f, `category "${a.category}" isn't one of the categories in content/site.js (${CAT_NAMES.join(", ")})`);
   need(a.privacy, f, "privacy section is missing");
   need(DATE.test(p.effectiveDate || ""), f, "privacy.effectiveDate must be a date like 2026-12-18");
   if (p.lastUpdated) need(DATE.test(p.lastUpdated), f, "privacy.lastUpdated must be a date like 2026-12-18, or empty");
@@ -117,6 +135,25 @@ const initials = (name) =>
 const mailto = (subject, body = "") =>
   `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
+/** Pixel size of a PNG or JPEG, read from its header. */
+function imageSize(file) {
+  try {
+    const b = fs.readFileSync(path.join(ASSETS, file));
+    if (b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG") return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    for (let i = 2; i + 9 < b.length; ) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch {}
+  return null;
+}
+/** Structured data for search engines and AI assistants. */
+const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+/** Text without the **bold** and [link](…) marks. */
+const plain = (text, app) => fill(text, app).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
 const joinAnd = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
 
 const accentOf = (app) => app.accent || app.theme?.accent || "#15161A";
@@ -143,6 +180,7 @@ const resolveServices = (list = []) =>
   });
 
 const svg = {
+  arrow: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   globe: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
@@ -168,6 +206,9 @@ const brandMark = (size) =>
 const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const CATS = (site.categories || []).map((c) => ({ ...c, id: slugify(c.name) }));
 const appsIn = (id) => apps.filter((a) => slugify(a.category || "") === id);
+/** Kinds with at least one app. The rest are shown as "on the way". */
+const MADE = CATS.filter((c) => appsIn(c.id).length);
+const HERO_CATS = MADE.length >= 2 ? MADE : CATS;
 
 /** Dark or white text, whichever reads better on a colour. */
 const luminance = (hex) => {
@@ -186,6 +227,8 @@ const ICONS = {
   book: `<path d="M4 5.5c2.7-.9 5.4-.6 8 1.1 2.6-1.7 5.3-2 8-1.1v13c-2.7-.9-5.4-.6-8 1.1-2.6-1.7-5.3-2-8-1.1v-13ZM12 6.6v13"/>`,
   leaf: `<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14ZM5 19l7-7"/>`,
   spark: `<path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2Z"/>`,
+  wave: `<path d="M3 9.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0M3 15.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/>`,
+  game: `<rect x="2.8" y="7" width="18.4" height="11" rx="5.5"/><path d="M7.5 10.6v3.8M5.6 12.5h3.8"/><circle cx="15.6" cy="11.4" r=".6"/><circle cx="17.6" cy="13.6" r=".6"/>`,
 };
 const catIcon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.spark}</svg>`;
@@ -210,7 +253,7 @@ function stickerList(cats, base, link, start = 0, end = "") {
 }
 
 // ── Page shell ──────────────────────────────────────────────────────────────
-function page({ title, description, base, urlPath, body, accent, image }) {
+function page({ title, description, base, urlPath, body, accent, image, jsonld }) {
   const home = base || "./";
   const canonical = site.url + "/" + urlPath;
   const clean = apps.length && apps.every((a) => !a.privacy.ads && !a.privacy.tracking);
@@ -233,7 +276,7 @@ ${image ? `<meta property="og:image" content="${esc(site.url + "/assets/" + imag
 <link rel="preload" href="${base}assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/styles.css?v=${VERSION}">
 <script src="${base}assets/site.js?v=${VERSION}" defer></script>
-</head>
+${jsonld ? ldScript(jsonld) + "\n" : ""}</head>
 <body${accent ? ` style="--accent:${accent}"` : ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -394,7 +437,8 @@ const SCREENS = {
 
 function phoneScreen(app, base) {
   if (SCREENS[app.demo?.type]) return SCREENS[app.demo.type](app);
-  if ((app.screenshots || []).length) return `<img class="scr-shot" src="${base}assets/${esc(app.screenshots[0])}" alt="${esc(app.name)} screenshot">`;
+  const first = app.screenshots[0];
+  if (first) return `<img class="scr-shot" src="${base}assets/${esc(first.src)}" alt="${esc(first.caption ? `${app.name}: ${first.caption}` : `${app.name} screenshot`)}">`;
   return `<div class="scr scr--splash">${appIcon(app, base, 96)}<p>${esc(app.name)}</p></div>`;
 }
 
@@ -451,7 +495,7 @@ function appSection(app, base, i, { headingLevel = 2, isPage = false } = {}) {
 /** Only claims that are true for every app. "never" items are struck out. */
 function promises() {
   const out = [];
-  if (apps.every((a) => !a.privacy.ads)) out.push(["never", "Ads", `Not in ${joinAnd(apps.map((a) => a.name))}. Not ever.`]);
+  if (apps.every((a) => !a.privacy.ads)) out.push(["never", "Ads", apps.length <= 2 ? `Not in ${joinAnd(apps.map((a) => a.name))}. Not ever.` : `Not in any of our ${apps.length} apps. Not ever.`]);
   if (apps.every((a) => !a.privacy.tracking)) out.push(["never", "Tracking", "Nothing follows you around other apps or websites."]);
   out.push(["never", "Data sales", "Your data isn't for sale, to anyone, at any price."]);
   out.push(["always", "Delete anytime", "Remove your data whenever you like, free of charge."]);
@@ -545,13 +589,13 @@ const breakAtSign = (email) => esc(email).replace("@", "@<wbr>");
 /** The headline, with each kind of app as a sticker in place of {categories}. */
 function heroTitle(base) {
   const text = fill(site.headline || "Apps for {categories}.");
-  if (!text.includes("{categories}") || !CATS.length) return words(text.replace("{categories}", "everyday life"));
+  if (!text.includes("{categories}") || !HERO_CATS.length) return words(text.replace("{categories}", "everyday life"));
   const [before, after = ""] = text.split("{categories}");
   const n = before.trim().split(/\s+/).filter(Boolean).length;
-  return `${words(before)} ${stickerList(CATS, base, true, n, esc(after))}`;
+  return `${words(before)} ${stickerList(HERO_CATS, base, true, n, esc(after))}`;
 }
 /** The headline as plain words, for the page title. */
-const plainHeadline = () => fill(site.headline || "").replace("{categories}", joinAnd(CATS.map((c) => c.word)));
+const plainHeadline = () => fill(site.headline || "").replace("{categories}", joinAnd(HERO_CATS.map((c) => c.word)));
 
 const featuredApps = () => (apps.some((a) => a.featured) ? apps.filter((a) => a.featured) : apps);
 
@@ -587,7 +631,7 @@ function homePage() {
   <div class="wrap featured-head">
     <h2 class="sec-title" id="featured-title">Featured apps</h2>
     <a class="btn btn--line" href="apps/">See all apps</a>
-  </div>${featuredApps().map((a, i) => appSection(a, base, i, { headingLevel: 3 })).join("")}
+  </div>${featuredApps().map((a, i) => appSection(a, base, i, { headingLevel: 3 })).join("")}${moreApps(base)}
 </section>
 
 <section class="trust" id="privacy" aria-labelledby="privacy-title">
@@ -641,7 +685,81 @@ function homePage() {
     base,
     urlPath: "",
     body,
+    jsonld: siteLd(),
   });
+}
+
+/** The apps that aren't featured, as small cards under the featured ones. */
+function moreApps(base) {
+  const shown = featuredApps();
+  const rest = apps.filter((a) => !shown.includes(a));
+  if (!rest.length) return "";
+  return `
+  <div class="wrap more-apps">
+    <h3 class="more-title">More from ${esc(site.brand)}</h3>
+    <ul class="more-grid">${rest
+      .map(
+        (a) => `<li style="${appStyle(a)}"><a class="more-card" href="${base}${a.slug}/">${appIcon(a, base, 64, `icon-${a.slug}`)}<span><strong style="view-transition-name:name-${a.slug}">${esc(a.name)}</strong><span class="more-pitch">${esc(a.pitch || a.tagline)}</span><small>${metaHtml(a)}</small></span></a></li>`
+      )
+      .join("")}</ul>
+  </div>`;
+}
+
+// ── Structured data (schema.org JSON-LD) ────────────────────────────────────
+// No ratings or reviews: only facts the pages already state.
+const ORG = () => ({
+  "@type": "Organization",
+  "@id": `${site.url}/#org`,
+  name: site.brand,
+  url: `${site.url}/`,
+  logo: `${site.url}/assets/favicon.svg`,
+  email: site.email,
+  founder: { "@type": "Person", name: site.developer },
+});
+function siteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORG(),
+      { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.brand, url: `${site.url}/`, publisher: { "@id": `${site.url}/#org` }, description: plain(site.intro) },
+      {
+        "@type": "ItemList",
+        name: `Apps by ${site.brand}`,
+        itemListElement: apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}/${a.slug}/`, name: a.name })),
+      },
+    ],
+  };
+}
+const SCHEMA_CATEGORY = { faith: "LifestyleApplication", health: "HealthApplication", finance: "FinanceApplication", social: "SocialNetworkingApplication", outdoors: "SportsApplication", games: "GameApplication", utilities: "UtilitiesApplication" };
+function appLd(app) {
+  const url = `${site.url}/${app.slug}/`;
+  const node = {
+    "@type": "MobileApplication",
+    "@id": `${url}#app`,
+    name: app.name,
+    url,
+    description: plain(app.description[0], app),
+    applicationCategory: app.schemaCategory || SCHEMA_CATEGORY[slugify(app.category || "")] || "UtilitiesApplication",
+    operatingSystem: joinAnd(app.platforms || []),
+    publisher: { "@id": `${site.url}/#org` },
+    author: { "@id": `${site.url}/#org` },
+  };
+  if (app.icon) node.image = `${site.url}/assets/${app.icon}`;
+  if (app.screenshots.length) node.screenshot = app.screenshots.map((s) => `${site.url}/assets/${s.src}`);
+  if (/^free\b/i.test(app.price || "")) node.offers = { "@type": "Offer", price: "0", priceCurrency: "USD" };
+  const stores = [app.stores.googlePlay, app.stores.appStore].filter(Boolean);
+  if (stores.length) { node.installUrl = stores[0]; node.sameAs = stores; }
+  if ((app.features || []).length) node.featureList = app.features.map((f) => plain(f.title, app));
+  const graph = [ORG(), node];
+  if (app.faq.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      about: { "@id": `${url}#app` },
+      mainEntity: app.faq.map((f) => ({ "@type": "Question", name: plain(f.q, app), acceptedAnswer: { "@type": "Answer", text: plain(f.a, app) } })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 // ── All apps ────────────────────────────────────────────────────────────────
@@ -749,7 +867,7 @@ function storeButtons(app) {
   const plats = app.platforms || [];
   const btn = (url, small, big, icon) =>
     url
-      ? `<a class="store" href="${esc(url)}" target="_blank" rel="noopener">${icon}<span><small>${small}</small>${big}</span></a>`
+      ? `<a class="store" href="${esc(url)}" data-store="${big === "Google Play" ? "android" : big === "App Store" ? "ios" : "web"}" target="_blank" rel="noopener">${icon}<span><small>${small}</small>${big}</span></a>`
       : `<span class="store store--soon">${icon}<span><small>Coming soon to</small>${big}</span></span>`;
   const out = [];
   if (plats.includes("Android") || s.googlePlay) out.push(btn(s.googlePlay, "Get it on", "Google Play", svg.play));
@@ -780,21 +898,64 @@ function appPage(app) {
 </section>`
     : "";
 
-  const shots = (app.screenshots || []).length
+  const shots = app.screenshots.length
     ? `
-<section class="block" aria-label="Screenshots">
-  <div class="shots">${app.screenshots.map((s, i) => `<img src="${base}assets/${esc(s)}" alt="${esc(app.name)} screenshot ${i + 1}" loading="lazy">`).join("")}</div>
+<section class="block gallery" aria-labelledby="shots-title">
+  <div class="wrap gallery-head">
+    <h2 class="sec-title" id="shots-title">Inside the app</h2>
+    <div class="gallery-nav" data-gallery-nav hidden>
+      <button type="button" class="gallery-btn gallery-btn--back" data-dir="-1" aria-label="Previous screenshots">${svg.arrow}</button>
+      <button type="button" class="gallery-btn" data-dir="1" aria-label="Next screenshots">${svg.arrow}</button>
+    </div>
+  </div>
+  <ul class="shots" data-shots tabindex="0" aria-label="${esc(app.name)} screenshots">${app.screenshots
+    .map((s, i) => {
+      const size = imageSize(s.src);
+      const alt = s.caption ? `${app.name}: ${s.caption}` : `${app.name} screenshot ${i + 1}`;
+      return `<li><figure><img src="${base}assets/${esc(s.src)}"${size ? ` width="${size.w}" height="${size.h}"` : ""} alt="${esc(alt)}" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure></li>`;
+    })
+    .join("")}
+  </ul>
+</section>`
+    : "";
+
+  // Plain facts, in one place, for people skimming and for AI assistants.
+  const glance = [
+    ["Kind of app", app.category],
+    ["Works on", joinAnd((app.platforms || []).map((x) => (x === "iOS" ? "iPhone" : x)))],
+    ["Price", app.price],
+    ["Account", p.account?.required ? "Needed" : "Not needed"],
+    ["Ads", p.ads ? "Yes" : "None"],
+    ["Made by", site.brand],
+    ["Status", app.stores.googlePlay || app.stores.appStore ? `On ${joinAnd([app.stores.googlePlay && "Google Play", app.stores.appStore && "the App Store"].filter(Boolean))}` : STATUS[app.status]],
+  ].filter(([, v]) => v);
+
+  const faq = app.faq.length
+    ? `
+<section class="faq faq--app" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2 class="sec-title" id="faq-title">Questions people ask</h2>
+      <p>Not here? <a href="${esc(mailto(`${app.name} question`))}">Email me</a> and I'll answer it myself.</p>
+    </div>
+    <div class="faq-list">${app.faq.map((f) => `<details><summary>${md(f.q, app)}</summary><div><p>${md(f.a, app)}</p></div></details>`).join("")}</div>
+  </div>
 </section>`
     : "";
 
   const body = `${appSection(app, base, 0, { headingLevel: 1, isPage: true })}
-${rest.length ? `
-<section class="wrap block about" aria-label="About ${esc(app.name)}">
-  ${rest.map((d) => `<p>${md(d, app)}</p>`).join("")}
-</section>` : ""}
+${shots}
+<section class="wrap block about-wrap" aria-labelledby="about-title">
+  <h2 class="vh" id="about-title">About ${esc(app.name)}</h2>
+  <div class="about">${rest.map((d) => `<p>${md(d, app)}</p>`).join("")}</div>
+  <aside class="glance" aria-labelledby="glance-title">
+    <h3 id="glance-title">At a glance</h3>
+    ${factsList(glance)}
+  </aside>
+</section>
 ${how}
 ${features}
-${shots}
+${faq}
 <section class="wrap block" id="privacy-summary" aria-labelledby="privacy-title">
   <div class="privacy-block" style="--accent:${accentOf(app)}">
     <div>
@@ -822,6 +983,7 @@ ${shots}
     body,
     accent: accentOf(app),
     image: app.icon,
+    jsonld: appLd(app),
   });
 }
 
@@ -1023,7 +1185,9 @@ function policySections(app) {
   add(
     "children",
     "Children’s privacy",
-    age >= 18
+    age === 0
+      ? `<p>${N} is suitable for all ages. It doesn’t collect personal information from anyone, children under 13 included${local ? ": everything it saves stays on your device" : ""}. If you have a question about a child’s use of ${N}, contact ${mail}.</p>`
+      : age >= 18
       ? `<p>You must be at least 18 years old to use ${N}. We don’t knowingly collect information from anyone under 18. If you believe someone under 18 has an account, contact ${mail} and we’ll remove it.</p>`
       : `<p>${N} is not directed at children under ${age}, and we don’t knowingly collect personal information from them.${
           local ? "" : ` If you believe a child has given us personal information, contact ${mail} and we’ll delete it.`
@@ -1200,7 +1364,51 @@ write(
     .map((u) => `  <url><loc>${esc(site.url + "/" + u)}</loc></url>`)
     .join("\n")}\n</urlset>\n`
 );
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+// Every crawler is welcome, including the ones AI assistants use to find and
+// cite pages (ChatGPT, Claude, Perplexity, Gemini, Apple, Bing).
+const AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot"];
+write("robots.txt", `User-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}`).join("\n")}\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+
+// llms.txt: a plain-text summary of the site for AI assistants (llmstxt.org).
+const llms = [
+  `# ${site.brand}`,
+  "",
+  `> ${plain(site.intro)}`,
+  "",
+  `${site.brand} is run by ${site.developer}, an independent developer. Contact: ${site.email}. Every app has its own page and its own privacy policy.`,
+  "",
+  "## Apps",
+  "",
+  ...apps.map((a) => `- [${a.name}](${site.url}/${a.slug}/): ${plain(a.description[0], a)}`),
+  "",
+  "## Privacy policies",
+  "",
+  ...apps.map((a) => `- [${a.name} privacy policy](${site.url}/${a.slug}/privacy/): ${plain(a.privacy.summary || "", a)}`),
+  "",
+  ...apps.flatMap((a) => {
+    const facts = [
+      a.category && `Kind of app: ${a.category}`,
+      a.platforms?.length && `Works on: ${joinAnd(a.platforms.map((x) => (x === "iOS" ? "iPhone" : x)))}`,
+      a.price && `Price: ${a.price}`,
+      `Account: ${a.privacy.account?.required ? "needed" : "not needed"}`,
+      `Ads: ${a.privacy.ads ? "yes" : "none"}`,
+      a.stores.googlePlay ? `Google Play: ${a.stores.googlePlay}` : "",
+      a.stores.appStore ? `App Store: ${a.stores.appStore}` : "",
+      !(a.stores.googlePlay || a.stores.appStore) ? `Status: ${STATUS[a.status] || "Coming soon"}` : "",
+    ].filter(Boolean);
+    return [
+      `## ${a.name}`,
+      "",
+      ...a.description.map((d) => plain(d, a)),
+      "",
+      ...facts.map((f) => `- ${f}`),
+      ...(a.features || []).map((f) => `- ${plain(f.title, a)}: ${plain(f.text, a)}`),
+      "",
+      ...(a.faq.length ? ["### Questions people ask", "", ...a.faq.flatMap((f) => [`**${plain(f.q, a)}**`, plain(f.a, a), ""])] : []),
+    ];
+  }),
+].join("\n");
+write("llms.txt", llms.replace(/\n{3,}/g, "\n\n").trim() + "\n");
 
 // ── Report ──────────────────────────────────────────────────────────────────
 console.log(`\n✔ Built ${urls.length} pages into docs/\n`);

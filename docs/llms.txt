@@ -1,0 +1,200 @@
+# Venzora
+
+> Venzora makes small, focused apps for Android and iPhone. Each one does one job well, keeps your data private, and is looked after by the person who built it.
+
+Venzora is run by Saleem Ishaq, an independent developer. Contact: saleem.machlovi@gmail.com. Every app has its own page and its own privacy policy.
+
+## Apps
+
+- [Quran Widget](https://venzora-apps.github.io/quran-widget/): Quran Widget is a Quran and prayer-times app that helps Muslims keep the Quran, duas and prayer times in front of them every day by putting a verse, the next prayer and a daily dua on the home screen, and by keeping the whole Quran, its recitation and a tasbeeh counter one tap away.
+- [TideBite](https://venzora-apps.github.io/tidebite/): TideBite is a fishing forecast app that helps anglers choose when to go fishing by scoring every hour from 0 to 100 for their fish and their spot, using the moon, light, air pressure, wind, tide, water temperature and rain.
+- [Retro Arcade: Snake & Blocks](https://venzora-apps.github.io/retro-arcade/): Retro Arcade: Snake & Blocks is a retro handheld game app that helps you pass a few spare minutes by putting six classic games on one screen: Blocks, Snake, Merge, Shooter, Racing and Breaker, all playable offline.
+- [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
+- [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
+
+## Privacy policies
+
+- [Quran Widget privacy policy](https://venzora-apps.github.io/quran-widget/privacy/): Quran Widget has no account, no ads, no analytics and no tracking. What you save stays on your phone, and your location is never sent to us. The app only goes online to download Quran text, recitation audio and place search results.
+- [TideBite privacy policy](https://venzora-apps.github.io/tidebite/privacy/): TideBite has no account, no ads, no analytics and no tracking. Your spots, catches, photos and settings stay on your phone. To make a forecast, the app sends your spot's coordinates, rounded to about 10 metres, to free public weather and tide services. We never receive them.
+- [Retro Arcade: Snake & Blocks privacy policy](https://venzora-apps.github.io/retro-arcade/privacy/): Retro Arcade: Snake & Blocks works entirely offline. Your settings and high scores are saved only on your device. We never receive them, so we can't see, sell or share them. There are no accounts, no ads, no analytics and no tracking.
+- [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your income, goals and purchases, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
+- [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
+
+## Quran Widget
+
+Quran Widget is a Quran and prayer-times app that helps Muslims keep the Quran, duas and prayer times in front of them every day by putting a verse, the next prayer and a daily dua on the home screen, and by keeping the whole Quran, its recitation and a tasbeeh counter one tap away.
+The whole Quran is built in: 114 surahs in Uthmani Arabic, with the Pickthall English translation and transliteration, ready to read offline from the first launch. Eight more translations (English, Turkish, Urdu, Indonesian and Malay) download the first time you choose one. You can listen to four reciters verse by verse, and download surahs to listen without internet.
+Prayer times and the Qibla direction are worked out on your phone from your city. Reminders and prayer alerts are scheduled by your phone too. There is no account to make, no ads, and nothing is collected about you.
+
+- Kind of app: Faith
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Home screen widgets: Verse of the moment, prayer times, a daily dua, continue reading, and your reading streak. Iftar and Sahur times too.
+- The whole Quran: 114 surahs in Uthmani Arabic with English and transliteration, built into the app so it opens offline.
+- Nine translations: Four in English, two in Turkish, and Urdu, Indonesian and Malay. All but Pickthall download on first use.
+- Recitation: Listen to four reciters verse by verse, hear the meaning after each verse, and download surahs for offline listening.
+- Verses by topic: A full-screen feed of verses, duas, hadith and reflections across 20 topics, from patience to hope.
+- Prayer times and Qibla: Prayer times for your city with a countdown and the Hijri date, a choice of calculation methods, and a Qibla compass.
+- Duas and remembrance: Duas from Hisn al-Muslim, daily duas, 40 Hadith Qudsi, the 99 Names of Allah and a tasbeeh counter.
+- Reminders: Choose how many verses or duas you'd like each day and between which hours. Everything is scheduled on your phone.
+- Themes and sharing: 24 themes, Night and Dawn looks, six accent colours, and verse images you can save or share.
+- Six languages: The app is available in English, Turkish, Arabic, Urdu, Indonesian and Malay.
+
+### Questions people ask
+
+**Is there a Quran widget for the home screen?**
+Yes. Quran Widget has home screen widgets for a verse that changes every couple of hours, the next prayer time, a daily dua, your place in the Quran and your reading streak. It runs on Android and iPhone.
+
+**Does Quran Widget work offline?**
+Yes, for reading. The whole Quran in Arabic, with Pickthall's English translation and transliteration, is built into Quran Widget, so it opens without internet. Other translations download the first time you choose one, and recitation streams unless you download the surah first.
+
+**Can I listen to Quran recitation in Quran Widget?**
+Yes. Quran Widget plays four reciters verse by verse: Mishary Alafasy, Abdurrahman As-Sudais, Mahmoud Al-Husary and Saud Al-Shuraim. You can download surahs to listen without internet, and hear a spoken translation after each verse.
+
+**Does Quran Widget show prayer times?**
+Yes. Quran Widget shows the next prayer with a countdown and today's times for your city, and can alert you for each prayer you choose. The times are calculated on your phone. You can pick your city by hand or let your phone find it.
+
+**Does Quran Widget need an account or collect my data?**
+No. Quran Widget has no account, no ads and no analytics, and the developer collects no data. What you save stays on your phone. A few requests, such as downloading a translation or audio, go to third-party servers, which can see your internet address.
+
+**Is Quran Widget free?**
+Yes. Quran Widget has no ads, no subscription and no in-app purchases.
+
+**Which languages does Quran Widget support?**
+The app is available in English, Turkish, Arabic, Urdu, Indonesian and Malay, with Quran translations in English, Turkish, Urdu, Indonesian and Malay.
+
+## TideBite
+
+TideBite is a fishing forecast app that helps anglers choose when to go fishing by scoring every hour from 0 to 100 for their fish and their spot, using the moon, light, air pressure, wind, tide, water temperature and rain.
+You pick your fish and your place. TideBite picks out up to three bite windows a day, shows a 30-day fishing calendar, and draws the day's tides as a wave. Tap Why on any day and you can see every check, its weight and its reason, so nothing is hidden.
+Each screen is painted like a Japanese ink print, with a red sun that holds the score. You can log your catches with a photo and notes, and a new personal best is printed like a traditional fish print.
+There is no account, no ads and no tracking. Your spots, catches and photos stay on your phone. TideBite is a forecast of conditions, not a promise of fish, and it is not for navigation.
+
+- Kind of app: Outdoors
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Hourly bite score: Every hour is scored 0 to 100 for your fish and your spot, rated Poor, Fair, Good, Great or Excellent.
+- Bite windows: Up to three a day. The best one still ahead of you is the headline on Today.
+- Every score explained: Why shows each check, its weight and its reason in plain words.
+- 14 fish, sea and lake: Redfish, speckled trout, snook, largemouth bass, walleye, rainbow trout and more, or any fish.
+- 30-day fishing calendar: Every day rated, with the four main moon phases and the best days ahead marked.
+- Solunar and moon times: Major and minor periods, moon phase, sunrise and sunset, worked out on your phone for any date.
+- Tide times: High and low tides drawn as a wave. NOAA tide stations in the US; estimated from a sea-level model elsewhere.
+- Weather and warnings: Wind, pressure, rain, waves and sea temperature up to 16 days ahead, plus official National Weather Service warnings for US spots.
+- Catch log: Record length, weight, bait, a photo and a note. See which conditions your fish were caught in.
+- Widgets and bite alerts: Today's score on your home screen, and an optional notification the evening before a great day.
+- Works offline: Forecasts are saved on your phone, so they are still there with no signal.
+- New to fishing?: A short guide and a glossary explain solunar, slack tide and more. English and Spanish.
+
+### Questions people ask
+
+**Is there an app that tells me when to go fishing?**
+TideBite is a fishing forecast app that scores every hour from 0 to 100 for the fish you choose and the spot you fish, and picks out the best times of the day. It has no account, no ads and no purchases.
+
+**Is there a fishing app that uses the moon and tides to predict fish bites?**
+Yes. TideBite combines solunar periods, moon phase, light, air pressure, wind, tide, water temperature and rain into one hourly score. It shows each of these checks and why it helped or hurt the bite.
+
+**Is there a solunar calendar app for fishing that also shows tide times?**
+Yes. TideBite has a 30-day fishing calendar with the main moon phases marked, solunar periods, and tide times drawn as a wave. In the US, tides come from NOAA tide stations.
+
+**Can I use a fishing forecast app if I have never fished before?**
+Yes. TideBite asks if you have fished before and, if not, shows a short guide. A glossary called Fishing words explains terms such as solunar and slack tide, and Why explains every score in plain words.
+
+**Does TideBite work without a signal on the water?**
+Yes, after the first download. TideBite saves your forecast, tides and catch log on your phone, so you can open them offline. It refreshes when you are back online.
+
+**Does a fishing forecast app need my account or track my location?**
+No. TideBite has no account, no ads, no analytics and no tracking. It asks for your location only when you tap Use my location, and it works without it if you search for a place or drop a pin instead.
+
+**Does TideBite warn me about storms and dangerous wind?**
+Yes. In a thunderstorm or dangerous wind, the hour's score is held down and is never shown as a time to go. For US spots it also shows official National Weather Service warnings. It is not for navigation, so always check official forecasts before you go out.
+
+## Retro Arcade: Snake & Blocks
+
+Retro Arcade: Snake & Blocks is a retro handheld game app that helps you pass a few spare minutes by putting six classic games on one screen: Blocks, Snake, Merge, Shooter, Racing and Breaker, all playable offline.
+Every game runs on the same 10x20 screen and moves one cell at a time, the way old LCD handhelds did. The screen is drawn like a segment LCD, with the faint unlit digits behind the lit ones, on a moulded shell with chunky round buttons that print what a press does.
+It works without an internet connection, with no ads, no account and no in-app purchases. Your scores and settings stay on your device, and About, then Reset All Data, erases them.
+
+- Kind of app: Games
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Six games: Blocks, Snake, Merge, Shooter, Racing and Breaker, each on the same 10x20 screen.
+- Blocks: Seven pieces, wall-kick rotation, a fair 7-bag randomiser, a next-piece preview, an optional landing preview and hard drop.
+- Snake: The edges wrap around, so the only thing you can run into is yourself. A bonus dot follows every fifth pellet.
+- Merge: A 2048-style sliding number puzzle on a 5x10 board, with three undos a game.
+- Shooter, Racing and Breaker: Fill the gaps in a falling wall, dodge traffic across two lanes with three lives, or break bricks across six layouts with three balls.
+- Plays offline: No internet connection is needed to play, so it works on a flight or anywhere without wifi.
+- Seven shells: Neon, green, red, blue, violet, see-through clear, and a high-contrast dark shell.
+- D-pad or swipes: Use either control scheme in every game, and hide the printed button labels in Options if you like.
+- Your own scores: Your 20 highest scores for each game, kept on your device. Share a picture of a finished game through your device's share menu.
+- Accessibility: Screen-reader labels on every button, a Reduced Motion setting, and text that grows with your device's font size.
+
+### Questions people ask
+
+**Is there a classic snake game with no ads?**
+Yes. Retro Arcade: Snake & Blocks includes a classic Snake game with edges that wrap around, and the app shows no ads at all. It also has no account and no in-app purchases.
+
+**Can I play retro block games offline?**
+Yes. Retro Arcade: Snake & Blocks plays fully offline, so its falling-block game, Blocks, works on a flight, on a commute or anywhere without wifi.
+
+**Is there a handheld-style game app with several old-school games in one?**
+Yes. Retro Arcade: Snake & Blocks puts six games on one handheld-style screen: Blocks, Snake, Merge, Shooter, Racing and Breaker. Every game uses the same 10x20 LCD-style grid.
+
+**Is there an offline number merge puzzle like 2048?**
+Yes. The Merge game in Retro Arcade: Snake & Blocks is a 2048-style sliding puzzle on a 5x10 board. Matching numbers double, you get three undos per game, and it needs no internet.
+
+**Does Retro Arcade: Snake & Blocks collect my data?**
+No. The app has no account, no ads, no analytics and no tracking. It makes no network requests, and your scores and settings are saved only on your device.
+
+**Can I play with swipes instead of buttons?**
+Yes. Retro Arcade: Snake & Blocks lets you play every game with either the on-screen D-pad or with swipes, and you can switch in Options.
+
+**Is there a retro car dodging game or block breaker without wifi?**
+Yes. Retro Arcade: Snake & Blocks includes Racing, a two-lane traffic-dodging game with three lives, and Breaker, which has six brick layouts and three balls. Both work offline.
+
+## SpendSense
+
+SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
+It's a calm way to pause before you buy, with no guilt and no spreadsheets. Set a savings goal, log the purchases you decide to skip, and watch your progress add up.
+Everything stays on your phone. There's no cloud account, no ads and no tracking.
+
+- Kind of app: Finance
+- Works on: Android and iPhone
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Price → hours: Converts any price into hours of work, based on your salary or hourly rate.
+- 10-year projection: Shows what a skipped purchase could grow into if you saved or invested it instead.
+- Savings goals: Pick something you're saving for and see how close each decision brings you.
+- 100-day envelope challenge: Open one envelope a day and watch your savings vault grow.
+- Milestones: Celebrate your progress as better habits stick.
+- Home-screen widget: Keep your goal in sight without opening the app.
+
+## JoinDo
+
+JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
+Safety comes first. Every member verifies their identity with their CNIC before joining. Hosts approve who comes along, and every profile shows a Trust Score built from punctuality, ratings and completed activities.
+Women can make their activities visible to women only, and anyone can report or block another user at any time.
+
+- Kind of app: Social
+- Works on: Android and iPhone
+- Account: needed
+- Ads: none
+- Status: Coming soon
+- Verified members: Everyone confirms their identity with their CNIC when they sign up.
+- Activity feed: Browse what's happening nearby and filter by category, distance, time and who can join.
+- Host an activity: Pick a time, drop a pin on the map, set the group size and choose who can join.
+- Join requests: Hosts approve or decline each request, so you always know who's coming.
+- Trust Score: A 0–100 score from punctuality, peer ratings and completed activities.
+- Group chat: Every activity has its own chat, open only to approved participants.
+- Women-only activities: Women can make an activity visible only to other women.
+- Report & block: Report a user or incident in a few taps, and block anyone you don't want to see.

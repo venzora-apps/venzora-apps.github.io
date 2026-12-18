@@ -42,12 +42,29 @@ You need [Node.js](https://nodejs.org) 18 or newer. There's nothing to install: 
 | The working demo inside the phone | `demo` (and its colours, `ui`) in `content/apps/<app>.js` |
 | The cards floating beside the phone | `showcase` in `content/apps/<app>.js` |
 | The "How it works" steps on an app's page | `howItWorks` in `content/apps/<app>.js` |
+| Screenshots (the swipeable row on an app's page, and the phone on the home page) | `screenshots` in `content/apps/<app>.js`, images in `assets/screenshots/<app>/` |
+| "Questions people ask" on an app's page | `faq` in `content/apps/<app>.js` |
+| Store buttons, once an app is live | `stores` in `content/apps/<app>.js`: paste the link, or just the Play package name / App Store id |
 | Third-party services (Firebase, AdMob…) | `content/services.js` |
 | Colours, fonts, layout | `assets/styles.css` |
 
 After any change, run `npm run build` (or `npm run preview`), then commit and push. **Don't edit `docs/` by hand**: it's regenerated on every build.
 
 When you change a privacy policy, set `lastUpdated` in that app's file to today's date.
+
+## Being found by Google, ChatGPT and other AI assistants
+
+The build does the technical part for you on every page:
+
+- `robots.txt` welcomes search engines and the crawlers AI assistants use (ChatGPT, Claude, Perplexity, Gemini, Apple, Bing).
+- `llms.txt` is a plain-text summary of every app, its facts and its questions, for AI assistants.
+- Each app page carries structured data (schema.org `MobileApplication` and `FAQPage`) built from the same facts as the page. No ratings are ever added unless they're real.
+
+The words are your part. They matter most:
+
+- Start each app's `description` with "*App* is a *kind of app* that helps *who* *do what* by *how*." Use the same wording in the Play Store and App Store listings.
+- Fill `faq` with the questions people really ask ("Is there a … app that …?", "Does … work offline?"), each answered with a plain yes, no or fact that names the app.
+- Once, after publishing: add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (ChatGPT search leans on Bing), and submit `sitemap.xml` in both. Put each app's page in the store listing's website field.
 
 ## Keep it accurate
 
