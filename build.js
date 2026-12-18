@@ -319,25 +319,33 @@ ${writeDialog()}
 function writeDialog() {
   if (!site.contactForm) return "";
   const close = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Laid out like a short email (To, From, About, then the message), so it's
+  // clear where the words go and who reads them.
   return `<dialog class="write" id="write" aria-labelledby="write-title" data-endpoint="${esc(site.contactForm)}" data-email="${esc(site.email)}" data-brand="${esc(site.brand)}">
   <button class="write-close" type="button" data-close aria-label="Close">${close}</button>
   <form class="write-form" novalidate>
-    <p class="write-topic" data-topic-line hidden></p>
     <h2 id="write-title">Write to me</h2>
     <p class="write-lede">I read every message myself. ${esc(site.replyTime || "")}</p>
-    <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"><small>So I can reply. It's used for nothing else.</small></label>
-    <label class="field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+    <div class="compose">
+      <p class="compose-row"><span class="compose-key">To</span><span class="compose-to">${esc(site.email)}</span></p>
+      <label class="compose-row"><span class="compose-key">From</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="Your email, so I can reply" aria-describedby="write-note"></label>
+      <label class="compose-row"><span class="compose-key">About</span><input type="text" name="about" maxlength="120" autocomplete="off" placeholder="Optional"></label>
+      <label class="compose-body"><span class="vh">Your message</span><textarea name="message" rows="6" maxlength="5000" required placeholder="Your message"></textarea></label>
+    </div>
     <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-    <p class="write-status" role="status" aria-live="polite"></p>
-    <p class="write-actions"><button class="btn btn--solid" type="submit" data-send>Send message</button></p>
-    <p class="write-alt">Prefer your own email? Use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(site.email)}" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:${esc(site.email)}">your email app</a>.</p>
-    <p class="write-note">Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
+    <p class="write-status" role="alert"></p>
+    <div class="write-actions">
+      <button class="btn btn--solid" type="submit" data-send>Send message</button>
+      <p class="write-alt">or use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(site.email)}" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:${esc(site.email)}">your email app</a></p>
+    </div>
+    <p class="write-note" id="write-note">Your email is only used to reply to you. Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
   </form>
   <div class="write-done" hidden>
-    <p class="write-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <h2 tabindex="-1">Thanks, it's on its way.</h2>
+    <p class="write-state" data-state="sending" role="status"><span class="write-state-icon" aria-hidden="true">${tick}</span><span data-state-text>Sending…</span></p>
+    <h2 tabindex="-1">Thanks for writing.</h2>
     <p>I'll reply to <strong data-sent-to></strong>. ${esc(site.replyTime || "")}</p>
-    <p class="write-actions"><button class="btn btn--line" type="button" data-close>Close</button></p>
+    <p class="write-done-actions"><button class="btn btn--line" type="button" data-close>Close</button></p>
   </div>
 </dialog>`;
 }

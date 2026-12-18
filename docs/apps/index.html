@@ -15,8 +15,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=mxsxs1y0">
-<script src="../assets/site.js?v=mxsxs1y0" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=mxsyb67b">
+<script src="../assets/site.js?v=mxsyb67b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -143,22 +143,27 @@
 <dialog class="write" id="write" aria-labelledby="write-title" data-endpoint="https://formsubmit.co/ajax/saleem.machlovi@gmail.com" data-email="saleem.machlovi@gmail.com" data-brand="Venzora">
   <button class="write-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <form class="write-form" novalidate>
-    <p class="write-topic" data-topic-line hidden></p>
     <h2 id="write-title">Write to me</h2>
     <p class="write-lede">I read every message myself. I usually reply within a couple of days.</p>
-    <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"><small>So I can reply. It's used for nothing else.</small></label>
-    <label class="field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+    <div class="compose">
+      <p class="compose-row"><span class="compose-key">To</span><span class="compose-to">saleem.machlovi@gmail.com</span></p>
+      <label class="compose-row"><span class="compose-key">From</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="Your email, so I can reply" aria-describedby="write-note"></label>
+      <label class="compose-row"><span class="compose-key">About</span><input type="text" name="about" maxlength="120" autocomplete="off" placeholder="Optional"></label>
+      <label class="compose-body"><span class="vh">Your message</span><textarea name="message" rows="6" maxlength="5000" required placeholder="Your message"></textarea></label>
+    </div>
     <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-    <p class="write-status" role="status" aria-live="polite"></p>
-    <p class="write-actions"><button class="btn btn--solid" type="submit" data-send>Send message</button></p>
-    <p class="write-alt">Prefer your own email? Use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saleem.machlovi%40gmail.com" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:saleem.machlovi@gmail.com">your email app</a>.</p>
-    <p class="write-note">Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
+    <p class="write-status" role="alert"></p>
+    <div class="write-actions">
+      <button class="btn btn--solid" type="submit" data-send>Send message</button>
+      <p class="write-alt">or use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saleem.machlovi%40gmail.com" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:saleem.machlovi@gmail.com">your email app</a></p>
+    </div>
+    <p class="write-note" id="write-note">Your email is only used to reply to you. Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
   </form>
   <div class="write-done" hidden>
-    <p class="write-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <h2 tabindex="-1">Thanks, it's on its way.</h2>
+    <p class="write-state" data-state="sending" role="status"><span class="write-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-state-text>Sending…</span></p>
+    <h2 tabindex="-1">Thanks for writing.</h2>
     <p>I'll reply to <strong data-sent-to></strong>. I usually reply within a couple of days.</p>
-    <p class="write-actions"><button class="btn btn--line" type="button" data-close>Close</button></p>
+    <p class="write-done-actions"><button class="btn btn--line" type="button" data-close>Close</button></p>
   </div>
 </dialog>
 <footer class="site-footer">

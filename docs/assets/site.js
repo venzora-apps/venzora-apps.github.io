@@ -172,21 +172,26 @@
 
   // ── "Write to me": links marked data-contact open a small message box ─────
   // The message goes to the inbox through the form service in site.js
-  // (contactForm). If sending fails, the message stays in the box and the
-  // Gmail and email-app links carry it over.
+  // (contactForm). Pressing Send thanks the visitor straight away and shows
+  // "Sending…" until the service confirms, so nobody waits on a frozen button.
+  // If sending fails, the message comes back into the box (reopening it if it
+  // was closed) and the Gmail and email-app links carry it over.
   const dlg = document.getElementById("write");
   if (dlg && typeof dlg.showModal === "function") {
     const form = dlg.querySelector("form");
     const done = dlg.querySelector(".write-done");
     const status = dlg.querySelector(".write-status");
-    const topicLine = dlg.querySelector("[data-topic-line]");
+    const state = dlg.querySelector("[data-state]");
+    const stateText = dlg.querySelector("[data-state-text]");
     const send = dlg.querySelector("[data-send]");
     const gmail = dlg.querySelector("[data-gmail]");
     const mailtoLink = dlg.querySelector("[data-mailto]");
     const { endpoint, email: to, brand } = dlg.dataset;
     const enc = encodeURIComponent;
-    let topic = "";
-    const subject = () => (topic ? `${topic} (${brand} website)` : `Message from the ${brand} website`);
+    const subject = () => {
+      const about = form.about.value.trim();
+      return about ? `${about} (${brand} website)` : `Message from the ${brand} website`;
+    };
     const syncLinks = () => {
       const body = form.message.value;
       gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject())}&body=${enc(body)}`;
@@ -198,17 +203,39 @@
       status.textContent = "";
       status.classList.remove("is-error");
     };
+    const words = {
+      sending: "Sending…",
+      slow: "Still sending. The mail service is slow right now; you can close this and it will keep going.",
+      sent: "Sent",
+    };
+    const setState = (k) => {
+      state.dataset.state = k === "slow" ? "sending" : k;
+      stateText.textContent = words[k];
+    };
+    // Open the connection to the form service while the visitor types, so
+    // Send has one less step to wait for.
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      const l = document.createElement("link");
+      l.rel = "preconnect";
+      l.href = new URL(endpoint).origin;
+      l.crossOrigin = "anonymous";
+      document.head.append(l);
+    };
 
     document.addEventListener("click", (e) => {
       const link = e.target.closest("[data-contact]");
       if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      topic = link.dataset.topic || "";
-      topicLine.textContent = topic;
-      topicLine.hidden = !topic;
-      if (link.dataset.message && !form.message.value.trim()) form.message.value = link.dataset.message;
+      const topic = link.dataset.topic || "";
+      const draft = form.message.value.trim();
+      if (topic || !draft) form.about.value = topic;
+      if (link.dataset.message && !draft) form.message.value = link.dataset.message;
       showForm();
       syncLinks();
+      warm();
       dlg.showModal();
       (form.email.value ? form.message : form.email).focus();
     });
@@ -222,50 +249,53 @@
       if (!inside) dlg.close();
     });
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const from = form.email.value.trim();
-      const finish = () => {
-        dlg.querySelector("[data-sent-to]").textContent = from;
-        form.reset();
-        form.hidden = true;
-        done.hidden = false;
-        done.querySelector("h2").focus();
-      };
-      if (form._honey.value) return finish(); // a bot filled the hidden field
-      send.disabled = true;
-      send.textContent = "Sending…";
-      status.textContent = "";
-      status.classList.remove("is-error");
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            email: from,
-            message: form.message.value.trim(),
-            about: topic || "General",
-            page: location.href,
-            _subject: subject(),
-            _replyto: from,
-            _template: "table",
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        // Before the form is activated, FormSubmit holds the message and
-        // delivers it after activation: that counts as sent.
-        const ok = res.ok && (String(data.success) === "true" || /activat/i.test(String(data.message || "")));
-        if (!ok) throw new Error(String(data.message || res.status));
-        finish();
-      } catch {
-        status.textContent = "That didn't send. Your message is still here: try again, or send it from Gmail or your email app below.";
-        status.classList.add("is-error");
-        syncLinks();
-      } finally {
-        send.disabled = false;
-        send.textContent = "Send message";
-      }
+      const sent = { email: form.email.value.trim(), about: form.about.value.trim(), message: form.message.value.trim() };
+      const subj = subject();
+      const bot = Boolean(form._honey.value); // a bot filled the hidden field
+      dlg.querySelector("[data-sent-to]").textContent = sent.email;
+      setState(bot ? "sent" : "sending");
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      done.querySelector("h2").focus();
+      if (bot) return;
+      const slow = setTimeout(() => setState("slow"), 8000);
+      // Plain form data, not JSON: the browser can send it without asking the
+      // service for permission first, which saves a round trip. keepalive lets
+      // it finish even if the visitor closes the box or leaves the page.
+      const body = new URLSearchParams({
+        email: sent.email,
+        message: sent.message,
+        about: sent.about || "General",
+        page: location.href,
+        _subject: subj,
+        _replyto: sent.email,
+        _template: "table",
+      });
+      fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true })
+        .then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          // Before the form is activated, FormSubmit holds the message and
+          // delivers it after activation: that counts as sent.
+          const ok = res.ok && (String(data.success) === "true" || /activat/i.test(String(data.message || "")));
+          if (!ok) throw new Error(String(data.message || res.status));
+          setState("sent");
+        })
+        .catch(() => {
+          form.email.value = sent.email;
+          form.about.value = sent.about;
+          form.message.value = sent.message;
+          showForm();
+          status.textContent = "That didn't send. Your message is back in the box: try again, or send it from Gmail or your email app.";
+          status.classList.add("is-error");
+          syncLinks();
+          if (!dlg.open) dlg.showModal();
+          send.focus();
+        })
+        .finally(() => clearTimeout(slow));
     });
   }
 
