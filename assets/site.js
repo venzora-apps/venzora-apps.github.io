@@ -170,6 +170,105 @@
     });
   });
 
+  // ── "Write to me": links marked data-contact open a small message box ─────
+  // The message goes to the inbox through the form service in site.js
+  // (contactForm). If sending fails, the message stays in the box and the
+  // Gmail and email-app links carry it over.
+  const dlg = document.getElementById("write");
+  if (dlg && typeof dlg.showModal === "function") {
+    const form = dlg.querySelector("form");
+    const done = dlg.querySelector(".write-done");
+    const status = dlg.querySelector(".write-status");
+    const topicLine = dlg.querySelector("[data-topic-line]");
+    const send = dlg.querySelector("[data-send]");
+    const gmail = dlg.querySelector("[data-gmail]");
+    const mailtoLink = dlg.querySelector("[data-mailto]");
+    const { endpoint, email: to, brand } = dlg.dataset;
+    const enc = encodeURIComponent;
+    let topic = "";
+    const subject = () => (topic ? `${topic} (${brand} website)` : `Message from the ${brand} website`);
+    const syncLinks = () => {
+      const body = form.message.value;
+      gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject())}&body=${enc(body)}`;
+      mailtoLink.href = `mailto:${to}?subject=${enc(subject())}&body=${enc(body)}`;
+    };
+    const showForm = () => {
+      form.hidden = false;
+      done.hidden = true;
+      status.textContent = "";
+      status.classList.remove("is-error");
+    };
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-contact]");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      topic = link.dataset.topic || "";
+      topicLine.textContent = topic;
+      topicLine.hidden = !topic;
+      if (link.dataset.message && !form.message.value.trim()) form.message.value = link.dataset.message;
+      showForm();
+      syncLinks();
+      dlg.showModal();
+      (form.email.value ? form.message : form.email).focus();
+    });
+    form.addEventListener("input", syncLinks);
+    dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+    // A click on the dimmed page around the box closes it.
+    dlg.addEventListener("click", (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const from = form.email.value.trim();
+      const finish = () => {
+        dlg.querySelector("[data-sent-to]").textContent = from;
+        form.reset();
+        form.hidden = true;
+        done.hidden = false;
+        done.querySelector("h2").focus();
+      };
+      if (form._honey.value) return finish(); // a bot filled the hidden field
+      send.disabled = true;
+      send.textContent = "Sending…";
+      status.textContent = "";
+      status.classList.remove("is-error");
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email: from,
+            message: form.message.value.trim(),
+            about: topic || "General",
+            page: location.href,
+            _subject: subject(),
+            _replyto: from,
+            _template: "table",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        // Before the form is activated, FormSubmit holds the message and
+        // delivers it after activation: that counts as sent.
+        const ok = res.ok && (String(data.success) === "true" || /activat/i.test(String(data.message || "")));
+        if (!ok) throw new Error(String(data.message || res.status));
+        finish();
+      } catch {
+        status.textContent = "That didn't send. Your message is still here: try again, or send it from Gmail or your email app below.";
+        status.classList.add("is-error");
+        syncLinks();
+      } finally {
+        send.disabled = false;
+        send.textContent = "Send message";
+      }
+    });
+  }
+
   // ── Store buttons: the visitor's own store first ──────────────────────────
   // Both links work everywhere (on a phone they open the store app), this
   // just saves an Android visitor from looking past the App Store, and back.

@@ -20,6 +20,15 @@ export default {
   // Every privacy policy and support button uses this.
   email: "saleem.machlovi@gmail.com",
 
+  // The "Write to me" box. Clicking your email address or Contact opens a
+  // small form; messages arrive in your inbox through FormSubmit (free, no
+  // account: formsubmit.co). The first message sends you an "Activate Form"
+  // email: click it once. FormSubmit then emails you a random string; put it
+  // in place of your address at the end of this link so the address isn't in
+  // the form. Set it to "" to turn the box off: email links then open the
+  // visitor's own email app instead.
+  contactForm: "https://formsubmit.co/ajax/saleem.machlovi@gmail.com",
+
   // ── Home page ─────────────────────────────────────────────────────────────
   // The kinds of apps you make. Each kind that has at least one app becomes a
   // coloured sticker in the big heading, linking to its apps on "All apps".

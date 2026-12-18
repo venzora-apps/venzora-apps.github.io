@@ -67,6 +67,7 @@ for (const c of site.categories || []) {
   need(!c.icon || ICON_NAMES.includes(c.icon), "content/site.js", `category "${c.name}": icon must be one of ${ICON_NAMES.join(", ")}`);
 }
 need(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email || ""), "content/site.js", "email is missing or isn't a valid address");
+need(!site.contactForm || /^https:\/\/\S+$/.test(site.contactForm), "content/site.js", 'contactForm must be a link starting with https://, or "" to turn the box off');
 if (/@example\.(com|org|net)$/i.test(site.email || "")) {
   warnings.push(`content/site.js: email is still the placeholder "${site.email}". Put your real address in before you publish.`);
 }
@@ -285,13 +286,14 @@ ${jsonld ? ldScript(jsonld) + "\n" : ""}</head>
     <nav class="site-nav" aria-label="Main">
       <a href="${base}apps/">All apps</a>
       <a href="${home}#privacy">Privacy</a>
-      <a class="nav-cta" href="${home}#contact">Contact</a>
+      <a class="nav-cta" href="${home}#contact" data-contact>Contact</a>
     </nav>
   </div>
 </header>
 <main id="main">
 ${body}
 </main>
+${writeDialog()}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
@@ -313,6 +315,33 @@ ${body}
 
 // ── Pieces shared by the pages ──────────────────────────────────────────────
 
+/** The "Write to me" box. Opened by links marked data-contact (see site.js). */
+function writeDialog() {
+  if (!site.contactForm) return "";
+  const close = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  return `<dialog class="write" id="write" aria-labelledby="write-title" data-endpoint="${esc(site.contactForm)}" data-email="${esc(site.email)}" data-brand="${esc(site.brand)}">
+  <button class="write-close" type="button" data-close aria-label="Close">${close}</button>
+  <form class="write-form" novalidate>
+    <p class="write-topic" data-topic-line hidden></p>
+    <h2 id="write-title">Write to me</h2>
+    <p class="write-lede">I read every message myself. ${esc(site.replyTime || "")}</p>
+    <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"><small>So I can reply. It's used for nothing else.</small></label>
+    <label class="field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+    <p class="write-status" role="status" aria-live="polite"></p>
+    <p class="write-actions"><button class="btn btn--solid" type="submit" data-send>Send message</button></p>
+    <p class="write-alt">Prefer your own email? Use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(site.email)}" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:${esc(site.email)}">your email app</a>.</p>
+    <p class="write-note">Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
+  </form>
+  <div class="write-done" hidden>
+    <p class="write-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <h2 tabindex="-1">Thanks, it's on its way.</h2>
+    <p>I'll reply to <strong data-sent-to></strong>. ${esc(site.replyTime || "")}</p>
+    <p class="write-actions"><button class="btn btn--line" type="button" data-close>Close</button></p>
+  </div>
+</dialog>`;
+}
+
 /** Splits a heading into words so they can rise in one after another. */
 const words = (text) =>
   esc(text)
@@ -331,7 +360,8 @@ function primaryCta(app) {
   if (s.googlePlay || s.appStore || s.web) return storeButtons(app);
   const first = String(site.developer).trim().split(/\s+/)[0];
   const body = `Hi ${first},\n\nI'd like to try ${app.name} before it launches.\nMy phone: Android / iPhone (delete one)\n\nThanks!`;
-  return `<a class="btn btn--solid magnetic" href="${esc(mailto(`Early access: ${app.name}`, body))}">Get early access</a>`;
+  const note = `I'd like to try ${app.name} before it launches. My phone is an Android / iPhone (delete one).`;
+  return `<a class="btn btn--solid magnetic" href="${esc(mailto(`Early access: ${app.name}`, body))}" data-contact data-topic="${esc(`Early access: ${app.name}`)}" data-message="${esc(note)}">Get early access</a>`;
 }
 
 // The app's own colours, for the screens drawn in HTML (app.ui).
@@ -665,7 +695,7 @@ function homePage() {
   <div class="wrap faq-grid">
     <div class="faq-side">
       <h2 class="sec-title" id="faq-title">Questions</h2>
-      <p>Not here? <a href="mailto:${esc(site.email)}">Email me</a> and I'll answer it myself.</p>
+      <p>Not here? <a href="mailto:${esc(site.email)}" data-contact>Email me</a> and I'll answer it myself.</p>
     </div>
     <div class="faq-list">${faqItems().map(([q, a]) => `<details><summary>${esc(q)}</summary><div><p>${a}</p></div></details>`).join("")}</div>
   </div>
@@ -674,7 +704,7 @@ function homePage() {
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title">Questions, ideas or a bug to report?</h2>
-    <a class="big-mail magnetic" href="mailto:${esc(site.email)}">${breakAtSign(site.email)}</a>
+    <a class="big-mail magnetic" href="mailto:${esc(site.email)}" data-contact>${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
   </div>
 </section>`;
@@ -808,7 +838,7 @@ function appsPage() {
     <div class="works-inner">
       <h2 class="sec-title" id="works-title">In the works</h2>
       <p class="works-line">Apps for your ${stickerList(coming, base, false)} are on the way.</p>
-      <p class="actions"><a class="btn btn--solid magnetic" href="${esc(mailto(`Tell me about new ${site.brand} apps`, `Hi ${first},\n\nPlease let me know when your next app is out. I'm most interested in: ${joinAnd(coming.map((c) => c.word))} (delete any you don't want).\n\nThanks!`))}">Tell me when they're out</a></p>
+      <p class="actions"><a class="btn btn--solid magnetic" data-contact data-topic="New apps" data-message="${esc(`Please let me know when your next app is out. I'm most interested in: ${joinAnd(coming.map((c) => c.word))}.`)}" href="${esc(mailto(`Tell me about new ${site.brand} apps`, `Hi ${first},\n\nPlease let me know when your next app is out. I'm most interested in: ${joinAnd(coming.map((c) => c.word))} (delete any you don't want).\n\nThanks!`))}">Tell me when they're out</a></p>
     </div>
   </div>
 </section>`
@@ -832,7 +862,7 @@ ${works}
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title">Got an idea for an app?</h2>
-    <a class="big-mail magnetic" href="mailto:${esc(site.email)}">${breakAtSign(site.email)}</a>
+    <a class="big-mail magnetic" href="mailto:${esc(site.email)}" data-contact>${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
   </div>
 </section>`;
@@ -936,7 +966,7 @@ function appPage(app) {
   <div class="wrap faq-grid">
     <div class="faq-side">
       <h2 class="sec-title" id="faq-title">Questions people ask</h2>
-      <p>Not here? <a href="${esc(mailto(`${app.name} question`))}">Email me</a> and I'll answer it myself.</p>
+      <p>Not here? <a href="${esc(mailto(`${app.name} question`))}" data-contact data-topic="${esc(`Question about ${app.name}`)}">Email me</a> and I'll answer it myself.</p>
     </div>
     <div class="faq-list">${app.faq.map((f) => `<details><summary>${md(f.q, app)}</summary><div><p>${md(f.a, app)}</p></div></details>`).join("")}</div>
   </div>
@@ -970,7 +1000,7 @@ ${faq}
 <section class="contact contact--app" id="support" aria-labelledby="support-title">
   <div class="wrap">
     <h2 id="support-title">Questions, bugs or ideas for ${esc(app.name)}?</h2>
-    <a class="big-mail magnetic" href="${esc(mailto(`${app.name} support`))}">${breakAtSign(site.email)}</a>
+    <a class="big-mail magnetic" href="${esc(mailto(`${app.name} support`))}" data-contact data-topic="${esc(`${app.name} support`)}">${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
   </div>
 </section>`;
