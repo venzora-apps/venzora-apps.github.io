@@ -632,7 +632,7 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 .tstep.is-done .tstep-n > span { opacity: 0; }
 .tstep.is-done .tstep-n svg { opacity: 1; }
 .tstep.is-next .tcard-do > .btn { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
-.tarrow { display: block; width: 60px; height: 84px; margin: 10px 0 10px clamp(12px, calc(2.6vw - 8px), 20px); overflow: visible; }
+.tarrow { display: block; width: 60px; height: 84px; margin: 10px auto; overflow: visible; }
 .tarrow path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
 @media (max-width: 600px) {
   .tcard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "mock" "do"; }
@@ -874,6 +874,15 @@ a.tmock:active { scale: 0.98; }
     .tarrow path + path { animation-range: entry 80% cover 25%; }
   }
 
+  /* Tester steps: the button of the step to do next gives a little wiggle
+     every few seconds until it's clicked, while the pointer in that card's
+     picture taps its button. A finished step's tick pops in. */
+  .is-nudge { animation: nudge 2.8s ease-in-out calc(1.2s + var(--nudge-delay, 0ms)) infinite; }
+  .is-nudge:hover, .is-nudge:focus-visible { animation: none; }
+  .tstep.is-next .tm-pointer { animation: tap 2.8s ease-in-out 1.2s infinite; }
+  .tstep.is-next .tm-btn { animation: press 2.8s ease-in-out 1.2s infinite; }
+  .just-done .tstep-n svg, .tapps .just-done .tapp-done { animation: done-pop 0.5s var(--ease-out); }
+
   /* FAQ answers open smoothly where the browser supports it. */
   @supports (interpolate-size: allow-keywords) {
     :root { interpolate-size: allow-keywords; }
@@ -885,6 +894,21 @@ a.tmock:active { scale: 0.98; }
 @keyframes pop { from { opacity: 0; scale: 0.3; rotate: 0deg; } }
 @keyframes wiggle { 30% { rotate: -16deg; } 60% { rotate: 10deg; } }
 @keyframes draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes nudge {
+  0%, 28%, 100% { rotate: 0deg; translate: 0 0; }
+  4% { rotate: -4deg; translate: 0 -3px; }
+  10% { rotate: 3.5deg; translate: 0 -3px; }
+  16% { rotate: -2.5deg; translate: 0 -1px; }
+  22% { rotate: 1.5deg; translate: 0 0; }
+}
+@keyframes tap {
+  0%, 30%, 100% { translate: 0 0; scale: 1; }
+  7% { translate: -3px -4px; scale: 1; }
+  11% { translate: -3px -4px; scale: 0.8; }
+  16% { translate: -3px -4px; scale: 1; }
+}
+@keyframes press { 0%, 9%, 17%, 100% { scale: 1; } 12% { scale: 0.93; } }
+@keyframes done-pop { from { scale: 0.3; } 60% { scale: 1.15; } to { scale: 1; } }
 @keyframes turn { from { rotate: -18deg; } to { rotate: 2deg; } }
 @keyframes drift { from { translate: 0 var(--drift); } to { translate: 0 calc(var(--drift) * -1); } }
 

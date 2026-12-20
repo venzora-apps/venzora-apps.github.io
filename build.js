@@ -1004,7 +1004,7 @@ const groupCard = () =>
     title: "Join the testers group",
     text: "Press <strong>Join group</strong>. Use the Google account that's on your phone.",
     tip: testApps().length > 1 ? `You only do this once, for every ${esc(site.brand)} app.` : "",
-    action: stepLink(site.testers.group, "Open the group", "group"),
+    action: stepLink(site.testers.group, "Open the group", "group", "btn btn--line is-nudge"),
     mock: mockGroup(),
   });
 const TRY_AGAIN = "Says you can't join? Wait a few minutes after joining the group, then reload the page.";

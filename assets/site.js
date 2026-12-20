@@ -314,18 +314,43 @@
   const stepLists = $$("[data-test-steps]");
   if (stepLists.length) {
     const store = (k, v) => { try { return v ? localStorage.setItem("test:" + k, v) : localStorage.getItem("test:" + k); } catch { return null; } };
-    const sync = () => {
-      $$("[data-step-state]").forEach((el) =>
-        el.classList.toggle("is-done", el.dataset.stepState.split(/\s+/).some((k) => store(k) === "1"))
-      );
-      stepLists.forEach((list) => {
-        let found = false;
-        [...list.children].filter((li) => li.matches(".tstep")).forEach((li) => {
-          const done = li.classList.contains("is-done");
-          li.classList.toggle("is-next", !done && !found);
-          if (!done) found = true;
+    const isDone = (k) => store(k) === "1";
+    let ready = false; // the first pass only sets things up: nothing "just" got done
+    // The button(s) to press next wiggle (.is-nudge). In a card with one row per
+    // app (/test/), that's every app still to do in it; for installing, only
+    // the apps the visitor has become a tester of.
+    const nudge = (card) => {
+      const one = card.querySelector(":scope > .tcard > .tcard-do > a[data-step]");
+      if (one) return one.classList.add("is-nudge");
+      $$(".tapps li", card)
+        .filter((row) => !row.classList.contains("is-done"))
+        .filter((row) => !/-install$/.test(row.dataset.stepState) || isDone(row.dataset.stepState.replace(/-install$/, "-tester")))
+        .forEach((row, i) => {
+          const link = row.querySelector("a[data-step]");
+          link.style.setProperty("--nudge-delay", i * 150 + "ms");
+          link.classList.add("is-nudge");
         });
+    };
+    const sync = () => {
+      $$("[data-step-state]").forEach((el) => {
+        const done = el.dataset.stepState.split(/\s+/).some(isDone);
+        if (ready && done && !el.classList.contains("is-done")) {
+          el.classList.add("just-done");
+          setTimeout(() => el.classList.remove("just-done"), 700);
+        }
+        el.classList.toggle("is-done", done);
       });
+      $$(".is-nudge").forEach((el) => el.classList.remove("is-nudge"));
+      stepLists.forEach((list) => {
+        let next = null;
+        [...list.children].filter((li) => li.matches(".tstep")).forEach((li) => {
+          const isNext = !next && !li.classList.contains("is-done");
+          li.classList.toggle("is-next", isNext);
+          if (isNext) next = li;
+        });
+        if (next) nudge(next);
+      });
+      ready = true;
     };
     document.addEventListener("click", (e) => {
       const link = e.target.closest("a[data-step]");
