@@ -942,32 +942,72 @@ function storeButtons(app) {
 // ── Testers ─────────────────────────────────────────────────────────────────
 // While an app is in closed testing on Google Play, people get it in three
 // steps: join the testers group (once, for every app), become a tester of the
-// app, and install it. Each step's link opens in a new tab and ticks the step
-// off when the visitor comes back (assets/site.js).
+// app, and install it. Each step is a card with a small picture of the page
+// its link opens, and a drawn arrow leads to the next card. Opening a step's
+// link ticks it off (assets/site.js).
 const testApps = () => apps.filter((a) => a.test);
 
 const stepLink = (url, label, key, cls = "btn btn--line") =>
   `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener" data-step="${esc(key)}">${label}</a>`;
-const playBadge = (url, key) =>
-  `<a class="store" href="${esc(url)}" target="_blank" rel="noopener" data-step="${esc(key)}">${svg.play}<span><small>Get it on</small>Google Play</span></a>`;
+const playBadge = (url, key, small = false) =>
+  `<a class="store${small ? " store--sm" : ""}" href="${esc(url)}" target="_blank" rel="noopener" data-step="${esc(key)}">${svg.play}<span><small>Get it on</small>Google Play</span></a>`;
 
-/** One numbered step: what to do, and the link that does it. */
-const testStep = (n, key, title, text, action = "", extra = "") => `
+/** The group's name, from its link (…/g/venzora-app-testers). */
+const groupName = () => decodeURIComponent(String(site.testers.group).replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || "testers");
+
+/** A hand-drawn arrow from one card down to the next. */
+const ARROW = `<svg class="tarrow" viewBox="0 0 60 84" aria-hidden="true" focusable="false"><path pathLength="1" d="M29 5c-8 13 9 25 1 40s6 19 1 33"/><path pathLength="1" d="M17 63l14 16 12-17"/></svg>`;
+
+// Small pictures of the page each link opens, with the button to press.
+const POINTER = `<svg class="tm-pointer" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v15.2l4.1-3.6 2.9 6.6 3-1.3-2.9-6.5 5.4-.3Z" fill="#fff" stroke="#1b1838" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+// A picture with a link opens the same page as its step's button, so tapping
+// the button in the picture works too (it's hidden from screen readers and Tab).
+const mockFrame = (url, inner, go) => {
+  const tag = go ? "a" : "div";
+  const attrs = go ? ` href="${esc(go.url)}" target="_blank" rel="noopener" tabindex="-1" data-step="${esc(go.key)}"` : "";
+  return `
+          <${tag} class="tmock"${attrs} aria-hidden="true"><p class="tm-url"><span>${url}</span></p><div class="tm-body">${inner}</div></${tag}>`;
+};
+/** The app's icon and name, or (for all apps at once) the brand mark and a blank line. */
+const mockApp = (app, base) =>
+  app
+    ? `<p class="tm-app">${appIcon(app, base, 40)}<span><b>${esc(app.name)}</b><small>${esc(site.brand)}</small></span></p>`
+    : `<p class="tm-app">${brandMark(40)}<span><i class="tm-bar"></i><small>${esc(site.brand)}</small></span></p>`;
+const mockGroup = () =>
+  mockFrame(
+    "groups.google.com",
+    `<p class="tm-app"><span class="tm-avatar">${esc(groupName()[0].toUpperCase())}</span><span><b>${esc(groupName())}</b><small>Google Group</small></span></p><p class="tm-btn tm-btn--blue">Join group${POINTER}</p>`,
+    { url: site.testers.group, key: "group" }
+  );
+const mockOptIn = (app, base) =>
+  mockFrame("play.google.com", `${mockApp(app, base)}<p class="tm-btn tm-btn--green">Become a tester${POINTER}</p>`, app && { url: app.test.optIn, key: `${app.slug}-tester` });
+const mockInstall = (app, base) =>
+  mockFrame("Google Play", `${mockApp(app, base)}<p class="tm-btn tm-btn--green tm-btn--wide">Install${POINTER}</p>`, app && { url: app.test.install, key: `${app.slug}-install` });
+
+/** One step as a card: number, what to do, the link that does it, and a picture of the page it opens. */
+const testCard = ({ n, key, title, text, tip = "", action, mock, last = false }) => `
       <li class="tstep${n === 1 ? " is-next" : ""}"${key ? ` data-step-state="${esc(key)}"` : ""}>
-        <span class="tstep-n" aria-hidden="true"><span>${n}</span>${svg.tick}</span>
-        <div class="tstep-copy"><h3>${title}</h3><p>${text}</p></div>${action ? `
-        <div class="tstep-do">${action}</div>` : ""}${extra}
+        <div class="tcard">
+          <div class="tcard-copy">
+            <div class="tcard-head"><span class="tstep-n" aria-hidden="true"><span>${n}</span>${svg.tick}</span><h3>${title}</h3></div>
+            <p>${text}</p>${tip ? `
+            <p class="tcard-tip">${tip}</p>` : ""}
+          </div>
+          <div class="tcard-do">${action}</div>${mock}
+        </div>${last ? "" : ARROW}
       </li>`;
 
-const groupStep = () =>
-  testStep(
-    1,
-    "group",
-    "Join the testers group",
-    `Press <strong>Join group</strong> on the page that opens. Sign in with the Google account your phone's Play Store uses.${testApps().length > 1 ? ` You only do this once, for every ${esc(site.brand)} app.` : ""}`,
-    stepLink(site.testers.group, "Open the group", "group")
-  );
-const TRY_AGAIN = "If it says you can't join yet, wait a few minutes after joining the group, then reload the page.";
+const groupCard = () =>
+  testCard({
+    n: 1,
+    key: "group",
+    title: "Join the testers group",
+    text: "Press <strong>Join group</strong>. Use the Google account that's on your phone.",
+    tip: testApps().length > 1 ? `You only do this once, for every ${esc(site.brand)} app.` : "",
+    action: stepLink(site.testers.group, "Open the group", "group"),
+    mock: mockGroup(),
+  });
+const TRY_AGAIN = "Says you can't join? Wait a few minutes after joining the group, then reload the page.";
 
 /** "On iPhone? …" for apps that aren't on the App Store yet. */
 function iphoneLine(list) {
@@ -995,24 +1035,29 @@ function testSection(app, base) {
   if (!app.test) return "";
   return `
 <section class="wrap block test" id="test" aria-labelledby="test-title" style="${appStyle(app)}">
+  ${CRAYON}
   <div class="test-side">
     <h2 class="sec-title" id="test-title">Get ${esc(app.name)} on Android now</h2>
-    <p class="sec-lede">${esc(app.name)} is being tested on Google Play before it goes public. Anyone with an Android phone can join, free, in three steps.</p>
+    <p class="sec-lede">${esc(app.name)} is in testing on Google Play. Get it free in three steps.</p>
   </div>
   <div class="test-main">
-    <ol class="tsteps" data-test-steps>${groupStep()}${testStep(
-      2,
-      `${app.slug}-tester`,
-      "Become a tester",
-      `Press <strong>Become a tester</strong> on the page that opens. ${TRY_AGAIN}`,
-      stepLink(app.test.optIn, "Open the test page", `${app.slug}-tester`)
-    )}${testStep(
-      3,
-      `${app.slug}-install`,
-      "Install it from Google Play",
-      "Press <strong>Install</strong>, like any other app. New versions arrive as normal updates.",
-      playBadge(app.test.install, `${app.slug}-install`)
-    )}
+    <ol class="tflow" data-test-steps>${groupCard()}${testCard({
+      n: 2,
+      key: `${app.slug}-tester`,
+      title: "Become a tester",
+      text: "Press <strong>Become a tester</strong>.",
+      tip: TRY_AGAIN,
+      action: stepLink(app.test.optIn, "Open the test page", `${app.slug}-tester`),
+      mock: mockOptIn(app, base),
+    })}${testCard({
+      n: 3,
+      key: `${app.slug}-install`,
+      title: "Install it",
+      text: "Press <strong>Install</strong> on Google Play. Updates come by themselves.",
+      action: playBadge(app.test.install, `${app.slug}-install`),
+      mock: mockInstall(app, base),
+      last: true,
+    })}
     </ol>${testAsk([app], base, app)}
   </div>
 </section>`;
@@ -1024,19 +1069,15 @@ function testPage() {
   const list = testApps();
   const one = list.length === 1;
   const names = joinAnd(list.map((a) => a.name));
-  const rows = list
-    .map(
-      (a) => `
-          <li class="test-app" style="${appStyle(a)}" data-test-steps>
-            <a class="test-app-id" href="${base}${a.slug}/">${appIcon(a, base, 64, `icon-${a.slug}`)}<span><strong style="view-transition-name:name-${a.slug}">${esc(a.name)}</strong><small>${esc(a.pitch || a.tagline)}</small></span></a>
-            <div class="test-app-do">
-              <span class="test-act is-next" data-step-state="${a.slug}-tester">${stepLink(a.test.optIn, `${svg.tick}<span>Become a tester</span>`, `${a.slug}-tester`, "btn btn--line")}</span>
-              <span class="test-act" data-step-state="${a.slug}-install">${playBadge(a.test.install, `${a.slug}-install`)}</span>
-            </div>
-          </li>`
-    )
-    .join("");
-
+  /** One row per app inside a card: its icon and name, a tick once done, and the step's link. */
+  const rows = (kind, link) => `
+            <ul class="tapps">${list
+              .map(
+                (a) => `
+              <li style="${appStyle(a)}" data-step-state="${a.slug}-${kind}"><a class="tapp-id" href="${base}${a.slug}/">${appIcon(a, base, 40, kind === "tester" ? `icon-${a.slug}` : "")}<span>${esc(a.name)}</span></a><span class="tapp-done" aria-hidden="true">${svg.tick}</span>${link(a)}</li>`
+              )
+              .join("")}
+            </ul>`;
   const iphone = list.some((a) => (a.platforms || []).includes("iOS") && !a.stores.appStore);
   const help = [
     [
@@ -1066,22 +1107,30 @@ function testPage() {
   <div class="wrap">
     <p class="crumb"><a href="${base}">← Home</a></p>
     <h1 id="test-title">Become a tester</h1>
-    <p class="sec-lede">Get ${esc(names)} on your Android phone before ${one ? "it goes" : "they go"} public on Google Play. It's free, and it takes about two minutes.</p>
+    <p class="sec-lede">Get ${esc(names)} on your Android phone before ${one ? "it's" : "they're"} public. Free, in three steps.</p>
   </div>
 </section>
 
 <section class="wrap test test--page" aria-labelledby="steps-title">
+  ${CRAYON}
   <h2 class="vh" id="steps-title">How to become a tester</h2>
-  <ol class="tsteps" data-test-steps>${groupStep()}${testStep(
-    2,
-    "pick",
-    one ? `Become a tester, then install it` : "Pick your apps",
-    `${one ? "Press" : "For each app you want, press"} <strong>Become a tester</strong>, then install it from Google Play. ${TRY_AGAIN}`,
-    "",
-    `
-        <ul class="test-apps">${rows}
-        </ul>`
-  )}
+  <ol class="tflow" data-test-steps>${groupCard()}${testCard({
+    n: 2,
+    key: list.map((a) => `${a.slug}-tester`).join(" "),
+    title: "Become a tester",
+    text: `Press <strong>Become a tester</strong>${one ? "" : " for each app you want"}.`,
+    tip: TRY_AGAIN,
+    action: rows("tester", (a) => stepLink(a.test.optIn, "Become a tester", `${a.slug}-tester`, "btn btn--line btn--sm")),
+    mock: mockOptIn(one ? list[0] : null, base),
+  })}${testCard({
+    n: 3,
+    key: list.map((a) => `${a.slug}-install`).join(" "),
+    title: one ? "Install it" : "Install them",
+    text: "Press <strong>Install</strong> on Google Play. Updates come by themselves.",
+    action: rows("install", (a) => playBadge(a.test.install, `${a.slug}-install`, true)),
+    mock: mockInstall(one ? list[0] : null, base),
+    last: true,
+  })}
   </ol>${testAsk(list, base)}
 </section>
 

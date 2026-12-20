@@ -308,23 +308,25 @@
 
   // ── Testers: tick off each step once its page has been opened ─────────────
   // Saved on this device only. The group step is shared by every app, so
-  // after joining once it shows as done on every app's page. The first step
-  // not yet done is marked as the next one.
+  // after joining once it shows as done on every app's page. A card that
+  // covers several apps (on /test/) is done once any of them is. The first
+  // card not yet done is marked as the next one.
   const stepLists = $$("[data-test-steps]");
   if (stepLists.length) {
     const store = (k, v) => { try { return v ? localStorage.setItem("test:" + k, v) : localStorage.getItem("test:" + k); } catch { return null; } };
-    const sync = () =>
+    const sync = () => {
+      $$("[data-step-state]").forEach((el) =>
+        el.classList.toggle("is-done", el.dataset.stepState.split(/\s+/).some((k) => store(k) === "1"))
+      );
       stepLists.forEach((list) => {
         let found = false;
-        $$("[data-step-state]", list)
-          .filter((el) => el.closest("[data-test-steps]") === list)
-          .forEach((el) => {
-            const done = store(el.dataset.stepState) === "1";
-            el.classList.toggle("is-done", done);
-            el.classList.toggle("is-next", !done && !found);
-            if (!done) found = true;
-          });
+        [...list.children].filter((li) => li.matches(".tstep")).forEach((li) => {
+          const done = li.classList.contains("is-done");
+          li.classList.toggle("is-next", !done && !found);
+          if (!done) found = true;
+        });
       });
+    };
     document.addEventListener("click", (e) => {
       const link = e.target.closest("a[data-step]");
       if (!link) return;

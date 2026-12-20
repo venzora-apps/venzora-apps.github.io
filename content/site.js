@@ -48,7 +48,7 @@ export default {
     // (its email, venzora-testers@googlegroups.com, works too).
     group: "https://groups.google.com/g/venzora-app-testers",
     // Shown under the steps. {app} is the app's name. **bold** works.
-    ask: "**Please stay a tester for at least 14 days.** Google lets a new app go public only after 12 testers have tested it for 14 days in a row, so every tester counts. Open {app} now and then, and tell me what works and what doesn't.",
+    ask: "**Please keep {app} for at least 14 days.** Google needs 12 testers for 14 days in a row before a new app can go public, so every tester counts.",
   },
 
   // ── Home page ─────────────────────────────────────────────────────────────

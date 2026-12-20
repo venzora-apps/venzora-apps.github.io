@@ -15,8 +15,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=mxwbp60h">
-<script src="../assets/site.js?v=mxwbp60h" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=mxwc31kn">
+<script src="../assets/site.js?v=mxwc31kn" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,48 +37,59 @@
   <div class="wrap">
     <p class="crumb"><a href="../">← Home</a></p>
     <h1 id="test-title">Become a tester</h1>
-    <p class="sec-lede">Get Quran Widget, TideBite and Retro Arcade: Snake &amp; Blocks on your Android phone before they go public on Google Play. It's free, and it takes about two minutes.</p>
+    <p class="sec-lede">Get Quran Widget, TideBite and Retro Arcade: Snake &amp; Blocks on your Android phone before they're public. Free, in three steps.</p>
   </div>
 </section>
 
 <section class="wrap test test--page" aria-labelledby="steps-title">
+  <svg class="vh" width="0" height="0" aria-hidden="true" focusable="false"><filter id="crayon" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.6 0 0 0 2.9" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter></svg>
   <h2 class="vh" id="steps-title">How to become a tester</h2>
-  <ol class="tsteps" data-test-steps>
+  <ol class="tflow" data-test-steps>
       <li class="tstep is-next" data-step-state="group">
-        <span class="tstep-n" aria-hidden="true"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div class="tstep-copy"><h3>Join the testers group</h3><p>Press <strong>Join group</strong> on the page that opens. Sign in with the Google account your phone's Play Store uses. You only do this once, for every Venzora app.</p></div>
-        <div class="tstep-do"><a class="btn btn--line" href="https://groups.google.com/g/venzora-app-testers" target="_blank" rel="noopener" data-step="group">Open the group</a></div>
+        <div class="tcard">
+          <div class="tcard-copy">
+            <div class="tcard-head"><span class="tstep-n" aria-hidden="true"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Join the testers group</h3></div>
+            <p>Press <strong>Join group</strong>. Use the Google account that's on your phone.</p>
+            <p class="tcard-tip">You only do this once, for every Venzora app.</p>
+          </div>
+          <div class="tcard-do"><a class="btn btn--line" href="https://groups.google.com/g/venzora-app-testers" target="_blank" rel="noopener" data-step="group">Open the group</a></div>
+          <a class="tmock" href="https://groups.google.com/g/venzora-app-testers" target="_blank" rel="noopener" tabindex="-1" data-step="group" aria-hidden="true"><p class="tm-url"><span>groups.google.com</span></p><div class="tm-body"><p class="tm-app"><span class="tm-avatar">V</span><span><b>venzora-app-testers</b><small>Google Group</small></span></p><p class="tm-btn tm-btn--blue">Join group<svg class="tm-pointer" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v15.2l4.1-3.6 2.9 6.6 3-1.3-2.9-6.5 5.4-.3Z" fill="#fff" stroke="#1b1838" stroke-width="1.6" stroke-linejoin="round"/></svg></p></div></a>
+        </div><svg class="tarrow" viewBox="0 0 60 84" aria-hidden="true" focusable="false"><path pathLength="1" d="M29 5c-8 13 9 25 1 40s6 19 1 33"/><path pathLength="1" d="M17 63l14 16 12-17"/></svg>
       </li>
-      <li class="tstep" data-step-state="pick">
-        <span class="tstep-n" aria-hidden="true"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div class="tstep-copy"><h3>Pick your apps</h3><p>For each app you want, press <strong>Become a tester</strong>, then install it from Google Play. If it says you can't join yet, wait a few minutes after joining the group, then reload the page.</p></div>
-        <ul class="test-apps">
-          <li class="test-app" style="--accent:#B9791F;--hi:#E8B04B" data-test-steps>
-            <a class="test-app-id" href="../quran-widget/"><img class="icon" src="../assets/icons/quran-widget.png" alt="" width="64" height="64" style="--size:64px;--accent:#B9791F;view-transition-name:icon-quran-widget"><span><strong style="view-transition-name:name-quran-widget">Quran Widget</strong><small>A verse, a dua and the next prayer, on your home screen.</small></span></a>
-            <div class="test-app-do">
-              <span class="test-act is-next" data-step-state="quran-widget-tester"><a class="btn btn--line" href="https://play.google.com/apps/testing/com.venzora.quran" target="_blank" rel="noopener" data-step="quran-widget-tester"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Become a tester</span></a></span>
-              <span class="test-act" data-step-state="quran-widget-install"><a class="store" href="https://play.google.com/store/apps/details?id=com.venzora.quran" target="_blank" rel="noopener" data-step="quran-widget-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></span>
-            </div>
-          </li>
-          <li class="test-app" style="--accent:#D7362A;--hi:#D8BD72" data-test-steps>
-            <a class="test-app-id" href="../tidebite/"><img class="icon" src="../assets/icons/tidebite.png" alt="" width="64" height="64" style="--size:64px;--accent:#D7362A;view-transition-name:icon-tidebite"><span><strong style="view-transition-name:name-tidebite">TideBite</strong><small>Know when the fish are biting.</small></span></a>
-            <div class="test-app-do">
-              <span class="test-act is-next" data-step-state="tidebite-tester"><a class="btn btn--line" href="https://play.google.com/apps/testing/com.venzora.tidebite" target="_blank" rel="noopener" data-step="tidebite-tester"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Become a tester</span></a></span>
-              <span class="test-act" data-step-state="tidebite-install"><a class="store" href="https://play.google.com/store/apps/details?id=com.venzora.tidebite" target="_blank" rel="noopener" data-step="tidebite-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></span>
-            </div>
-          </li>
-          <li class="test-app" style="--accent:#3F8F2A;--hi:#F2B826" data-test-steps>
-            <a class="test-app-id" href="../retro-arcade/"><img class="icon" src="../assets/icons/retro-arcade.png" alt="" width="64" height="64" style="--size:64px;--accent:#3F8F2A;view-transition-name:icon-retro-arcade"><span><strong style="view-transition-name:name-retro-arcade">Retro Arcade: Snake &amp; Blocks</strong><small>Six classic games on one retro handheld. No wifi needed.</small></span></a>
-            <div class="test-app-do">
-              <span class="test-act is-next" data-step-state="retro-arcade-tester"><a class="btn btn--line" href="https://play.google.com/apps/testing/com.venzora.retroarcade" target="_blank" rel="noopener" data-step="retro-arcade-tester"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Become a tester</span></a></span>
-              <span class="test-act" data-step-state="retro-arcade-install"><a class="store" href="https://play.google.com/store/apps/details?id=com.venzora.retroarcade" target="_blank" rel="noopener" data-step="retro-arcade-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></span>
-            </div>
-          </li>
-        </ul>
+      <li class="tstep" data-step-state="quran-widget-tester tidebite-tester retro-arcade-tester">
+        <div class="tcard">
+          <div class="tcard-copy">
+            <div class="tcard-head"><span class="tstep-n" aria-hidden="true"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Become a tester</h3></div>
+            <p>Press <strong>Become a tester</strong> for each app you want.</p>
+            <p class="tcard-tip">Says you can't join? Wait a few minutes after joining the group, then reload the page.</p>
+          </div>
+          <div class="tcard-do">
+            <ul class="tapps">
+              <li style="--accent:#B9791F;--hi:#E8B04B" data-step-state="quran-widget-tester"><a class="tapp-id" href="../quran-widget/"><img class="icon" src="../assets/icons/quran-widget.png" alt="" width="40" height="40" style="--size:40px;--accent:#B9791F;view-transition-name:icon-quran-widget"><span>Quran Widget</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="btn btn--line btn--sm" href="https://play.google.com/apps/testing/com.venzora.quran" target="_blank" rel="noopener" data-step="quran-widget-tester">Become a tester</a></li>
+              <li style="--accent:#D7362A;--hi:#D8BD72" data-step-state="tidebite-tester"><a class="tapp-id" href="../tidebite/"><img class="icon" src="../assets/icons/tidebite.png" alt="" width="40" height="40" style="--size:40px;--accent:#D7362A;view-transition-name:icon-tidebite"><span>TideBite</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="btn btn--line btn--sm" href="https://play.google.com/apps/testing/com.venzora.tidebite" target="_blank" rel="noopener" data-step="tidebite-tester">Become a tester</a></li>
+              <li style="--accent:#3F8F2A;--hi:#F2B826" data-step-state="retro-arcade-tester"><a class="tapp-id" href="../retro-arcade/"><img class="icon" src="../assets/icons/retro-arcade.png" alt="" width="40" height="40" style="--size:40px;--accent:#3F8F2A;view-transition-name:icon-retro-arcade"><span>Retro Arcade: Snake &amp; Blocks</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="btn btn--line btn--sm" href="https://play.google.com/apps/testing/com.venzora.retroarcade" target="_blank" rel="noopener" data-step="retro-arcade-tester">Become a tester</a></li>
+            </ul></div>
+          <div class="tmock" aria-hidden="true"><p class="tm-url"><span>play.google.com</span></p><div class="tm-body"><p class="tm-app"><svg class="brand-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#1b1838"/><path d="M15 19 31.5 46 41 29.5" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19.5" r="7" fill="#ffcb47"/></svg><span><i class="tm-bar"></i><small>Venzora</small></span></p><p class="tm-btn tm-btn--green">Become a tester<svg class="tm-pointer" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v15.2l4.1-3.6 2.9 6.6 3-1.3-2.9-6.5 5.4-.3Z" fill="#fff" stroke="#1b1838" stroke-width="1.6" stroke-linejoin="round"/></svg></p></div></div>
+        </div><svg class="tarrow" viewBox="0 0 60 84" aria-hidden="true" focusable="false"><path pathLength="1" d="M29 5c-8 13 9 25 1 40s6 19 1 33"/><path pathLength="1" d="M17 63l14 16 12-17"/></svg>
+      </li>
+      <li class="tstep" data-step-state="quran-widget-install tidebite-install retro-arcade-install">
+        <div class="tcard">
+          <div class="tcard-copy">
+            <div class="tcard-head"><span class="tstep-n" aria-hidden="true"><span>3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Install them</h3></div>
+            <p>Press <strong>Install</strong> on Google Play. Updates come by themselves.</p>
+          </div>
+          <div class="tcard-do">
+            <ul class="tapps">
+              <li style="--accent:#B9791F;--hi:#E8B04B" data-step-state="quran-widget-install"><a class="tapp-id" href="../quran-widget/"><img class="icon" src="../assets/icons/quran-widget.png" alt="" width="40" height="40" style="--size:40px;--accent:#B9791F"><span>Quran Widget</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="store store--sm" href="https://play.google.com/store/apps/details?id=com.venzora.quran" target="_blank" rel="noopener" data-step="quran-widget-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></li>
+              <li style="--accent:#D7362A;--hi:#D8BD72" data-step-state="tidebite-install"><a class="tapp-id" href="../tidebite/"><img class="icon" src="../assets/icons/tidebite.png" alt="" width="40" height="40" style="--size:40px;--accent:#D7362A"><span>TideBite</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="store store--sm" href="https://play.google.com/store/apps/details?id=com.venzora.tidebite" target="_blank" rel="noopener" data-step="tidebite-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></li>
+              <li style="--accent:#3F8F2A;--hi:#F2B826" data-step-state="retro-arcade-install"><a class="tapp-id" href="../retro-arcade/"><img class="icon" src="../assets/icons/retro-arcade.png" alt="" width="40" height="40" style="--size:40px;--accent:#3F8F2A"><span>Retro Arcade: Snake &amp; Blocks</span></a><span class="tapp-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="store store--sm" href="https://play.google.com/store/apps/details?id=com.venzora.retroarcade" target="_blank" rel="noopener" data-step="retro-arcade-install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small>Google Play</span></a></li>
+            </ul></div>
+          <div class="tmock" aria-hidden="true"><p class="tm-url"><span>Google Play</span></p><div class="tm-body"><p class="tm-app"><svg class="brand-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#1b1838"/><path d="M15 19 31.5 46 41 29.5" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19.5" r="7" fill="#ffcb47"/></svg><span><i class="tm-bar"></i><small>Venzora</small></span></p><p class="tm-btn tm-btn--green tm-btn--wide">Install<svg class="tm-pointer" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v15.2l4.1-3.6 2.9 6.6 3-1.3-2.9-6.5 5.4-.3Z" fill="#fff" stroke="#1b1838" stroke-width="1.6" stroke-linejoin="round"/></svg></p></div></div>
+        </div>
       </li>
   </ol>
     <div class="test-ask">
-      <p class="test-ask-text"><strong>Please stay a tester for at least 14 days.</strong> Google lets a new app go public only after 12 testers have tested it for 14 days in a row, so every tester counts. Open the apps now and then, and tell me what works and what doesn&#39;t.</p>
+      <p class="test-ask-text"><strong>Please keep the apps for at least 14 days.</strong> Google needs 12 testers for 14 days in a row before a new app can go public, so every tester counts.</p>
       <p class="actions"><a class="btn btn--line" href="mailto:saleem.machlovi@gmail.com?subject=Testing%20feedback" data-contact data-topic="Testing feedback">Send feedback</a></p>
       <p class="test-iphone">On iPhone? Quran Widget, TideBite and Retro Arcade: Snake &amp; Blocks aren't on the App Store yet. <a href="mailto:saleem.machlovi@gmail.com?subject=Quran%20Widget%2C%20TideBite%20and%20Retro%20Arcade%3A%20Snake%20%26%20Blocks%20on%20iPhone" data-contact data-topic="Quran Widget, TideBite and Retro Arcade: Snake &amp; Blocks on iPhone" data-message="Please tell me when Quran Widget, TideBite and Retro Arcade: Snake &amp; Blocks are on the App Store.">Tell me when they are</a>.</p>
     </div>

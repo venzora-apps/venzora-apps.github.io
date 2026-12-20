@@ -602,12 +602,28 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 .test-side .sec-lede { margin-top: 20px; }
 @media (max-width: 900px) { .test { grid-template-columns: minmax(0, 1fr); } .test-side { position: static; } }
 .test--page { display: block; padding-bottom: clamp(56px, 7vw, 96px); }
+.test--page > .tflow, .test--page > .test-ask { max-width: 980px; }
 
-.tsteps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.tstep { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 22px; align-items: start; padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+/* Three cards, one under the other, joined by drawn arrows. */
+.tflow { list-style: none; margin: 0; padding: 0; }
+.tcard {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+  grid-template-areas: "copy mock" "do mock"; gap: 20px 28px; align-items: start;
+  padding: clamp(20px, 2.6vw, 28px); border-radius: 26px; border: 2px solid var(--rule); background: var(--paper);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.tstep.is-next .tcard { border-color: var(--accent-strong); background: var(--tint); }
+.test--page .tstep.is-next .tcard { background: color-mix(in srgb, var(--sun) 16%, var(--paper)); }
+.tcard-copy { grid-area: copy; }
+.tcard-do { grid-area: do; align-self: end; }
+.tcard-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.tcard-head h3 { font: 800 clamp(23px, 2.2vw, 28px)/1.1 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 48; }
+.tcard-copy p { color: var(--ink-2); font-size: 17.5px; line-height: 1.5; }
+.tcard-copy strong { color: var(--ink); }
+.tcard-copy .tcard-tip { margin-top: 6px; font-size: 15.5px; color: var(--ink-3); }
 .tstep-n {
-  position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
-  background: var(--mist); color: var(--ink-2); font: 800 19px/1 var(--display);
+  position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--mist); color: var(--ink-2); font: 800 20px/1 var(--display);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 .tstep-n svg { position: absolute; width: 24px; height: 24px; opacity: 0; transition: opacity 0.2s ease; }
@@ -615,27 +631,48 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 .tstep.is-done .tstep-n { background: var(--ink); color: #fff; }
 .tstep.is-done .tstep-n > span { opacity: 0; }
 .tstep.is-done .tstep-n svg { opacity: 1; }
-.tstep-copy h3 { font: 750 22px/1.25 var(--sans); margin: 8px 0 6px; }
-.tstep-copy p { color: var(--ink-2); font-size: 17px; max-width: 34em; }
-.tstep-copy strong { color: var(--ink); }
-.tstep-do { align-self: center; }
-.tstep.is-next .tstep-do .btn, .test-act.is-next .btn { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.tstep.is-next .tcard-do > .btn { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.tarrow { display: block; width: 60px; height: 84px; margin: 10px 0 10px clamp(12px, calc(2.6vw - 8px), 20px); overflow: visible; }
+.tarrow path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
 @media (max-width: 600px) {
-  .tstep { grid-template-columns: 44px minmax(0, 1fr); }
-  .tstep-do { grid-column: 2; margin-top: 12px; }
+  .tcard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "mock" "do"; }
 }
 
-/* /test/: the apps inside step 2. */
-.test-apps { grid-column: 2 / -1; list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
-@media (max-width: 600px) { .test-apps { grid-column: 1 / -1; } }
-.test-app { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 16px 18px 16px 16px; border-radius: 22px; background: var(--tint); }
-.test-app-id { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 240px; text-decoration: none; }
-.test-app-id strong { display: block; font: 800 26px/1.05 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 96; }
-.test-app-id small { display: block; margin-top: 5px; font: 600 16px/1.35 var(--sans); color: var(--deep); }
-.test-app-id:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-.test-app-do { display: flex; flex-wrap: wrap; gap: 10px; }
-.test-act .btn svg { display: none; width: 20px; height: 20px; flex: none; }
-.test-act.is-done .btn svg { display: block; }
+/* The picture: a small page with the button to press and a pointer on it. */
+.tmock { grid-area: mock; align-self: center; display: block; border-radius: 18px; border: 1.5px solid var(--rule-strong); background: var(--paper); overflow: hidden; color: inherit; text-decoration: none; }
+a.tmock { transition: translate 0.3s var(--ease-out), border-color 0.2s ease; }
+a.tmock:active { scale: 0.98; }
+@media (hover: hover) and (pointer: fine) { a.tmock:hover { translate: 0 -3px; border-color: var(--ink-3); } }
+.tm-url { margin: 0; padding: 8px 10px; background: var(--mist); border-bottom: 1.5px solid var(--rule); text-align: center; }
+.tm-url span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--paper); font: 600 12px/1.2 var(--sans); color: var(--ink-3); }
+.tm-body { display: grid; gap: 14px; justify-items: start; padding: 16px 16px 20px; }
+.tm-app { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
+.tm-app > span { display: grid; gap: 2px; min-width: 0; }
+.tm-app b { font: 700 14.5px/1.2 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.tm-app small { font: 500 12.5px/1.2 var(--sans); color: var(--ink-3); }
+.tm-app .icon, .tm-app .brand-mark { flex: none; border-radius: 11px; }
+.tm-app > .tm-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #0b57d0; color: #fff; font: 700 17px/1 var(--sans); }
+.tm-bar { display: block; width: 92px; height: 10px; border-radius: 999px; background: var(--rule); }
+.tm-btn { position: relative; margin: 0; padding: 9px 18px; border-radius: 999px; font: 650 14px/1.2 var(--sans); color: #fff; }
+.tm-btn--blue { background: #0b57d0; }
+.tm-btn--green { background: #01875f; }
+.tm-btn--wide { justify-self: stretch; text-align: center; border-radius: 10px; }
+.tm-pointer { position: absolute; right: -8px; bottom: -14px; width: 17px; height: 23px; filter: drop-shadow(0 1px 1px rgb(27 24 56 / 0.25)); }
+
+/* /test/: the apps inside steps 2 and 3. */
+.tapps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tapps li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 12px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--rule); }
+.tapp-id { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 150px; text-decoration: none; font: 700 17px/1.2 var(--sans); }
+.tapp-id .icon { border-radius: 11px; }
+.tapp-id:hover span { text-decoration: underline; }
+.tapp-done { display: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; }
+.tapp-done svg { width: 15px; height: 15px; }
+.tapps li.is-done .tapp-done { display: grid; }
+.tstep.is-next .tapps li:not(.is-done) .btn { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.btn--sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.store--sm { min-height: 46px; padding: 6px 14px 6px 12px; border-radius: 13px; font-size: 16px; gap: 9px; }
+.store--sm small { font-size: 11.5px; }
+.store--sm svg { width: 20px; height: 20px; }
 
 .test-ask { margin-top: 28px; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: var(--mist); display: grid; gap: 18px; justify-items: start; }
 .test-ask-text { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
@@ -831,6 +868,10 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
     .promise { view-timeline-name: --promise; }
     .scrawl path { stroke-dasharray: 1 1.1; animation: draw linear both; animation-timeline: --promise; animation-range: entry 80% cover 40%; }
     .scrawl--loop path { animation-range: cover 30% cover 50%; }
+    /* The arrows between the tester steps draw down as they come into view. */
+    .tarrow { view-timeline-name: --arrow; }
+    .tarrow path { stroke-dasharray: 1 1.1; animation: draw linear both; animation-timeline: --arrow; animation-range: entry 0% entry 80%; }
+    .tarrow path + path { animation-range: entry 80% cover 25%; }
   }
 
   /* FAQ answers open smoothly where the browser supports it. */
