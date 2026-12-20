@@ -44,6 +44,7 @@ You need [Node.js](https://nodejs.org) 18 or newer. There's nothing to install: 
 | The "How it works" steps on an app's page | `howItWorks` in `content/apps/<app>.js` |
 | Screenshots (the swipeable row on an app's page, and the phone on the home page) | `screenshots` in `content/apps/<app>.js`, images in `assets/screenshots/<app>/` |
 | "Questions people ask" on an app's page | `faq` in `content/apps/<app>.js` |
+| The "Become a tester" steps and the `/test/` page, while apps are in closed testing | `testers` in `content/site.js` (the Google Group), and `testing` in `content/apps/<app>.js` (the app's Play package name) |
 | Store buttons, once an app is live | `stores` in `content/apps/<app>.js`: paste the link, or just the Play package name / App Store id |
 | Third-party services (Firebase, AdMob…) | `content/services.js` |
 | Colours, fonts, layout | `assets/styles.css` |

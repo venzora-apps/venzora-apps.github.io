@@ -306,6 +306,36 @@
   const mine = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";
   if (mine) $$(".store-row").forEach((row) => { const b = row.querySelector(`[data-store="${mine}"]`); if (b) row.prepend(b); });
 
+  // ── Testers: tick off each step once its page has been opened ─────────────
+  // Saved on this device only. The group step is shared by every app, so
+  // after joining once it shows as done on every app's page. The first step
+  // not yet done is marked as the next one.
+  const stepLists = $$("[data-test-steps]");
+  if (stepLists.length) {
+    const store = (k, v) => { try { return v ? localStorage.setItem("test:" + k, v) : localStorage.getItem("test:" + k); } catch { return null; } };
+    const sync = () =>
+      stepLists.forEach((list) => {
+        let found = false;
+        $$("[data-step-state]", list)
+          .filter((el) => el.closest("[data-test-steps]") === list)
+          .forEach((el) => {
+            const done = store(el.dataset.stepState) === "1";
+            el.classList.toggle("is-done", done);
+            el.classList.toggle("is-next", !done && !found);
+            if (!done) found = true;
+          });
+      });
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-step]");
+      if (!link) return;
+      store(link.dataset.step, "1");
+      sync();
+    });
+    addEventListener("storage", sync);
+    addEventListener("pageshow", sync);
+    sync();
+  }
+
   // ── Screenshots: arrow buttons for people without a trackpad ──────────────
   $$("[data-shots]").forEach((list) => {
     const nav = list.closest(".gallery")?.querySelector("[data-gallery-nav]");

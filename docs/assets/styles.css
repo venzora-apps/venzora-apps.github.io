@@ -111,6 +111,8 @@ button { font: inherit; color: inherit; }
 .site-nav .nav-cta:hover { text-decoration: none; background: var(--deep); }
 @media (max-width: 440px) { .site-name { font-size: 20px; gap: 8px; } .site-nav { gap: 14px; font-size: 15px; } .site-nav .nav-cta { padding: 9px 14px; } }
 @media (max-width: 370px) { .site-nav a[href$="#privacy"] { display: none; } }
+/* With "Test apps" in the menu, Privacy gives way on phones (every policy is linked in the footer). */
+@media (max-width: 560px) { .site-nav:has(.nav-test) a[href$="#privacy"] { display: none; } .site-nav a { white-space: nowrap; } }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 .btn {
@@ -593,6 +595,53 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 .works { padding: 0 0 clamp(72px, 9vw, 120px); }
 .works-inner { background: var(--mist); border-radius: clamp(24px, 3vw, 40px); padding: clamp(32px, 5vw, 72px); }
 .works-line { font: 800 clamp(30px, 3.8vw, 54px)/1.2 var(--display); letter-spacing: -0.025em; font-variation-settings: "opsz" 96; max-width: 17em; margin: 20px 0 32px; }
+
+/* ── Testers: join the group, become a tester, install ──────────────── */
+.test { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 28px clamp(40px, 6vw, 88px); align-items: start; }
+.test-side { position: sticky; top: 112px; }
+.test-side .sec-lede { margin-top: 20px; }
+@media (max-width: 900px) { .test { grid-template-columns: minmax(0, 1fr); } .test-side { position: static; } }
+.test--page { display: block; padding-bottom: clamp(56px, 7vw, 96px); }
+
+.tsteps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.tstep { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 22px; align-items: start; padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+.tstep-n {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--mist); color: var(--ink-2); font: 800 19px/1 var(--display);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.tstep-n svg { position: absolute; width: 24px; height: 24px; opacity: 0; transition: opacity 0.2s ease; }
+.tstep.is-next .tstep-n { background: var(--hi); color: var(--ink); }
+.tstep.is-done .tstep-n { background: var(--ink); color: #fff; }
+.tstep.is-done .tstep-n > span { opacity: 0; }
+.tstep.is-done .tstep-n svg { opacity: 1; }
+.tstep-copy h3 { font: 750 22px/1.25 var(--sans); margin: 8px 0 6px; }
+.tstep-copy p { color: var(--ink-2); font-size: 17px; max-width: 34em; }
+.tstep-copy strong { color: var(--ink); }
+.tstep-do { align-self: center; }
+.tstep.is-next .tstep-do .btn, .test-act.is-next .btn { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+@media (max-width: 600px) {
+  .tstep { grid-template-columns: 44px minmax(0, 1fr); }
+  .tstep-do { grid-column: 2; margin-top: 12px; }
+}
+
+/* /test/: the apps inside step 2. */
+.test-apps { grid-column: 2 / -1; list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (max-width: 600px) { .test-apps { grid-column: 1 / -1; } }
+.test-app { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 16px 18px 16px 16px; border-radius: 22px; background: var(--tint); }
+.test-app-id { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 240px; text-decoration: none; }
+.test-app-id strong { display: block; font: 800 26px/1.05 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 96; }
+.test-app-id small { display: block; margin-top: 5px; font: 600 16px/1.35 var(--sans); color: var(--deep); }
+.test-app-id:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.test-app-do { display: flex; flex-wrap: wrap; gap: 10px; }
+.test-act .btn svg { display: none; width: 20px; height: 20px; flex: none; }
+.test-act.is-done .btn svg { display: block; }
+
+.test-ask { margin-top: 28px; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: var(--mist); display: grid; gap: 18px; justify-items: start; }
+.test-ask-text { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+.test-ask-text strong { color: var(--ink); }
+.test-iphone { font-size: 16px; color: var(--ink-3); }
+.test-iphone a { color: var(--ink-2); font-weight: 650; }
 
 /* ── App page ─────────────────────────────────────────────────────────── */
 .about { columns: 2 340px; column-gap: 56px; }

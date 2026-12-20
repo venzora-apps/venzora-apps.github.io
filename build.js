@@ -22,6 +22,11 @@ const load = async (file) => (await import(pathToFileURL(file).href)).default;
 
 const site = await load(path.join(ROOT, "content", "site.js"));
 const SERVICES = await load(path.join(ROOT, "content", "services.js"));
+// The testers group can be written as its email (name@googlegroups.com) or its link.
+if (site.testers?.group) {
+  const g = String(site.testers.group).trim();
+  site.testers.group = /^[^@\s]+@googlegroups\.com$/i.test(g) ? `https://groups.google.com/g/${g.split("@")[0]}` : g;
+}
 const apps = [];
 for (const f of fs.readdirSync(APPS_DIR).filter((f) => f.endsWith(".js") && !f.startsWith("_"))) {
   const app = await load(path.join(APPS_DIR, f));
@@ -41,6 +46,12 @@ for (const a of apps) {
   a.stores = s;
   // Once a store link is in, the app is out: no more "Coming soon".
   if ((s.googlePlay || s.appStore) && (!a.status || a.status === "coming-soon")) a.status = "available";
+  // In closed testing on Google Play (testing: "com.venzora.app"), until it's public there.
+  const pkg = String(a.testing || "").trim();
+  a.test = site.testers?.group && pkg && !s.googlePlay
+    ? { optIn: `https://play.google.com/apps/testing/${encodeURIComponent(pkg)}`, install: `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}` }
+    : null;
+  if (a.test && (!a.status || a.status === "coming-soon")) a.status = "testing";
   a.faq = a.faq || [];
 }
 
@@ -68,6 +79,7 @@ for (const c of site.categories || []) {
 }
 need(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email || ""), "content/site.js", "email is missing or isn't a valid address");
 need(!site.contactForm || /^https:\/\/\S+$/.test(site.contactForm), "content/site.js", 'contactForm must be a link starting with https://, or "" to turn the box off');
+need(!site.testers?.group || /^https:\/\/\S+$/.test(site.testers.group), "content/site.js", 'testers.group must be the group\'s link, like https://groups.google.com/g/venzora-testers, or "" to hide the testing steps');
 if (/@example\.(com|org|net)$/i.test(site.email || "")) {
   warnings.push(`content/site.js: email is still the placeholder "${site.email}". Put your real address in before you publish.`);
 }
@@ -102,6 +114,10 @@ for (const a of apps) {
     need(s.title, f, "every showcase item needs a title");
   }
   if (a.demo) need(["hours-calculator", "activity-feed"].includes(a.demo.type), f, `demo type "${a.demo.type}" must be "hours-calculator" or "activity-feed"`);
+  if (a.testing) {
+    need(/^[a-zA-Z][\w]*(\.[a-zA-Z][\w]*)+$/.test(String(a.testing).trim()), f, `testing must be the app's Play package name, like "com.venzora.myapp"`);
+    if (!site.testers?.group) warnings.push(`${f}: testing is set, but testers.group in content/site.js is empty, so the tester steps are hidden.`);
+  }
 }
 if (problems.length) {
   console.error("\n✖ The site wasn't built. Please fix:\n");
@@ -166,6 +182,7 @@ const appStyle = (app) => `--accent:${accentOf(app)};--hi:${hiOf(app)}`;
 const STATUS = {
   available: "Available now",
   "coming-soon": "Coming soon",
+  testing: "Testing on Android",
   beta: "In beta",
   "in-development": "In development",
 };
@@ -181,6 +198,7 @@ const resolveServices = (list = []) =>
   });
 
 const svg = {
+  tick: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   arrow: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.3 0-1.7l-12-7.8C6.9 2.9 6 3.4 6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -285,6 +303,7 @@ ${jsonld ? ldScript(jsonld) + "\n" : ""}</head>
     <a class="site-name" href="${home}">${brandMark(34)}${esc(site.brand)}</a>
     <nav class="site-nav" aria-label="Main">
       <a href="${base}apps/">All apps</a>
+      ${testApps().length ? `<a class="nav-test" href="${base}test/">Test apps</a>` : ""}
       <a href="${home}#privacy">Privacy</a>
       <a class="nav-cta" href="${home}#contact" data-contact>Contact</a>
     </nav>
@@ -300,7 +319,7 @@ ${writeDialog()}
       <a class="site-name" href="${home}">${brandMark(34)}${esc(site.brand)}</a>
       <p>Simple, private apps for Android and iPhone.${clean ? " No ads, no tracking." : ""}</p>
     </div>
-    <nav aria-label="Apps"><h2>Apps</h2><ul>${apps.map((a) => `<li><a href="${base}${a.slug}/">${esc(a.name)}</a></li>`).join("")}<li><a href="${base}apps/">All apps</a></li></ul></nav>
+    <nav aria-label="Apps"><h2>Apps</h2><ul>${apps.map((a) => `<li><a href="${base}${a.slug}/">${esc(a.name)}</a></li>`).join("")}<li><a href="${base}apps/">All apps</a></li>${testApps().length ? `<li><a href="${base}test/">Become a tester</a></li>` : ""}</ul></nav>
     <nav aria-label="Privacy policies"><h2>Privacy</h2><ul>${apps
       .map((a) => `<li><a href="${base}${a.slug}/privacy/">${esc(a.name)} privacy policy</a></li>${a.privacy.account?.required ? `<li><a href="${base}${a.slug}/delete-account/">Delete a ${esc(a.name)} account</a></li>` : ""}`)
       .join("")}</ul></nav>
@@ -362,10 +381,11 @@ const words = (text) =>
 const metaHtml = (app) =>
   [esc(app.category || ""), esc(joinAnd(app.platforms || [])), STATUS[app.status] ? esc(STATUS[app.status]) : ""].filter(Boolean).join(" · ");
 
-/** Store buttons when the app is out; otherwise an honest "early access" email. */
-function primaryCta(app) {
+/** Store buttons when the app is out, the tester steps while it's in testing, otherwise an honest "early access" email. */
+function primaryCta(app, base = "", isPage = false) {
   const s = app.stores || {};
   if (s.googlePlay || s.appStore || s.web) return storeButtons(app);
+  if (app.test) return `<a class="btn btn--solid magnetic" href="${isPage ? "" : `${base}${app.slug}/`}#test">Become a tester</a>`;
   const first = String(site.developer).trim().split(/\s+/)[0];
   const body = `Hi ${first},\n\nI'd like to try ${app.name} before it launches.\nMy phone: Android / iPhone (delete one)\n\nThanks!`;
   const note = `I'd like to try ${app.name} before it launches. My phone is an Android / iPhone (delete one).`;
@@ -521,7 +541,7 @@ function appSection(app, base, i, { headingLevel = 2, isPage = false } = {}) {
       <p class="app-lede">${md(isPage ? app.description[0] : app.lede || app.tagline, app)}</p>
       ${points}
       <div class="actions">
-        ${primaryCta(app)}
+        ${primaryCta(app, base, isPage)}
         ${isPage ? `<a class="btn btn--line" href="privacy/">Privacy policy</a>` : `<a class="btn btn--line" href="${base}${slug}/">More about ${esc(app.name)}</a>`}
       </div>
       ${isPage ? `<p class="app-meta">${metaHtml(app)}</p>` : `<p class="app-meta"><a href="${base}${slug}/privacy/">Privacy policy</a>${app.privacy.account?.required ? ` · <a href="${base}${slug}/delete-account/">Delete your account</a>` : ""}</p>`}
@@ -591,12 +611,17 @@ function promiseHtml([kind, word, text], i) {
 }
 
 function faqItems() {
-  const soon = apps.filter((a) => !(a.stores?.googlePlay || a.stores?.appStore));
+  const testing = testApps();
+  const soon = apps.filter((a) => !a.test && !(a.stores?.googlePlay || a.stores?.appStore));
   const items = [];
-  if (soon.length) {
+  if (testing.length || soon.length) {
+    const t = testing.length > 1;
     items.push([
       "When can I download the apps?",
-      `${esc(joinAnd(soon.map((a) => a.name)))} ${soon.length > 1 ? "are" : "is"} coming soon to Google Play and the App Store. If you'd like to try ${soon.length > 1 ? "one" : "it"} early, <a href="mailto:${esc(site.email)}">email me</a> and I'll send you an invite.`,
+      [
+        testing.length && `${esc(joinAnd(testing.map((a) => a.name)))} ${t ? "are" : "is"} being tested on Google Play, and you can install ${t ? "them" : "it"} on Android today: <a href="test/">become a tester</a>.`,
+        soon.length && `${esc(joinAnd(soon.map((a) => a.name)))} ${soon.length > 1 ? "are" : "is"} coming soon to Google Play and the App Store. If you'd like to try ${soon.length > 1 ? "one" : "it"} early, <a href="mailto:${esc(site.email)}">email me</a> and I'll send you an invite.`,
+      ].filter(Boolean).join(" "),
     ]);
   }
   items.push([
@@ -830,7 +855,7 @@ function appsPage() {
         </span>
       </a>
       <div class="shelf-actions">
-        ${primaryCta(a)}
+        ${primaryCta(a, base)}
         <a class="text-link" href="${base}${a.slug}/privacy/">Privacy policy</a>
       </div>
     </li>`
@@ -914,6 +939,179 @@ function storeButtons(app) {
   return out.length ? `<div class="store-row">${out.join("")}</div>` : "";
 }
 
+// ── Testers ─────────────────────────────────────────────────────────────────
+// While an app is in closed testing on Google Play, people get it in three
+// steps: join the testers group (once, for every app), become a tester of the
+// app, and install it. Each step's link opens in a new tab and ticks the step
+// off when the visitor comes back (assets/site.js).
+const testApps = () => apps.filter((a) => a.test);
+
+const stepLink = (url, label, key, cls = "btn btn--line") =>
+  `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener" data-step="${esc(key)}">${label}</a>`;
+const playBadge = (url, key) =>
+  `<a class="store" href="${esc(url)}" target="_blank" rel="noopener" data-step="${esc(key)}">${svg.play}<span><small>Get it on</small>Google Play</span></a>`;
+
+/** One numbered step: what to do, and the link that does it. */
+const testStep = (n, key, title, text, action = "", extra = "") => `
+      <li class="tstep${n === 1 ? " is-next" : ""}"${key ? ` data-step-state="${esc(key)}"` : ""}>
+        <span class="tstep-n" aria-hidden="true"><span>${n}</span>${svg.tick}</span>
+        <div class="tstep-copy"><h3>${title}</h3><p>${text}</p></div>${action ? `
+        <div class="tstep-do">${action}</div>` : ""}${extra}
+      </li>`;
+
+const groupStep = () =>
+  testStep(
+    1,
+    "group",
+    "Join the testers group",
+    `Press <strong>Join group</strong> on the page that opens. Sign in with the Google account your phone's Play Store uses.${testApps().length > 1 ? ` You only do this once, for every ${esc(site.brand)} app.` : ""}`,
+    stepLink(site.testers.group, "Open the group", "group")
+  );
+const TRY_AGAIN = "If it says you can't join yet, wait a few minutes after joining the group, then reload the page.";
+
+/** "On iPhone? …" for apps that aren't on the App Store yet. */
+function iphoneLine(list) {
+  const later = list.filter((a) => (a.platforms || []).includes("iOS") && !a.stores.appStore);
+  if (!later.length) return "";
+  const names = joinAnd(later.map((a) => a.name));
+  const topic = `${names} on iPhone`;
+  return `<p class="test-iphone">On iPhone? ${esc(names)} ${later.length > 1 ? "aren't" : "isn't"} on the App Store yet. <a href="${esc(mailto(topic))}" data-contact data-topic="${esc(topic)}" data-message="${esc(`Please tell me when ${names} ${later.length > 1 ? "are" : "is"} on the App Store.`)}">Tell me when ${later.length > 1 ? "they are" : "it is"}</a>.</p>`;
+}
+
+/** The request to stay for 14 days, a feedback button and the iPhone line. */
+function testAsk(list, base, app) {
+  const topic = app ? `${app.name} test feedback` : "Testing feedback";
+  const ask = site.testers.ask ? `<p class="test-ask-text">${md(site.testers.ask, app || { name: list.length > 1 ? "the apps" : list[0].name })}</p>` : "";
+  return `
+    <div class="test-ask">
+      ${ask}
+      <p class="actions"><a class="btn btn--line" href="${esc(mailto(topic))}" data-contact data-topic="${esc(topic)}">Send feedback</a>${app ? `<a class="text-link" href="${base}test/#help">Something not working?</a>` : ""}</p>
+      ${iphoneLine(list)}
+    </div>`;
+}
+
+/** The steps on an app's own page, under the top section. */
+function testSection(app, base) {
+  if (!app.test) return "";
+  return `
+<section class="wrap block test" id="test" aria-labelledby="test-title" style="${appStyle(app)}">
+  <div class="test-side">
+    <h2 class="sec-title" id="test-title">Get ${esc(app.name)} on Android now</h2>
+    <p class="sec-lede">${esc(app.name)} is being tested on Google Play before it goes public. Anyone with an Android phone can join, free, in three steps.</p>
+  </div>
+  <div class="test-main">
+    <ol class="tsteps" data-test-steps>${groupStep()}${testStep(
+      2,
+      `${app.slug}-tester`,
+      "Become a tester",
+      `Press <strong>Become a tester</strong> on the page that opens. ${TRY_AGAIN}`,
+      stepLink(app.test.optIn, "Open the test page", `${app.slug}-tester`)
+    )}${testStep(
+      3,
+      `${app.slug}-install`,
+      "Install it from Google Play",
+      "Press <strong>Install</strong>, like any other app. New versions arrive as normal updates.",
+      playBadge(app.test.install, `${app.slug}-install`)
+    )}
+    </ol>${testAsk([app], base, app)}
+  </div>
+</section>`;
+}
+
+/** /test/: every app open for testers, on one page. This is the link to share. */
+function testPage() {
+  const base = "../";
+  const list = testApps();
+  const one = list.length === 1;
+  const names = joinAnd(list.map((a) => a.name));
+  const rows = list
+    .map(
+      (a) => `
+          <li class="test-app" style="${appStyle(a)}" data-test-steps>
+            <a class="test-app-id" href="${base}${a.slug}/">${appIcon(a, base, 64, `icon-${a.slug}`)}<span><strong style="view-transition-name:name-${a.slug}">${esc(a.name)}</strong><small>${esc(a.pitch || a.tagline)}</small></span></a>
+            <div class="test-app-do">
+              <span class="test-act is-next" data-step-state="${a.slug}-tester">${stepLink(a.test.optIn, `${svg.tick}<span>Become a tester</span>`, `${a.slug}-tester`, "btn btn--line")}</span>
+              <span class="test-act" data-step-state="${a.slug}-install">${playBadge(a.test.install, `${a.slug}-install`)}</span>
+            </div>
+          </li>`
+    )
+    .join("");
+
+  const iphone = list.some((a) => (a.platforms || []).includes("iOS") && !a.stores.appStore);
+  const help = [
+    [
+      "The test page says I can't become a tester",
+      "Google only lets in people who are in the testers group. Check that you joined the group with the same Google account the test page is using: the picture at the top right of both pages shows which account it is. Then wait a few minutes and reload the test page.",
+    ],
+    [
+      "Google Play says the app can't be found",
+      "Press <strong>Become a tester</strong> on the app's test page first. It can take a few minutes, now and then longer, before the app shows up on Google Play. Also check that the Play Store on your phone uses the same Google account: tap your picture at the top right of the Play Store to switch.",
+    ],
+    iphone && [
+      "Can I test on an iPhone?",
+      `Not yet. These tests run on Google Play, so they're for Android phones and tablets. <a href="${esc(mailto("Testing on iPhone"))}" data-contact data-topic="Testing on iPhone">Write to me</a> and I'll tell you when ${one ? "it reaches" : "they reach"} the App Store.`,
+    ],
+    [
+      "Does it cost anything, and what do you see?",
+      `It's free. Because I own the testers group, I can see the email address of the Google account you join with. I use it only to let you test ${esc(site.brand)} apps.`,
+    ],
+    [
+      "How do I stop testing?",
+      "Open the app's test page and press <strong>Leave the program</strong>, then uninstall the app if you like. You can leave the group from the group's page too.",
+    ],
+  ].filter(Boolean);
+
+  const body = `
+<section class="list-hero" aria-labelledby="test-title">
+  <div class="wrap">
+    <p class="crumb"><a href="${base}">← Home</a></p>
+    <h1 id="test-title">Become a tester</h1>
+    <p class="sec-lede">Get ${esc(names)} on your Android phone before ${one ? "it goes" : "they go"} public on Google Play. It's free, and it takes about two minutes.</p>
+  </div>
+</section>
+
+<section class="wrap test test--page" aria-labelledby="steps-title">
+  <h2 class="vh" id="steps-title">How to become a tester</h2>
+  <ol class="tsteps" data-test-steps>${groupStep()}${testStep(
+    2,
+    "pick",
+    one ? `Become a tester, then install it` : "Pick your apps",
+    `${one ? "Press" : "For each app you want, press"} <strong>Become a tester</strong>, then install it from Google Play. ${TRY_AGAIN}`,
+    "",
+    `
+        <ul class="test-apps">${rows}
+        </ul>`
+  )}
+  </ol>${testAsk(list, base)}
+</section>
+
+<section class="faq faq--app" id="help" aria-labelledby="help-title">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2 class="sec-title" id="help-title">If something doesn't work</h2>
+      <p>Still stuck? <a href="${esc(mailto("Help with testing"))}" data-contact data-topic="Help with testing">Write to me</a> and I'll sort it out with you.</p>
+    </div>
+    <div class="faq-list">${help.map(([q, a]) => `<details><summary>${esc(q)}</summary><div><p>${a}</p></div></details>`).join("")}</div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Found a bug, or have an idea?</h2>
+    <a class="big-mail magnetic" href="${esc(mailto("Testing feedback"))}" data-contact data-topic="Testing feedback">${breakAtSign(site.email)}</a>
+    <p>${esc(site.replyTime || "")}</p>
+  </div>
+</section>`;
+
+  return page({
+    title: `Become a ${site.brand} tester: ${names} on Android`,
+    description: `Get ${names} on Android before ${one ? "it goes" : "they go"} public. Join the testers group, become a tester on Google Play, and install. Free, in about two minutes.`,
+    base,
+    urlPath: "test/",
+    body,
+  });
+}
+
 function appPage(app) {
   const base = "../";
   const p = app.privacy;
@@ -982,6 +1180,7 @@ function appPage(app) {
     : "";
 
   const body = `${appSection(app, base, 0, { headingLevel: 1, isPage: true })}
+${testSection(app, base)}
 ${shots}
 <section class="wrap block about-wrap" aria-labelledby="about-title">
   <h2 class="vh" id="about-title">About ${esc(app.name)}</h2>
@@ -1387,6 +1586,10 @@ write("apps/index.html", appsPage());
 write("404.html", notFoundPage());
 
 const urls = ["", "apps/"];
+if (testApps().length) {
+  write("test/index.html", testPage());
+  urls.push("test/");
+}
 for (const app of apps) {
   write(`${app.slug}/index.html`, appPage(app));
   write(`${app.slug}/privacy/index.html`, privacyPage(app));
@@ -1433,6 +1636,7 @@ const llms = [
       a.stores.googlePlay ? `Google Play: ${a.stores.googlePlay}` : "",
       a.stores.appStore ? `App Store: ${a.stores.appStore}` : "",
       !(a.stores.googlePlay || a.stores.appStore) ? `Status: ${STATUS[a.status] || "Coming soon"}` : "",
+      a.test ? `How to test it on Android: ${site.url}/test/` : "",
     ].filter(Boolean);
     return [
       `## ${a.name}`,
@@ -1450,6 +1654,7 @@ write("llms.txt", llms.replace(/\n{3,}/g, "\n\n").trim() + "\n");
 
 // ── Report ──────────────────────────────────────────────────────────────────
 console.log(`\n✔ Built ${urls.length} pages into docs/\n`);
+if (testApps().length) console.log(`  Testers page (the one link to share):        ${site.url}/test/\n`);
 for (const app of apps) {
   console.log(`  ${app.name}`);
   console.log(`    App page (use as Support / Marketing URL):  ${site.url}/${app.slug}/`);

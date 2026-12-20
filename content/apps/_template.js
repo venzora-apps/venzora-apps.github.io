@@ -80,6 +80,11 @@ export default {
   // app), with the visitor's own store first, and "Coming soon" goes away.
   // Empty = "Coming soon" buttons and a "Get early access" email.
   stores: { googlePlay: "", appStore: "" },
+  // While the app is in closed testing on Google Play, its package name, like
+  // "com.venzora.myapp". The app's page then shows how to become a tester
+  // (set up the group in content/site.js → testers). Remove it, or put the
+  // Play link in stores, once the app is public.
+  testing: "",
   // Optional: shown in "At a glance". Write "Free" only if nothing is for sale.
   price: "",
   order: 10, // Lower numbers show first

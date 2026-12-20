@@ -31,7 +31,8 @@ Prayer times and the Qibla direction are worked out on your phone from your city
 - Price: Free
 - Account: not needed
 - Ads: none
-- Status: Coming soon
+- Status: Testing on Android
+- How to test it on Android: https://venzora-apps.github.io/test/
 - Home screen widgets: Verse of the moment, prayer times, a daily dua, continue reading, and your reading streak. Iftar and Sahur times too.
 - The whole Quran: 114 surahs in Uthmani Arabic with English and transliteration, built into the app so it opens offline.
 - Nine translations: Four in English, two in Turkish, and Urdu, Indonesian and Malay. All but Pickthall download on first use.
@@ -78,7 +79,8 @@ There is no account, no ads and no tracking. Your spots, catches and photos stay
 - Price: Free
 - Account: not needed
 - Ads: none
-- Status: Coming soon
+- Status: Testing on Android
+- How to test it on Android: https://venzora-apps.github.io/test/
 - Hourly bite score: Every hour is scored 0 to 100 for your fish and your spot, rated Poor, Fair, Good, Great or Excellent.
 - Bite windows: Up to three a day. The best one still ahead of you is the headline on Today.
 - Every score explained: Why shows each check, its weight and its reason in plain words.
@@ -126,7 +128,8 @@ It works without an internet connection, with no ads, no account and no in-app p
 - Price: Free
 - Account: not needed
 - Ads: none
-- Status: Coming soon
+- Status: Testing on Android
+- How to test it on Android: https://venzora-apps.github.io/test/
 - Six games: Blocks, Snake, Merge, Shooter, Racing and Breaker, each on the same 10x20 screen.
 - Blocks: Seven pieces, wall-kick rotation, a fair 7-bag randomiser, a next-piece preview, an optional landing preview and hard drop.
 - Snake: The edges wrap around, so the only thing you can run into is yourself. A bonus dot follows every fifth pellet.

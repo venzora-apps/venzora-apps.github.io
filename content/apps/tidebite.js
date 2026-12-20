@@ -31,6 +31,8 @@ export default {
   platforms: ["Android", "iOS"],
   price: "Free", // shown on the page; "Free" also tells search engines it costs nothing
   stores: { googlePlay: "", appStore: "" },
+  // In closed testing on Google Play: the package name (see testers in content/site.js).
+  testing: "com.venzora.tidebite",
   order: 2,
   featured: true,
 

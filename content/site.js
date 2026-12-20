@@ -29,6 +29,28 @@ export default {
   // visitor's own email app instead.
   contactForm: "https://formsubmit.co/ajax/saleem.machlovi@gmail.com",
 
+  // ── Testers (Google Play closed testing) ──────────────────────────────────
+  // While an app is in closed testing, only people on its testers list can
+  // install it. One Google Group can be that list for all your apps:
+  //   1. groups.google.com → Create group. Set "Who can join group" to
+  //      "Anyone can join", and "Who can see members" to "Group managers",
+  //      so testers can't see each other's email addresses.
+  //   2. Play Console → the app → Test and release → Testing → Closed testing
+  //      → Testers → Google Groups: add the group's email
+  //      (name@googlegroups.com). Do this for each app.
+  //   3. Paste the group's link below, and give each app in testing its
+  //      package name in its own file:  testing: "com.venzora.myapp"
+  // Each app's page then shows the steps (join the group, become a tester,
+  // install), and /test/ lists every app open for testers: that's the one
+  // link to share. Leave group "" to hide all of it.
+  testers: {
+    // The group's link, like https://groups.google.com/g/venzora-testers
+    // (its email, venzora-testers@googlegroups.com, works too).
+    group: "https://groups.google.com/g/venzora-app-testers",
+    // Shown under the steps. {app} is the app's name. **bold** works.
+    ask: "**Please stay a tester for at least 14 days.** Google lets a new app go public only after 12 testers have tested it for 14 days in a row, so every tester counts. Open {app} now and then, and tell me what works and what doesn't.",
+  },
+
   // ── Home page ─────────────────────────────────────────────────────────────
   // The kinds of apps you make. Each kind that has at least one app becomes a
   // coloured sticker in the big heading, linking to its apps on "All apps".
