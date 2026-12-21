@@ -113,6 +113,11 @@ button { font: inherit; color: inherit; }
 @media (max-width: 370px) { .site-nav a[href$="#privacy"] { display: none; } }
 /* With "Test apps" in the menu, Privacy gives way on phones (every policy is linked in the footer). */
 @media (max-width: 560px) { .site-nav:has(.nav-test) a[href$="#privacy"] { display: none; } .site-nav a { white-space: nowrap; } }
+/* With Test apps in the bar, four links don't fit a phone narrower than about
+   410px (Contact was pushed off a 360px screen). All apps stays one tap away:
+   the crumb on every app page, See all apps on the home page, and the footer. */
+@media (max-width: 410px) { .site-nav:has(.nav-test) a[href$="/apps/"], .site-nav:has(.nav-test) a[href="apps/"] { display: none; } }
+@media (max-width: 340px) { .site-name { font-size: 18px; } .site-nav { gap: 10px; font-size: 14px; } .site-nav .nav-cta { padding: 8px 12px; } }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 .btn {

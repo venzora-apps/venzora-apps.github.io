@@ -19,7 +19,7 @@ export default {
   slug: "__SLUG__",
   tagline: "One sentence that says what the app does.", // used in search results and link previews
   // Use one of the names in "categories" in content/site.js (Faith, Health,
-  // Finance, Social, Utilities) so the home page's stickers link to it.
+  // Sleep, Finance, Social, Outdoors, Games, Utilities) so the home page's stickers link to it.
   category: "Utilities",
   accent: "#2563EB", // The app's main colour (a hex colour). Its section is tinted with it.
   // A second colour for small fills: the tick boxes, the circle behind the
@@ -133,6 +133,11 @@ export default {
     //   "device" = only on the phone   "cloud" = on your server / Firebase etc.
     //   "both"   = some on the phone, some in the cloud
     storage: "device",
+
+    // Optional: who publishes the app on each store, when it isn't the name
+    // in content/site.js (brand), e.g. { appStore: "Other Company LLC" }.
+    // The policy then names both publishers.
+    // publishers: { googlePlay: "", appStore: "" },
 
     // Does the user have to create an account?
     // If required is true, a "Delete your account" page is made automatically

@@ -44,7 +44,7 @@ export default {
   status: "coming-soon",
   platforms: ["Android", "iOS"],
   stores: { googlePlay: "", appStore: "" },
-  order: 5,
+  order: 6,
   featured: false, // listed on "All apps"; true = also on the home page
 
   // ── App page ──────────────────────────────────────────────────────────────

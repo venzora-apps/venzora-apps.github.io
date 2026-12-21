@@ -9,6 +9,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Contact: saleem.machlo
 - [Quran Widget](https://venzora-apps.github.io/quran-widget/): Quran Widget is a Quran and prayer-times app that helps Muslims keep the Quran, duas and prayer times in front of them every day by putting a verse, the next prayer and a daily dua on the home screen, and by keeping the whole Quran, its recitation and a tasbeeh counter one tap away.
 - [TideBite](https://venzora-apps.github.io/tidebite/): TideBite is a fishing forecast app that helps anglers choose when to go fishing by scoring every hour from 0 to 100 for their fish and their spot, using the moon, light, air pressure, wind, tide, water temperature and rain.
 - [Retro Arcade: Snake & Blocks](https://venzora-apps.github.io/retro-arcade/): Retro Arcade: Snake & Blocks is a retro handheld game app that helps you pass a few spare minutes by putting six classic games on one screen: Blocks, Snake, Merge, Shooter, Racing and Breaker, all playable offline.
+- [Driftly](https://venzora-apps.github.io/driftly/): Driftly is a white noise mixer that helps you relax, focus and drift off by layering up to six of its 50 built-in sounds, like rain, fans, ocean waves and brown noise, each at its own volume, with a sleep timer that fades the sound out.
 - [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
 - [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
 
@@ -17,6 +18,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Contact: saleem.machlo
 - [Quran Widget privacy policy](https://venzora-apps.github.io/quran-widget/privacy/): Quran Widget has no account, no ads, no analytics and no tracking. What you save stays on your phone, and your location is never sent to us. The app only goes online to download Quran text, recitation audio and place search results.
 - [TideBite privacy policy](https://venzora-apps.github.io/tidebite/privacy/): TideBite has no account, no ads, no analytics and no tracking. Your spots, catches, photos and settings stay on your phone. To make a forecast, the app sends your spot's coordinates, rounded to about 10 metres, to free public weather and tide services. We never receive them.
 - [Retro Arcade: Snake & Blocks privacy policy](https://venzora-apps.github.io/retro-arcade/privacy/): Retro Arcade: Snake & Blocks works entirely offline. Your settings and high scores are saved only on your device. We never receive them, so we can't see, sell or share them. There are no accounts, no ads, no analytics and no tracking.
+- [Driftly privacy policy](https://venzora-apps.github.io/driftly/privacy/): Driftly collects no data of any kind. There's no account, no analytics, no tracking and no internet connection: every sound is inside the app, and your mixes, favorites and settings stay on your phone.
 - [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your income, goals and purchases, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
 - [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
 
@@ -163,6 +165,55 @@ Yes. Retro Arcade: Snake & Blocks lets you play every game with either the on-sc
 
 **Is there a retro car dodging game or block breaker without wifi?**
 Yes. Retro Arcade: Snake & Blocks includes Racing, a two-lane traffic-dodging game with three lives, and Breaker, which has six brick layouts and three balls. Both work offline.
+
+## Driftly
+
+Driftly is a white noise mixer that helps you relax, focus and drift off by layering up to six of its 50 built-in sounds, like rain, fans, ocean waves and brown noise, each at its own volume, with a sleep timer that fades the sound out.
+Start from a featured mix (Rainy Window, Deep Sleep, Focus Cave or Night Train) or build your own and save it by name for tomorrow night. Each recording is crossfaded end to start, so it repeats without a click or a gap, and the noise colors are generated, so they repeat exactly.
+The sleep timer runs from 5 minutes to 12 hours 59 minutes. The sound eases down across the final minute instead of stopping dead, and it keeps playing with your screen locked.
+There's no account, no ads and no analytics, and Driftly never connects to the internet. Every sound is inside the app, and your mixes, favorites and history stay on your phone. Driftly is a relaxation and focus tool, not a medical device.
+
+- Kind of app: Sleep
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- App Store: https://apps.apple.com/app/id6818263651
+- Up to six layers: Play six sounds at once, each with its own volume.
+- 50 sounds in five groups: Nature, Noise colors, Urban, Mechanical and Sleep aids.
+- Featured mixes: Rainy Window, Deep Sleep, Focus Cave and Night Train, ready to play.
+- Saved mixes: Name a mix and play it again any night from your Library.
+- Shuffle: Three random sounds when you want something new.
+- A timer that fades out: Presets from 5 to 90 minutes, or any length up to 12 hours 59 minutes.
+- Plays with the screen locked: Play and pause from the lock screen and the media notification.
+- Loops with no gap: Each recording is crossfaded end to start, so you never hear a click.
+- Dark or light: Dark, light, or follow your phone. Now Playing has a slow breathing orb.
+- Follows your settings: Uses your phone's text size, and stills its animations when you turn them off.
+- Favorites and history: Heart a sound to keep it close, and find your last 10 plays in History.
+- Works offline: Every sound is built in, so it plays in airplane mode.
+
+### Questions people ask
+
+**Is there a white noise app that lets me mix sounds together?**
+Yes. Driftly lets you layer up to six of its 50 sounds, such as rain on a window, a box fan and brown noise, and set each one's volume. You can save a mix by name and play it again any night.
+
+**Is there a sleep sounds app that works offline with no account?**
+Yes. Driftly has every sound built in and never connects to the internet, so it works in airplane mode. There's no account, no sign-up and no ads.
+
+**Does Driftly keep playing when my screen is locked?**
+Yes. Driftly keeps playing with your screen locked and shows play and pause on the lock screen. On Android it also shows a media notification while it plays.
+
+**Can a sleep timer fade the sound out instead of stopping it?**
+Yes. Driftly's sleep timer runs from 5 minutes to 12 hours 59 minutes, and the sound eases down across the final minute instead of stopping dead. You can turn the fade off in the timer.
+
+**What's the difference between white, pink and brown noise?**
+White noise is equally loud at every pitch and sounds like a hiss. Pink noise is softer in the high notes, a bit like steady rain. Brown noise is deeper again, like a low rumble. Driftly has all three, plus deep brown, grey, green, blue and violet noise, and you can layer them.
+
+**Does Driftly collect my data?**
+No. Driftly collects no data of any kind. It has no analytics or tracking and never connects to the internet, and your mixes, favorites and history stay on your phone.
+
+**Is Driftly free on iPhone and Android?**
+Yes. Driftly is free on the App Store for iPhone and iPad now, and it's coming to Google Play. It has no ads, no subscription and no in-app purchases.
 
 ## SpendSense
 

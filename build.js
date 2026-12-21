@@ -64,7 +64,7 @@ const VERSION = Date.now().toString(36);
 // ── Checks ──────────────────────────────────────────────────────────────────
 const problems = [];
 const warnings = [];
-const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "game"];
+const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "game", "sleep"];
 const CAT_NAMES = (site.categories || []).map((c) => c.name);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const need = (ok, file, msg) => { if (!ok) problems.push(`${file}: ${msg}`); };
@@ -248,6 +248,7 @@ const ICONS = {
   spark: `<path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2Z"/>`,
   wave: `<path d="M3 9.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0M3 15.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/>`,
   game: `<rect x="2.8" y="7" width="18.4" height="11" rx="5.5"/><path d="M7.5 10.6v3.8M5.6 12.5h3.8"/><circle cx="15.6" cy="11.4" r=".6"/><circle cx="17.6" cy="13.6" r=".6"/>`,
+  sleep: `<path d="M3.5 6.5h7.5l-7.5 9h7.5M14 11.5h6l-6 7h6"/>`,
 };
 const catIcon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.spark}</svg>`;
@@ -1274,6 +1275,19 @@ ${faq}
 }
 
 // ── Privacy policy ──────────────────────────────────────────────────────────
+/** Who publishes the app, store by store, when a store account isn't the brand's (privacy.publishers). */
+function publishedBy(app) {
+  const B = esc(site.brand);
+  const pub = app.privacy.publishers || {};
+  const stores = [
+    ["Android", "Google Play", pub.googlePlay],
+    ["iOS", "the App Store", pub.appStore],
+  ].filter(([plat]) => (app.platforms || []).includes(plat));
+  if (!stores.some(([, , who]) => who && who !== site.brand)) return `The App is made and published by ${B} (“we”, “us”, “our”).`;
+  const parts = stores.map(([, store, who], i) => (i ? `on ${store} by ${esc(who || site.brand)}` : `On ${store} it’s published by ${esc(who || site.brand)}`));
+  return `The App is made by ${B} (“we”, “us”, “our”). ${parts.join(", and ")}. ${stores.length > 1 ? "It works the same way on both, and this policy covers both." : ""}`.trim();
+}
+
 function policySections(app) {
   const p = app.privacy;
   const N = esc(app.name);
@@ -1287,7 +1301,7 @@ function policySections(app) {
   add(
     "overview",
     "Overview",
-    `<p>This Privacy Policy explains what information <strong>${N}</strong> (“the App”) collects, how it’s used, and the choices you have. The App is made and published by ${esc(site.brand)} (“we”, “us”, “our”).</p>
+    `<p>This Privacy Policy explains what information <strong>${N}</strong> (“the App”) collects, how it’s used, and the choices you have. ${publishedBy(app)}</p>
      <p>It applies to the App on ${esc(joinAnd(app.platforms || ["mobile devices"]))}. By using the App you agree to this policy. If you don’t agree, please don’t use the App.</p>`
   );
 
