@@ -1641,6 +1641,12 @@ function write(rel, content) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(ASSETS, path.join(OUT, "assets"), { recursive: true, filter: (src) => !path.basename(src).startsWith(".") });
 write(".nojekyll", ""); // tells GitHub Pages to serve the files as they are
+// Site-ownership files from Google Search Console (googleXXXX.html) and Bing
+// Webmaster Tools (BingSiteAuth.xml): keep them next to build.js and they're
+// published at the top of the site. Deleting one can undo the verification.
+for (const f of fs.readdirSync(ROOT)) {
+  if (/^google[0-9a-f]+\.html$/.test(f) || f === "BingSiteAuth.xml") fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+}
 if (!fs.existsSync(path.join(ASSETS, "favicon.svg"))) {
   write("assets/favicon.svg", brandMark(64).replace('<svg class="brand-mark"', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', "") + "\n");
 }
