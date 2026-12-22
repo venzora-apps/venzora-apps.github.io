@@ -93,4 +93,15 @@ export default {
 
   // Optional: where you're based. Leave "" to hide it.
   location: "",
+
+  // Your company, exactly as registered (SECP certificate of incorporation),
+  // and its address. Shown in the footer, the contact sections, the "Write to
+  // me" box and every privacy policy. Leave company "" to hide both.
+  company: "VENZORA LABS (SMC-PRIVATE) LIMITED",
+  address: {
+    street: "House No. 1, Street No. 1, The North Lab, Tramri Alipur",
+    city: "Islamabad",
+    postcode: "44000",
+    country: "Pakistan",
+  },
 };

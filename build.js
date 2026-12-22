@@ -130,6 +130,21 @@ if (problems.length) {
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/** The company's name as HTML, with "(SMC-PRIVATE)" kept on one line. */
+const companyName = () => esc(site.company).replace(/\([^)]*\)/g, (m) => `<span class="nw">${m}</span>`);
+/** The company's address as lines: street, then city and postcode, then country. */
+const addressLines = () => {
+  const a = site.address || {};
+  return [a.street, [a.city, a.postcode].filter(Boolean).join(" "), a.country].filter(Boolean);
+};
+/** The company's name and address as an <address>: a line each, or (short) the street, then city and country together. */
+const postal = (cls, short) => {
+  if (!site.company) return "";
+  const [street, ...rest] = addressLines().map(esc);
+  const lines = short ? [street, rest.join(", ")] : [street, ...rest];
+  return `<address class="${cls}"><strong>${companyName()}</strong><br>${lines.filter(Boolean).join("<br>")}</address>`;
+};
+
 const fill = (text, app) =>
   String(text ?? "")
     .replaceAll("{app}", app?.name ?? "")
@@ -324,9 +339,9 @@ ${writeDialog()}
     <nav aria-label="Privacy policies"><h2>Privacy</h2><ul>${apps
       .map((a) => `<li><a href="${base}${a.slug}/privacy/">${esc(a.name)} privacy policy</a></li>${a.privacy.account?.required ? `<li><a href="${base}${a.slug}/delete-account/">Delete a ${esc(a.name)} account</a></li>` : ""}`)
       .join("")}</ul></nav>
-    <div><h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>
+    <div><h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>${postal("footer-address")}</div>
   </div>
-  <div class="wrap footer-base"><p>© <span data-year>${new Date().getFullYear()}</span> ${esc(site.brand)}${site.location ? ", " + esc(site.location) : ""}</p></div>
+  <div class="wrap footer-base"><p>© <span data-year>${new Date().getFullYear()}</span> ${site.company ? companyName() : esc(site.brand) + (site.location ? ", " + esc(site.location) : "")}</p></div>
 </footer>
 </body>
 </html>
@@ -360,6 +375,7 @@ function writeDialog() {
       <p class="write-alt">or use <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(site.email)}" target="_blank" rel="noopener">Gmail</a> or <a data-mailto href="mailto:${esc(site.email)}">your email app</a></p>
     </div>
     <p class="write-note" id="write-note">Your email is only used to reply to you. Messages reach me through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, which deletes its copy after 30 days.</p>
+    ${postal("write-address", true)}
   </form>
   <div class="write-done" hidden>
     <p class="write-state" data-state="sending" role="status"><span class="write-state-icon" aria-hidden="true">${tick}</span><span data-state-text>Sending…</span></p>
@@ -740,6 +756,7 @@ function homePage() {
     <h2 id="contact-title">Questions, ideas or a bug to report?</h2>
     <a class="big-mail magnetic" href="mailto:${esc(site.email)}" data-contact>${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
+    ${postal("contact-address", true)}
   </div>
 </section>`;
 
@@ -779,6 +796,10 @@ const ORG = () => ({
   logo: `${site.url}/assets/favicon.svg`,
   email: site.email,
   founder: { "@type": "Person", name: site.developer },
+  ...(site.company && {
+    legalName: site.company,
+    address: { "@type": "PostalAddress", streetAddress: site.address?.street, addressLocality: site.address?.city, postalCode: site.address?.postcode, addressCountry: site.address?.country },
+  }),
 });
 function siteLd() {
   return {
@@ -898,6 +919,7 @@ ${works}
     <h2 id="contact-title">Got an idea for an app?</h2>
     <a class="big-mail magnetic" href="mailto:${esc(site.email)}" data-contact>${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
+    ${postal("contact-address", true)}
   </div>
 </section>`;
 
@@ -1150,6 +1172,7 @@ function testPage() {
     <h2 id="contact-title">Found a bug, or have an idea?</h2>
     <a class="big-mail magnetic" href="${esc(mailto("Testing feedback"))}" data-contact data-topic="Testing feedback">${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
+    ${postal("contact-address", true)}
   </div>
 </section>`;
 
@@ -1259,6 +1282,7 @@ ${faq}
     <h2 id="support-title">Questions, bugs or ideas for ${esc(app.name)}?</h2>
     <a class="big-mail magnetic" href="${esc(mailto(`${app.name} support`))}" data-contact data-topic="${esc(`${app.name} support`)}">${breakAtSign(site.email)}</a>
     <p>${esc(site.replyTime || "")}</p>
+    ${postal("contact-address", true)}
   </div>
 </section>`;
 
@@ -1514,7 +1538,7 @@ function policySections(app) {
     "contact",
     "Contact us",
     `<p>If you have questions about this policy or your data, contact:</p>
-     <p class="contact-block"><strong>${esc(site.brand)}</strong><br>Developer of ${N}<br>${site.location ? esc(site.location) + "<br>" : ""}${mail}</p>`
+     <p class="contact-block"><strong>${esc(site.brand)}</strong><br>${site.company ? companyName() + "<br>" : ""}Developer of ${N}<br>${site.company ? addressLines().map(esc).join("<br>") + "<br>" : site.location ? esc(site.location) + "<br>" : ""}${mail}</p>`
   );
 
   return S;
@@ -1685,7 +1709,7 @@ const llms = [
   "",
   `> ${plain(site.intro)}`,
   "",
-  `${site.brand} is run by ${site.developer}, an independent developer. Contact: ${site.email}. Every app has its own page and its own privacy policy.`,
+  `${site.brand} is run by ${site.developer}, an independent developer.${site.company ? ` Company: ${site.company}, ${addressLines().join(", ")}.` : ""} Contact: ${site.email}. Every app has its own page and its own privacy policy.`,
   "",
   "## Apps",
   "",

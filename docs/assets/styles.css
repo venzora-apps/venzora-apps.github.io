@@ -461,6 +461,9 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
   transition: translate 0.3s var(--ease-out);
 }
 .contact p { font-size: 20px; margin: 0; }
+/* The company's name and address, under the reply time. */
+.contact-address { margin-top: 40px; font: normal 400 16px/1.55 var(--sans); }
+.contact-address strong { font-weight: 700; letter-spacing: 0.01em; }
 
 /* ── "Write to me" box ─────────────────────────────────────────────────── */
 /* Set out like a short email: To, From, About, then the message, in one
@@ -510,6 +513,8 @@ a.sticker:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
 .write-actions .btn:disabled { opacity: 0.65; cursor: progress; }
 .write-alt { margin: 0; color: var(--ink-2); font-size: 15px; }
 .write-alt a, .write-note a { color: var(--ink); font-weight: 650; }
+.write-address { margin: 12px 0 0; color: var(--ink-3); font: normal 400 13.5px/1.5 var(--sans); }
+.write-address strong { font-weight: 650; color: var(--ink-2); }
 .write-note { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 14px; line-height: 1.5; }
 
 .write-done { padding-block: clamp(32px, 5vw, 48px); }
@@ -839,6 +844,8 @@ a.tmock:active { scale: 0.98; }
 .site-footer h2 { font: 700 15.5px/1.3 var(--sans); color: var(--ink); margin-bottom: 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .site-footer a { color: var(--ink-2); }
+.footer-address { margin-top: 14px; font-style: normal; }
+.footer-address strong { font-weight: 650; color: var(--ink); }
 .footer-base { padding-top: 24px; color: var(--ink-3); }
 
 /* ── Not found ────────────────────────────────────────────────────────── */
