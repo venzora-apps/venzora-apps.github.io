@@ -1512,7 +1512,13 @@ function policySections(app) {
     age === 0
       ? `<p>${N} is suitable for all ages. It doesn’t collect personal information from anyone, children under 13 included${local ? ": everything it saves stays on your device" : ""}. If you have a question about a child’s use of ${N}, contact ${mail}.</p>`
       : age >= 18
-      ? `<p>You must be at least 18 years old to use ${N}. We don’t knowingly collect information from anyone under 18. If you believe someone under 18 has an account, contact ${mail} and we’ll remove it.</p>`
+      ? `<p>You must be at least 18 years old to use ${N}. We don’t knowingly collect information from anyone under 18.${
+          acc.required
+            ? ` If you believe someone under 18 has an account, contact ${mail} and we’ll remove it.`
+            : local
+              ? ` ${N} sends nothing to us, so we hold no information about anyone, children included.`
+              : ` If you believe someone under 18 has given us personal information, contact ${mail} and we’ll delete it.`
+        }</p>`
       : `<p>${N} is not directed at children under ${age}, and we don’t knowingly collect personal information from them.${
           local ? "" : ` If you believe a child has given us personal information, contact ${mail} and we’ll delete it.`
         }</p>`

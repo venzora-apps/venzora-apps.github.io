@@ -12,6 +12,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Driftly](https://venzora-apps.github.io/driftly/): Driftly is a white noise mixer that helps you relax, focus and drift off by layering up to six of its 50 built-in sounds, like rain, fans, ocean waves and brown noise, each at its own volume, with a sleep timer that fades the sound out.
 - [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
 - [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
+- [GLP-1 Tracker](https://venzora-apps.github.io/glp-1-tracker/): GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
 
 ## Privacy policies
 
@@ -21,6 +22,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Driftly privacy policy](https://venzora-apps.github.io/driftly/privacy/): Driftly collects no data of any kind. There's no account, no analytics, no tracking and no internet connection: every sound is inside the app, and your mixes, favorites and settings stay on your phone.
 - [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your income, goals and purchases, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
 - [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
+- [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
 
 ## Quran Widget
 
@@ -252,3 +254,54 @@ Women can make their activities visible to women only, and anyone can report or 
 - Group chat: Every activity has its own chat, open only to approved participants.
 - Women-only activities: Women can make an activity visible only to other women.
 - Report & block: Report a user or incident in a few taps, and block anyone you don't want to see.
+
+## GLP-1 Tracker
+
+GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
+Log the date, the medication, the dose you were prescribed and where you injected. The app shows the site you used least recently, so you can rotate calmly, and a quiet check asks before you log a second shot too soon.
+Track your weight and see your change over time, note side effects and how strong they felt, and log food, protein, fiber and water against goals you set. The Shots tab can draw an estimated level curve from the shots you log and your medication's published half-life. It is always labeled Estimated, and it is not a blood test.
+There's no account, no ads and no tracking, and GLP-1 Tracker works without an internet connection. Everything stays on your phone. It is a personal log, not a medical device: it does not diagnose, treat, cure or prevent any medical condition, it never suggests or calculates a dose, and it doesn't change your treatment.
+
+- Kind of app: Health
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Shot log: Date, time, medication, dose and injection site, with optional pain, side effects and notes.
+- Site rotation: A body map shows when you last used each site, and which one is next.
+- Countdown and reminders: A ring counts down to your next shot. Reminders come from your phone, so they work offline.
+- A second-shot check: A quiet check asks before you log a second shot too soon.
+- Weight and progress: Your change over time, your weekly average and how far you are from your goal.
+- Side effects: Note what you felt and how strong it was.
+- Protein, fiber and water: Log food from a built-in list of over 200 common foods, against daily goals you set.
+- Estimated level: A curve drawn from your shots and the medication's published half-life, always labeled Estimated.
+- Doctor report: A one-page PDF of your shots, doses, sites, side effects and weight, for your next visit.
+- Progress photos: Add photos that stay in the app on your phone.
+- App lock: Face ID on iPhone. Fingerprint, face or screen lock on Android.
+- Backup file: Export your records to a file you keep, and import it on a new phone.
+- iPhone widget: Your countdown on the Home Screen and Lock Screen.
+- Light or dark: Light or dark mode, and four color themes.
+
+### Questions people ask
+
+**Is there a GLP-1 tracker app that works without an account?**
+Yes. GLP-1 Tracker needs no account and no internet connection. Everything you log, from shots and doses to weight and food, stays on your phone.
+
+**Can GLP-1 Tracker remind me when my next shot is due?**
+Yes. Pick your shot day and time, and GLP-1 Tracker reminds you then. Reminders are scheduled on your phone, so they work offline, and the Today screen counts down to your next shot.
+
+**How do I keep track of my injection sites?**
+GLP-1 Tracker shows a body map with six sites, four on the stomach and one on each thigh, and the date you last used each one. It points to the site you used least recently.
+
+**Does GLP-1 Tracker tell me what dose to take?**
+No. GLP-1 Tracker never suggests or calculates a dose. You enter the dose you were prescribed. Please ask your prescriber about your dose.
+
+**What is the estimated level in GLP-1 Tracker?**
+It's a curve drawn from the shots you log and your medication's published half-life, and it's always labeled Estimated. It is not a blood test, your real level differs, and it's never used to suggest a dose.
+
+**Can I share my GLP-1 shot log with my doctor?**
+Yes. GLP-1 Tracker makes a one-page PDF of your shots, doses, injection sites, side effects and weight for the dates you pick, and you share it the way you choose.
+
+**Does GLP-1 Tracker collect my health data?**
+No. GLP-1 Tracker sends nothing off your phone. There's no account, server, analytics or ads, and it doesn't connect to Apple Health or Health Connect. Deleting the app deletes its data, so export a backup first if you want to keep it.
