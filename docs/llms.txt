@@ -13,6 +13,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
 - [Astraline](https://venzora-apps.github.io/astraline/): Astraline is a daily horoscope app that gives each zodiac sign a reading for the day, the week and the month, and closes every daily reading on what the moon is actually doing.
 - [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
+- [Bible Tracker](https://venzora-apps.github.io/bible-tracker/): Bible Tracker is a Bible reading app that helps you read a little every day by giving you one short page each morning: a verse, a reflection and a prayer. It takes about four minutes, and a ribbon keeps count of the days you read.
 - [GLP-1 Tracker](https://venzora-apps.github.io/glp-1-tracker/): GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
 
 ## Privacy policies
@@ -24,6 +25,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your income, goals and purchases, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
 - [Astraline privacy policy](https://venzora-apps.github.io/astraline/privacy/): Astraline collects no personal data. There's no account, no ads, no analytics and no tracking. Your sign, saved readings and settings stay on your phone. The only request the app makes is a public-holiday lookup with a country code and a year.
 - [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
+- [Bible Tracker privacy policy](https://venzora-apps.github.io/bible-tracker/privacy/): Bible Tracker has no account, no ads, no analytics and no tracking. What you read, mark and ask stays on your phone. The app only goes online to download a Bible translation or a reading voice you asked for.
 - [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
 
 ## Quran Widget
@@ -299,6 +301,43 @@ Women can make their activities visible to women only, and anyone can report or 
 - Group chat: Every activity has its own chat, open only to approved participants.
 - Women-only activities: Women can make an activity visible only to other women.
 - Report & block: Report a user or incident in a few taps, and block anyone you don't want to see.
+
+## Bible Tracker
+
+Bible Tracker is a Bible reading app that helps you read a little every day by giving you one short page each morning: a verse, a reflection and a prayer. It takes about four minutes, and a ribbon keeps count of the days you read.
+Each day comes with a Renaissance painting chosen for what the verse says, with a note on what it shows and where it hangs.
+The King James Version and the World English Bible are built in, and six more English translations can be downloaded. On Android, Bible Tracker also comes in Spanish, German, French, Italian and Russian, each with its own Bible. The iPhone version is in English for now.
+There is no account, no ads and no analytics. The app goes online only to download a translation or a reading voice you asked for.
+
+- Kind of app: Faith
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- App Store: https://apps.apple.com/app/id6808813663
+- A daily reading: A verse, a reflection and a prayer, chosen from what you say would help most.
+- The whole Bible, offline: Read, search and highlight without a connection.
+- Read aloud: Use your phone's own voice, or download an optional natural English one.
+- Plans and stories: 18 plans for study, reading and listening, and eight Bible stories retold.
+- Streak and calendar: See the days you read, and the seasons and feasts of the church year.
+- Ask: Type what is on your mind. Answers come from a library inside the app.
+
+### Questions people ask
+
+**Does Bible Tracker work offline?**
+Yes. The King James Version and the World English Bible are built into Bible Tracker. Six more English translations can be downloaded and then work offline too.
+
+**Which languages does Bible Tracker support?**
+On Android: English, Spanish, German, French, Italian and Russian, each with its own Bible built in. The iPhone version is in English for now.
+
+**Is Bible Tracker free?**
+Yes. Bible Tracker has no ads, no subscription and no in-app purchases.
+
+**Does Bible Tracker need an account?**
+No. There is nothing to sign up for, and what you read and mark stays on your phone.
+
+**Does Bible Tracker collect my data?**
+No. It has no analytics, no ads and no tracking. Questions you type into Ask are answered on your phone and never sent anywhere.
 
 ## GLP-1 Tracker
 
