@@ -68,6 +68,7 @@ export default {
     { name: "Finance", word: "money", icon: "coin", color: "#7C5CFC" },
     { name: "Social", word: "friends", icon: "people", color: "#2563EB" },
     { name: "Outdoors", word: "fishing trips", icon: "wave", color: "#2F8F5B" },
+    { name: "Astrology", word: "stargazing", icon: "spark", color: "#8A3E6B" },
     { name: "Games", word: "free time", icon: "game", color: "#D63AB8" },
     { name: "Utilities", word: "everyday tasks", icon: "tools", color: "#FFB020" },
   ],
