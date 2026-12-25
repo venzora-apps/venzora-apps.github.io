@@ -15,6 +15,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
 - [Bible Tracker](https://venzora-apps.github.io/bible-tracker/): Bible Tracker is a Bible reading app that helps you read a little every day by giving you one short page each morning: a verse, a reflection and a prayer. It takes about four minutes, and a ribbon keeps count of the days you read.
 - [GLP-1 Tracker](https://venzora-apps.github.io/glp-1-tracker/): GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
+- [Conduit Coach](https://venzora-apps.github.io/conduit-coach/): Conduit Coach is a conduit bending calculator that shows electricians and apprentices where to mark the pipe, then walks through each bend one picture at a time.
 
 ## Privacy policies
 
@@ -27,6 +28,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
 - [Bible Tracker privacy policy](https://venzora-apps.github.io/bible-tracker/privacy/): Bible Tracker has no account, no ads, no analytics and no tracking. What you read, mark and ask stays on your phone. The app only goes online to download a Bible translation or a reading voice you asked for.
 - [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
+- [Conduit Coach privacy policy](https://venzora-apps.github.io/conduit-coach/privacy/): Conduit Coach collects no personal data. There's no account, no ads, no analytics and no tracking. Your jobs, notes and measurements stay on your phone, and the app sends them nowhere.
 
 ## Quran Widget
 
@@ -389,3 +391,49 @@ Yes. GLP-1 Tracker makes a one-page PDF of your shots, doses, injection sites, s
 
 **Does GLP-1 Tracker collect my health data?**
 No. GLP-1 Tracker sends nothing off your phone. There's no account, server, analytics or ads, and it doesn't connect to Apple Health or Health Connect. Deleting the app deletes its data, so export a backup first if you want to keep it.
+
+## Conduit Coach
+
+Conduit Coach is a conduit bending calculator that shows electricians and apprentices where to mark the pipe, then walks through each bend one picture at a time.
+It covers eight bends in 1/2, 3/4, 1 and 1 1/4 inch EMT: 90° stub-up, offset, back-to-back, 3-point saddle, 4-point saddle, kicked 90, rolling offset and parallel offsets. You set the take-up cast on your own bender, and choose trade or exact multipliers.
+Four wiring tools sit beside the bends: conduit fill, box fill, voltage drop and Ohm's law. Results can be saved to a job with a note, so you can find them again on site.
+Everything works with no signal. There's no account, no ads and nothing to buy. Make one test bend with your own bender before a full run: the app helps with the arithmetic, and doesn't replace your local electrical code, your inspector or your training.
+
+- Kind of app: Utilities
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Eight conduit bends: 90° stub-up, offset, back-to-back, 3-point and 4-point saddles, kicked 90, rolling offset and parallel offsets.
+- A picture for every step: Where the mark goes, which way the bender faces and how far to bend.
+- Tape fractions: Answers to the nearest 1/16 inch, not decimals.
+- Your bender's take-up: Set it for each pipe size, because it differs by maker.
+- Trade or exact: Use the rounded multipliers printed on benders, or the exact ones.
+- Conduit fill: How full the pipe is, how many more wires fit and the smallest size that works.
+- Box fill: The space your wires, grounds, devices and clamps need, in cubic inches.
+- Voltage drop: Volts lost, percent and the smallest wire inside your limit, in copper or aluminum.
+- Saved jobs: Keep results together by job, with a note for each one.
+
+### Questions people ask
+
+**Is there a conduit bending app with no ads?**
+Yes. Conduit Coach has no ads, no account and nothing to buy. Every bend and every wiring tool is open from the first launch.
+
+**Does Conduit Coach work offline?**
+Yes. Conduit Coach does all of its maths on your phone, so it works with no signal.
+
+**Which conduit bends can Conduit Coach calculate?**
+Conduit Coach covers eight: 90° stub-up, offset, back-to-back 90s, 3-point saddle, 4-point saddle, kicked 90, rolling offset and parallel offsets.
+
+**What pipe sizes does Conduit Coach support?**
+Conduit Coach works with 1/2, 3/4, 1 and 1 1/4 inch EMT.
+
+**Does Conduit Coach give answers in fractions?**
+Yes. Conduit Coach shows marks as tape fractions, to the nearest 1/16 inch.
+
+**Can an apprentice use Conduit Coach to learn bending?**
+Yes. Conduit Coach splits each bend into short steps, and every step has a picture. It isn't a course and has no exam questions.
+
+**Does Conduit Coach collect my data?**
+No. Your jobs, notes and measurements stay on your phone. The app has no account, no analytics and no tracking.
