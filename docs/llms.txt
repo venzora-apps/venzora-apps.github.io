@@ -10,7 +10,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [TideBite](https://venzora-apps.github.io/tidebite/): TideBite is a fishing forecast app that helps anglers choose when to go fishing by scoring every hour from 0 to 100 for their fish and their spot, using the moon, light, air pressure, wind, tide, water temperature and rain.
 - [Retro Arcade: Snake & Blocks](https://venzora-apps.github.io/retro-arcade/): Retro Arcade: Snake & Blocks is a retro handheld game app that helps you pass a few spare minutes by putting six classic games on one screen: Blocks, Snake, Merge, Shooter, Racing and Breaker, all playable offline.
 - [Driftly](https://venzora-apps.github.io/driftly/): Driftly is a white noise mixer that helps you relax, focus and drift off by layering up to six of its 50 built-in sounds, like rain, fans, ocean waves and brown noise, each at its own volume, with a sleep timer that fades the sound out.
-- [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
+- [SpendSense](https://venzora-apps.github.io/spendsense/): SpendSense turns prices into time. Type in what something costs and it shows how many hours of your own work it takes to pay for it.
 - [Astraline](https://venzora-apps.github.io/astraline/): Astraline is a daily horoscope app that gives each zodiac sign a reading for the day, the week and the month, and closes every daily reading on what the moon is actually doing.
 - [JoinDo](https://venzora-apps.github.io/joindo/): JoinDo helps you find people near you who want to do the same things: a cricket match, an evening walk, a shopping trip or a weekend tour.
 - [Bible Tracker](https://venzora-apps.github.io/bible-tracker/): Bible Tracker is a Bible reading app that helps you read a little every day by giving you one short page each morning: a verse, a reflection and a prayer. It takes about four minutes, and a ribbon keeps count of the days you read.
@@ -23,7 +23,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [TideBite privacy policy](https://venzora-apps.github.io/tidebite/privacy/): TideBite has no account, no ads, no analytics and no tracking. Your spots, catches, photos and settings stay on your phone. To make a forecast, the app sends your spot's coordinates, rounded to about 10 metres, to free public weather and tide services. We never receive them.
 - [Retro Arcade: Snake & Blocks privacy policy](https://venzora-apps.github.io/retro-arcade/privacy/): Retro Arcade: Snake & Blocks works entirely offline. Your settings and high scores are saved only on your device. We never receive them, so we can't see, sell or share them. There are no accounts, no ads, no analytics and no tracking.
 - [Driftly privacy policy](https://venzora-apps.github.io/driftly/privacy/): Driftly collects no data of any kind. There's no account, no analytics, no tracking and no internet connection: every sound is inside the app, and your mixes, favorites and settings stay on your phone.
-- [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your income, goals and purchases, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
+- [SpendSense privacy policy](https://venzora-apps.github.io/spendsense/privacy/): SpendSense works offline. Everything you enter, including your pay, goals and prices, is saved only on your device. We never receive it, so we can't see it, sell it or share it.
 - [Astraline privacy policy](https://venzora-apps.github.io/astraline/privacy/): Astraline collects no personal data. There's no account, no ads, no analytics and no tracking. Your sign, saved readings and settings stay on your phone. The only request the app makes is a public-holiday lookup with a country code and a year.
 - [JoinDo privacy policy](https://venzora-apps.github.io/joindo/privacy/): JoinDo needs an account and a one-time identity check to keep meetups safe. Your CNIC details are stored encrypted, your contact details are never shown to other users, and we never sell your data.
 - [Bible Tracker privacy policy](https://venzora-apps.github.io/bible-tracker/privacy/): Bible Tracker has no account, no ads, no analytics and no tracking. What you read, mark and ask stays on your phone. The app only goes online to download a Bible translation or a reading voice you asked for.
@@ -225,21 +225,23 @@ Yes. Driftly is free on the App Store for iPhone and iPad now, and it's coming t
 
 ## SpendSense
 
-SpendSense turns prices into time. Type in what something costs and it shows how many hours you'd have to work to pay for it, and what that money could grow into if you kept it instead.
-It's a calm way to pause before you buy, with no guilt and no spreadsheets. Set a savings goal, log the purchases you decide to skip, and watch your progress add up.
-Everything stays on your phone. There's no cloud account, no ads and no tracking.
+SpendSense turns prices into time. Type in what something costs and it shows how many hours of your own work it takes to pay for it.
+Then you decide: keep the money, wait, or buy it. What you keep counts toward a savings goal you choose, and you see how many days sooner you could get there. Not sure? Wait, and SpendSense can ask you again when the wait is over.
+SpendSense is completely free, with nothing to buy inside the app. Everything stays on your phone. There's no account, no bank login, no ads and no tracking. SpendSense doesn't hold or move your money, and it isn't financial advice.
 
 - Kind of app: Finance
 - Works on: Android and iPhone
 - Account: not needed
 - Ads: none
 - Status: Coming soon
-- Price → hours: Converts any price into hours of work, based on your salary or hourly rate.
-- 10-year projection: Shows what a skipped purchase could grow into if you saved or invested it instead.
-- Savings goals: Pick something you're saving for and see how close each decision brings you.
-- 100-day envelope challenge: Open one envelope a day and watch your savings vault grow.
-- Milestones: Celebrate your progress as better habits stick.
+- Price to hours: Any price as hours, minutes and workdays of your own work.
+- Savings goals: Name a goal and an amount, and switch between several.
+- Wait first: Give it 24 hours, or longer for big things, with a reminder if you want one.
+- A last chance: About to buy it anyway? Change your mind with one tap.
+- History: What you kept and what you bought, month by month.
 - Home-screen widget: Keep your goal in sight without opening the app.
+- Your data is yours: Save a backup file, export a spreadsheet, or erase everything.
+- Dark or light: Follows your phone.
 
 ## Astraline
 
