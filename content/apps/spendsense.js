@@ -69,7 +69,7 @@ export default {
   // Matches SpendSense 2.0.0: src/store/store.ts (what is saved), src/lib/backup.ts, src/lib/reminders.ts.
   // The app makes no network requests of its own.
   privacy: {
-    effectiveDate: "2026-12-18",
+    effectiveDate: "2026-12-26",
     lastUpdated: "2026-12-26",
 
     // The iPhone app is Aivanaa LLC's.
@@ -86,6 +86,7 @@ export default {
       { data: "Your pay (by year, month, week or hour) and your working hours", why: "To turn prices into hours of work.", where: "Only on your device" },
       { data: "Prices you check: the amount, your decision and the date, and a name and category if you add them", why: "To show your history and what you've kept.", where: "Only on your device" },
       { data: "Savings goals: a name and an amount", why: "To show how far along you are.", where: "Only on your device" },
+      { data: "The kind of thing that tempts you most, if you choose one when you start", why: "To put it first when you check a price.", where: "Only on your device" },
       { data: "Currency, waiting and reminder settings", why: "To show amounts in your currency and remember your choices.", where: "Only on your device" },
     ],
 
