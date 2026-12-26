@@ -65,7 +65,16 @@ export default {
     { q: "Can an apprentice use Conduit Coach to learn bending?", a: "Yes. Conduit Coach splits each bend into short steps, and every step has a picture. It isn't a course and has no exam questions." },
     { q: "Does Conduit Coach collect my data?", a: "No. Your jobs, notes and measurements stay on your phone. The app has no account, no analytics and no tracking." },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: "screenshots/conduit-coach/01.jpg", caption: "An offset, with its two marks in tape fractions" },
+    { src: "screenshots/conduit-coach/02.jpg", caption: "One step of a bend, with the bender on the mark" },
+    { src: "screenshots/conduit-coach/03.jpg", caption: "The bends to pick from" },
+    { src: "screenshots/conduit-coach/04.jpg", caption: "Conduit fill, and how many more wires fit" },
+    { src: "screenshots/conduit-coach/05.jpg", caption: "Voltage drop compared for four wire sizes" },
+    { src: "screenshots/conduit-coach/06.jpg", caption: "The box space your wires and devices need" },
+    { src: "screenshots/conduit-coach/07.jpg", caption: "Results saved with the job" },
+    { src: "screenshots/conduit-coach/08.jpg", caption: "The dark look, on a 3-point saddle" },
+  ],
 
   // ── Privacy policy ────────────────────────────────────────────────────────
   // The app makes no network requests of its own. The only outside service is the phone's
@@ -85,7 +94,7 @@ export default {
     account: { required: false },
 
     collected: [
-      { data: "The measurements you type, your pipe size and your bender's take-up", why: "To work out your answers, and to show the same numbers next time.", where: "Only on your device" },
+      { data: "The measurements you type, your pipe size, your bender's take-up and your answers to the setup questions", why: "To work out your answers, and to show the same numbers next time.", where: "Only on your device" },
       { data: "Jobs you save, with their names and notes", why: "So you can open a result again later.", where: "Only on your device" },
       { data: "The days you opened the app, and how many results you saved", why: "To choose a fair moment to ask for a rating, and not to ask too often.", where: "Only on your device" },
     ],
