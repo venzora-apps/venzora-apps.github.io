@@ -64,7 +64,7 @@ const VERSION = Date.now().toString(36);
 // ── Checks ──────────────────────────────────────────────────────────────────
 const problems = [];
 const warnings = [];
-const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "game", "sleep"];
+const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "plane", "game", "sleep"];
 const CAT_NAMES = (site.categories || []).map((c) => c.name);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const need = (ok, file, msg) => { if (!ok) problems.push(`${file}: ${msg}`); };
@@ -261,6 +261,7 @@ const ICONS = {
   book: `<path d="M4 5.5c2.7-.9 5.4-.6 8 1.1 2.6-1.7 5.3-2 8-1.1v13c-2.7-.9-5.4-.6-8 1.1-2.6-1.7-5.3-2-8-1.1v-13ZM12 6.6v13"/>`,
   leaf: `<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14ZM5 19l7-7"/>`,
   spark: `<path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2Z"/>`,
+  plane: `<path d="M20.5 3.5 3.5 10.200l6.800 3.300 3.300 6.800ZM20.5 3.5l-10.200 10"/>`,
   wave: `<path d="M3 9.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0M3 15.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/>`,
   game: `<rect x="2.8" y="7" width="18.4" height="11" rx="5.5"/><path d="M7.5 10.6v3.8M5.6 12.5h3.8"/><circle cx="15.6" cy="11.4" r=".6"/><circle cx="17.6" cy="13.6" r=".6"/>`,
   sleep: `<path d="M3.5 6.5h7.5l-7.5 9h7.5M14 11.5h6l-6 7h6"/>`,
@@ -1500,7 +1501,9 @@ function policySections(app) {
       : `<p>${
           local
             ? `To delete all ${N} data, uninstall the App or clear its data in your phone’s settings. This is permanent.`
-            : `To delete your data, email ${mail} and we’ll delete it within ${acc.days || 30} days.`
+            : acc.inApp
+              ? `${md(acc.inApp, app)} You can also email ${mail} and we’ll delete it within ${acc.days || 30} days.`
+              : `To delete your data, email ${mail} and we’ll delete it within ${acc.days || 30} days.`
         }</p>`
   );
 

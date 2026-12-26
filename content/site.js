@@ -59,7 +59,7 @@ export default {
   //   name:  must match the category written in an app's file
   //          (SpendSense says category: "Finance").
   //   word:  how it reads in the heading.
-  //   icon:  moon, heart, coin, people, tools, book, leaf, spark, wave, game or sleep.
+  //   icon:  moon, heart, coin, people, tools, book, leaf, spark, wave, plane, game or sleep.
   //   color: the sticker's colour. Text on it turns dark or white by itself.
   categories: [
     { name: "Faith", word: "faith", icon: "moon", color: "#0E9384" },
@@ -68,6 +68,7 @@ export default {
     { name: "Finance", word: "money", icon: "coin", color: "#7C5CFC" },
     { name: "Social", word: "friends", icon: "people", color: "#2563EB" },
     { name: "Outdoors", word: "fishing trips", icon: "wave", color: "#2F8F5B" },
+    { name: "Travel", word: "flights", icon: "plane", color: "#274C68" },
     { name: "Astrology", word: "stargazing", icon: "spark", color: "#8A3E6B" },
     { name: "Games", word: "free time", icon: "game", color: "#D63AB8" },
     { name: "Utilities", word: "everyday tasks", icon: "tools", color: "#FFB020" },

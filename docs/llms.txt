@@ -16,6 +16,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Bible Tracker](https://venzora-apps.github.io/bible-tracker/): Bible Tracker is a Bible reading app that helps you read a little every day by giving you one short page each morning: a verse, a reflection and a prayer. It takes about four minutes, and a ribbon keeps count of the days you read.
 - [GLP-1 Tracker](https://venzora-apps.github.io/glp-1-tracker/): GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
 - [Conduit Coach](https://venzora-apps.github.io/conduit-coach/): Conduit Coach is a conduit bending calculator that shows electricians and apprentices where to mark the pipe, then walks through each bend one picture at a time.
+- [Evenair](https://venzora-apps.github.io/evenair/): Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
 
 ## Privacy policies
 
@@ -29,6 +30,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Bible Tracker privacy policy](https://venzora-apps.github.io/bible-tracker/privacy/): Bible Tracker has no account, no ads, no analytics and no tracking. What you read, mark and ask stays on your phone. The app only goes online to download a Bible translation or a reading voice you asked for.
 - [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
 - [Conduit Coach privacy policy](https://venzora-apps.github.io/conduit-coach/privacy/): Conduit Coach collects no personal data. There's no account, no ads, no analytics and no tracking. Your jobs, notes and measurements stay on your phone, and the app sends them nowhere.
+- [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair has no accounts and never asks who you are. Your flights are saved on your phone. To make a forecast, the app sends our server the two airports and the time, and nothing about you. We don't sell your data, show ads or track you.
 
 ## Quran Widget
 
@@ -439,3 +441,45 @@ Yes. Conduit Coach splits each bend into short steps, and every step has a pictu
 
 **Does Conduit Coach collect my data?**
 No. Your jobs, notes and measurements stay on your phone. The app has no account, no analytics and no tracking.
+
+## Evenair
+
+Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
+You add a flight inside the mainland US. About half a day before landing, Evenair tells you in plain words where bumps are likely, how strong they may feel and when it should get smooth again. On board it follows the clock, so you can see what comes next even in airplane mode.
+The one-sentence summary is free for every flight, and your first full forecast is free too. After that you can buy 3 flights that never expire, or a yearly plan.
+A forecast can be wrong, and Evenair says so. It is about comfort. It doesn't say whether a flight is safe, and it is not for pilots or for planning flights.
+
+- Kind of app: Travel
+- Works on: Android and iPhone
+- Price: First flight free, then 3 flights for $9.99 or $29.99 a year
+- Account: not needed
+- Ads: none
+- Status: In development
+- Your flight as one line: Slide along it to see any moment, from take-off to landing.
+- Plain words: Smooth, light, moderate or strong, and what each one feels like in your seat.
+- On the plane: See what is likely now and what comes next, with no signal.
+- The route on a map: With the bumpy parts marked.
+- Reminders: When the forecast is out, and before you leave. Your phone posts them itself.
+- What pilots said: After landing, see what pilots near your route reported.
+- Breathe with the window: Slow breaths, in as the shade goes up and out as it comes down.
+- Short answers: Why the engines get quieter, why the wings move, and what that thump was.
+
+### Questions people ask
+
+**Can an app tell me if my flight will have turbulence?**
+It can tell you how likely it is, not promise it. Evenair reads NOAA's turbulence forecast along your route and shows where bumps are likely. In a test against 212 pilot reports, 3 in 10 pilots still reported bumps where the forecast said smooth, and about 6 or 7 in 10 did where it said bumps.
+
+**How early can I see the forecast?**
+For most flights, 13 to 16 hours before landing. Earlier forecasts were not good enough for a single flight in our tests, so Evenair doesn't show them. It can remind you when yours is out.
+
+**Does Evenair work in airplane mode?**
+Yes. Open your flight once before you board. The forecast is saved on your phone and follows the clock in the air.
+
+**Which flights does it cover?**
+Flights inside the mainland US. NOAA's detailed forecast doesn't cover Alaska, Hawaii or other countries.
+
+**Is Evenair free?**
+Partly. The one-sentence summary is free for every flight and your first full forecast is free. After that, 3 flights cost $9.99 and never expire, or a year costs $29.99 and renews until you cancel.
+
+**Does it say whether my flight is safe?**
+No. Evenair is about comfort and only describes how bumpy the air is likely to be.
