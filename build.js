@@ -1448,7 +1448,7 @@ function policySections(app) {
           ? `Your data is kept in ${N}’s private storage on your device, which other apps can’t read. Its safety also depends on your device, so we recommend using a screen lock and keeping your phone’s software up to date.`
           : "We use reasonable technical and organisational measures to protect your information, including encrypted connections (HTTPS). No system is perfectly secure, but we work to protect your data."
     }</p>${
-      local
+      local && p.phoneBackup !== false
         ? `<p>If your phone’s backup is turned on (iCloud on iPhone, Google backup on Android), your phone may include ${N} data in that backup. Backups are handled by Apple or Google under your own account, not by us.</p>`
         : ""
     }`

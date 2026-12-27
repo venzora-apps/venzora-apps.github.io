@@ -183,6 +183,7 @@ export default {
     // Optional custom text. Leave out to use sensible defaults.
     // retention: "How long you keep data.",
     // security: "How you protect data.",
+    // phoneBackup: false, // only if the app keeps its data out of iCloud and Google phone backups
     // serverLocation: "the United States",
 
     // Optional extra sections, shown after "How we share information".

@@ -17,6 +17,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [GLP-1 Tracker](https://venzora-apps.github.io/glp-1-tracker/): GLP-1 Tracker is a shot tracker that helps people on a weekly GLP-1 medicine, such as tirzepatide or semaglutide, keep a simple, private log of their shots, weight, side effects and food, with a countdown to the next shot and reminders on their phone.
 - [Conduit Coach](https://venzora-apps.github.io/conduit-coach/): Conduit Coach is a conduit bending calculator that shows electricians and apprentices where to mark the pipe, then walks through each bend one picture at a time.
 - [Evenair](https://venzora-apps.github.io/evenair/): Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
+- [Notekept](https://venzora-apps.github.io/notekept/): Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
 
 ## Privacy policies
 
@@ -31,6 +32,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
 - [Conduit Coach privacy policy](https://venzora-apps.github.io/conduit-coach/privacy/): Conduit Coach collects no personal data. There's no account, no ads, no analytics and no tracking. Your jobs, notes and measurements stay on your phone, and the app sends them nowhere.
 - [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair has no accounts and never asks who you are. Your flights are saved on your phone. To make a forecast, the app sends our server the two airports and the time, and nothing about you. We don't sell your data, show ads or track you.
+- [Notekept privacy policy](https://venzora-apps.github.io/notekept/privacy/): Notekept works without a connection. What you write, and every photo and file you add, is saved only on your phone. We never receive it, so we can't see it, sell it or share it.
 
 ## Quran Widget
 
@@ -483,3 +485,47 @@ Partly. The one-sentence summary is free for every flight and your first full fo
 
 **Does it say whether my flight is safe?**
 No. Evenair is about comfort and only describes how bumpy the air is likely to be.
+
+## Notekept
+
+Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
+Write an entry when something happens: a late pickup, a call, a school meeting, a good afternoon. Months later you have a numbered record in order, instead of loose messages and photos.
+It is your own record. The other parent doesn't join it and isn't told about it. Notekept is completely free, works fully offline and has no account. It is not legal advice.
+
+- Kind of app: Utilities
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Quick entries: What happened, when, which child and what kind of entry. Your draft is saved if you stop halfway.
+- Photos and files: Add pictures, screenshots and documents to any entry.
+- History that stays: Change an entry and the earlier version is kept. Delete one and a line stays to say so.
+- Find anything: Search your words, or filter by date, child and type.
+- A PDF you can hand over: Numbered entries, photos with matching numbers and page numbers, with a preview first.
+- Its own passcode: Separate from your phone's, with Face ID or fingerprint if you want it.
+- Backups you hold: One file with a password. Restore it on a new phone, iPhone or Android.
+- Never locked in: Make a plain copy that opens on any computer without the app.
+
+### Questions people ask
+
+**Is there a free app to keep a custody journal?**
+Yes. Notekept is completely free, with nothing to buy inside the app and no limit on entries.
+
+**Does the other parent know I use Notekept?**
+Notekept never tells anyone. There is no account and no shared calendar, and the other parent doesn't join. The app's name and icon can still be seen on your phone, so set a passcode in the app and keep your phone's own lock on.
+
+**Will a court accept my Notekept record?**
+That is up to the court, so Notekept makes no promise about it. It keeps your notes dated, in order and easy to read. Ask your lawyer how they would like to receive them.
+
+**Does Notekept work offline?**
+Yes. Everything is saved on your phone and nothing needs the internet.
+
+**What happens if I lose my phone?**
+The record is only on your phone, so it is lost with the phone unless you made a backup. Notekept saves one file, locked with a password, that you keep somewhere else and can restore on a new iPhone or Android phone. We have no copy.
+
+**Can I get my record out of Notekept?**
+Yes. Besides the PDF, you can make a plain copy with your entries as text and as a spreadsheet, and your original photos. It opens on any computer.
+
+**Can someone see that I visited this page?**
+They can if they use the same browser, because it is in the browser's history. If that worries you, delete this visit from the history or use a private window.
