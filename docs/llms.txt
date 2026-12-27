@@ -497,7 +497,8 @@ It is your own record. The other parent doesn't join it and isn't told about it.
 - Price: Free
 - Account: not needed
 - Ads: none
-- Status: Coming soon
+- Status: Testing on Android
+- How to test it on Android: https://venzora-apps.github.io/test/
 - Quick entries: What happened, when, which child and what kind of entry. Your draft is saved if you stop halfway.
 - Photos and files: Add pictures, screenshots and documents to any entry.
 - History that stays: Change an entry and the earlier version is kept. Delete one and a line stays to say so.

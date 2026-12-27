@@ -30,8 +30,8 @@ export default {
   status: "coming-soon",
   platforms: ["Android", "iOS"],
   stores: { googlePlay: "", appStore: "" },
-  // Once the closed test is running with the testers group added in Play Console:
-  //   testing: "com.venzora.notekept",
+  // In closed testing on Google Play: the package name (see testers in content/site.js).
+  testing: "com.venzora.notekept",
   price: "Free",
   order: 12,
   featured: false,
