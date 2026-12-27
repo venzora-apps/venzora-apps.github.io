@@ -52,7 +52,13 @@ export default {
     { title: "Backups you hold", text: "One file with a password. Restore it on a new phone, iPhone or Android." },
     { title: "Never locked in", text: "Make a plain copy that opens on any computer without the app." },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: "screenshots/notekept/01.jpg", caption: "The record, newest first" },
+    { src: "screenshots/notekept/02.jpg", caption: "Writing an entry" },
+    { src: "screenshots/notekept/03.jpg", caption: "One entry with its photo" },
+    { src: "screenshots/notekept/04.jpg", caption: "Choosing what goes in the PDF" },
+    { src: "screenshots/notekept/05.jpg", caption: "Dark mode" },
+  ],
 
   faq: [
     { q: "Is there a free app to keep a custody journal?", a: "Yes. {app} is completely free, with nothing to buy inside the app and no limit on entries." },
