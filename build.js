@@ -647,7 +647,7 @@ function faqItems() {
     `No. ${apps.every((a) => !a.privacy.ads) ? "None of the apps show ads, and none" : "None"} of them sell your data. Each app's privacy policy lists exactly what it collects and why.`,
   ]);
   const where = { device: "keeps everything on your phone; nothing is sent to me", cloud: "keeps your account on its servers so it works across devices", both: "keeps some data on your phone and your account on its servers" };
-  items.push(["Where is my data kept?", apps.map((a) => `<b>${esc(a.name)}</b> ${where[a.privacy.storage]}. <a href="${a.slug}/privacy/">Read the ${esc(a.name)} policy</a>.`).join(" ")]);
+  items.push(["Where is my data kept?", apps.map((a) => `<b>${esc(a.name)}</b> ${a.privacy.kept ? esc(a.privacy.kept) : where[a.privacy.storage]}. <a href="${a.slug}/privacy/">Read the ${esc(a.name)} policy</a>.`).join(" ")]);
   items.push([
     "How do I delete my data?",
     apps

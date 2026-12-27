@@ -31,7 +31,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Bible Tracker privacy policy](https://venzora-apps.github.io/bible-tracker/privacy/): Bible Tracker has no account, no ads, no analytics and no tracking. What you read, mark and ask stays on your phone. The app only goes online to download a Bible translation or a reading voice you asked for.
 - [GLP-1 Tracker privacy policy](https://venzora-apps.github.io/glp-1-tracker/privacy/): GLP-1 Tracker keeps everything on your phone. There's no account, no server, no analytics, no ads and no tracking, and we never receive your shots, weight, food, notes or photos.
 - [Conduit Coach privacy policy](https://venzora-apps.github.io/conduit-coach/privacy/): Conduit Coach collects no personal data. There's no account, no ads, no analytics and no tracking. Your jobs, notes and measurements stay on your phone, and the app sends them nowhere.
-- [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair has no accounts and never asks who you are. Your flights are saved on your phone. To make a forecast, the app sends our server the two airports and the time, and nothing about you. We don't sell your data, show ads or track you.
+- [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair is free and has no accounts, ads or tracking. Your flights are saved only on your phone. To make a forecast, the app sends our server the two airports and the time of the flight, and nothing about you. The server answers and keeps no record of it.
 - [Notekept privacy policy](https://venzora-apps.github.io/notekept/privacy/): Notekept works without a connection. What you write, and every photo and file you add, is saved only on your phone. We never receive it, so we can't see it, sell it or share it.
 
 ## Quran Widget
@@ -448,12 +448,12 @@ No. Your jobs, notes and measurements stay on your phone. The app has no account
 
 Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
 You add a flight inside the mainland US. About half a day before landing, Evenair tells you in plain words where bumps are likely, how strong they may feel and when it should get smooth again. On board it follows the clock, so you can see what comes next even in airplane mode.
-The one-sentence summary is free for every flight, and your first full forecast is free too. After that you can buy 3 flights that never expire, or a yearly plan.
+It is completely free: every flight, every forecast, no ads and nothing to buy.
 A forecast can be wrong, and Evenair says so. It is about comfort. It doesn't say whether a flight is safe, and it is not for pilots or for planning flights.
 
 - Kind of app: Travel
 - Works on: Android and iPhone
-- Price: First flight free, then 3 flights for $9.99 or $29.99 a year
+- Price: Free
 - Account: not needed
 - Ads: none
 - Status: In development
@@ -481,7 +481,7 @@ Yes. Open your flight once before you board. The forecast is saved on your phone
 Flights inside the mainland US. NOAA's detailed forecast doesn't cover Alaska, Hawaii or other countries.
 
 **Is Evenair free?**
-Partly. The one-sentence summary is free for every flight and your first full forecast is free. After that, 3 flights cost $9.99 and never expire, or a year costs $29.99 and renews until you cancel.
+Yes, completely. Every flight gets the full forecast. There are no ads, no purchases and no subscription.
 
 **Does it say whether my flight is safe?**
 No. Evenair is about comfort and only describes how bumpy the air is likely to be.
