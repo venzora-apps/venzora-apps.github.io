@@ -6,8 +6,8 @@ export default {
   slug: "evenair",
   tagline: "See how bumpy your flight may be, and when.",
   category: "Travel",
-  accent: "#274C68", // the app's slate (src/theme/tokens.ts)
-  theme: { highlight: "#E2B162" }, // the amber of the bumps
+  accent: "#1F56A8", // the app's blue (src/theme/tokens.ts)
+  theme: { highlight: "#FFC04D" }, // the amber of the bumps
 
   // ── How the app is shown ──────────────────────────────────────────────────
   pitch: "Know when it may get bumpy.",
@@ -17,7 +17,7 @@ export default {
     "Uses NOAA's turbulence forecast, and says when it was made and how often it is wrong.",
     "Saved on your phone, so it works in airplane mode. No account, no ads, no tracking.",
   ],
-  ui: { screen: "#EEF0F2", surface: "#FFFFFF", text: "#17202A", muted: "#51606E", primary: "#274C68", onPrimary: "#FFFFFF", secondary: "#B06A17", success: "#3F7396", line: "#D3D8DD" },
+  ui: { screen: "#F1F1F1", surface: "#FAFAFA", text: "#2B2B2B", muted: "#5E5E5E", primary: "#1F56A8", onPrimary: "#FAFAFA", secondary: "#A85D00", success: "#2A5AA3", line: "#DEDFE0" },
   showcase: [
     { type: "notification", title: "Your forecast should be ready", text: "Denver to Chicago. Tap to see how your flight looks." },
   ],
@@ -49,10 +49,18 @@ export default {
     { title: "The route on a map", text: "With the bumpy parts marked." },
     { title: "Reminders", text: "When the forecast is out, and before you leave. Your phone posts them itself." },
     { title: "What pilots said", text: "After landing, see what pilots near your route reported." },
-    { title: "Breathe with the window", text: "Slow breaths, in as the shade goes up and out as it comes down." },
+    { title: "Breathe with the light", text: "Slow breaths, in as it rises and out as it comes down." },
     { title: "Short answers", text: "Why the engines get quieter, why the wings move, and what that thump was." },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: "screenshots/evenair/01.jpg", caption: "Your flight in one sentence and one line" },
+    { src: "screenshots/evenair/02.jpg", caption: "Any moment of the flight, and how it may feel" },
+    { src: "screenshots/evenair/03.jpg", caption: "On the plane: when it should be smooth again" },
+    { src: "screenshots/evenair/04.jpg", caption: "The bumpy parts on the map" },
+    { src: "screenshots/evenair/05.jpg", caption: "What the sounds on board mean" },
+    { src: "screenshots/evenair/06.jpg", caption: "Slow breaths along the line" },
+    { src: "screenshots/evenair/07.jpg", caption: "Dark mode" },
+  ],
   faq: [
     { q: "Can an app tell me if my flight will have turbulence?", a: "It can tell you how likely it is, not promise it. Evenair reads NOAA's turbulence forecast along your route and shows where bumps are likely. In a test against 212 pilot reports, 3 in 10 pilots still reported bumps where the forecast said smooth, and about 6 or 7 in 10 did where it said bumps." },
     { q: "How early can I see the forecast?", a: "For most flights, 13 to 16 hours before landing. Earlier forecasts were not good enough for a single flight in our tests, so Evenair doesn't show them. It can remind you when yours is out." },

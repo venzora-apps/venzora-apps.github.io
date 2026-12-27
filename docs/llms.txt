@@ -463,7 +463,7 @@ A forecast can be wrong, and Evenair says so. It is about comfort. It doesn't sa
 - The route on a map: With the bumpy parts marked.
 - Reminders: When the forecast is out, and before you leave. Your phone posts them itself.
 - What pilots said: After landing, see what pilots near your route reported.
-- Breathe with the window: Slow breaths, in as the shade goes up and out as it comes down.
+- Breathe with the light: Slow breaths, in as it rises and out as it comes down.
 - Short answers: Why the engines get quieter, why the wings move, and what that thump was.
 
 ### Questions people ask
