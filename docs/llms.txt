@@ -18,6 +18,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Conduit Coach](https://venzora-apps.github.io/conduit-coach/): Conduit Coach is a conduit bending calculator that shows electricians and apprentices where to mark the pipe, then walks through each bend one picture at a time.
 - [Evenair](https://venzora-apps.github.io/evenair/): Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
 - [Notekept](https://venzora-apps.github.io/notekept/): Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
+- [Pennywhisk](https://venzora-apps.github.io/pennywhisk/): Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
 
 ## Privacy policies
 
@@ -33,6 +34,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Conduit Coach privacy policy](https://venzora-apps.github.io/conduit-coach/privacy/): Conduit Coach collects no personal data. There's no account, no ads, no analytics and no tracking. Your jobs, notes and measurements stay on your phone, and the app sends them nowhere.
 - [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair is free and has no accounts, ads or tracking. Your flights are saved only on your phone. To make a forecast, the app sends our server the two airports and the time of the flight, and nothing about you. The server answers and keeps no record of it.
 - [Notekept privacy policy](https://venzora-apps.github.io/notekept/privacy/): Notekept works without a connection. What you write, and every photo and file you add, is saved only on your phone. We never receive it, so we can't see it, sell it or share it.
+- [Pennywhisk privacy policy](https://venzora-apps.github.io/pennywhisk/privacy/): Pennywhisk works without a connection. Your recipes, prices and photos are saved only on your phone. We never receive them, so we can't see, sell or share them.
 
 ## Quran Widget
 
@@ -530,3 +532,44 @@ Yes. Besides the PDF, you can make a plain copy with your entries as text and as
 
 **Can someone see that I visited this page?**
 They can if they use the same browser, because it is in the browser's history. If that worries you, delete this visit from the history or use a private window.
+
+## Pennywhisk
+
+Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
+Butter gets dearer, and a price that was fine last month may not pay you anymore. Change the price of butter once, and Pennywhisk shows which of your bakes are too cheap now, with a new price for each. It never changes a price by itself.
+Everything works offline and stays on your phone. There is no account, and the app is free.
+
+- Kind of app: Finance
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- A price with your time in it: Choose what an hour of your work should pay. The price covers it.
+- Prices that are too low: Change one grocery and see every bake that no longer pays you enough.
+- Paste a recipe: Copy the ingredients from anywhere. The app finds the amounts and names what it doesn't know.
+- Cups, ounces and grams: A cup of flour weighs less than a cup of sugar. The app knows the difference.
+- Orders: Someone wants 36? See the total, the batches, the hours and what to buy.
+- Nothing hidden: When a grocery has no price yet, the app names it instead of counting it as zero.
+- Your photos: Put a photo of your own bake on its recipe.
+- A copy you keep: Save everything in one file and bring it back on a new phone.
+
+### Questions people ask
+
+**Is there a free app to work out what to charge for baked goods?**
+Yes. Pennywhisk is free, with nothing to buy inside the app. It adds up your ingredients, packing, oven and time, and suggests a price for one piece.
+
+**Does Pennywhisk work offline?**
+Yes. Your recipes and prices are saved on your phone and nothing needs the internet.
+
+**Does Pennywhisk know what groceries cost in my shop?**
+No. It starts with example prices so you can try it, and marks them as examples. Type what you pay, once for each grocery, and every recipe uses it.
+
+**Can Pennywhisk turn cups into grams?**
+Yes. Each grocery has its own weight for a cup. When Pennywhisk doesn't know the weight of something, it asks you instead of guessing.
+
+**Are taxes in the price?**
+No. Pennywhisk doesn't add sales tax or income tax. Ask someone who knows the rules where you live.
+
+**What happens to my recipes if I change my phone?**
+Use Save a copy in Settings. It makes one file with your recipes, prices and photos, and you can bring it back on the new phone. We have no copy.
