@@ -104,20 +104,20 @@ export default {
     services: [
       { id: "apple-iap" },
       { id: "google-play-billing" },
-      // Before release: add the company that hosts the server (for example { id: "render" }) and shorten "Our server" below.
+      { name: "Google Cloud", policy: "https://cloud.google.com/terms/cloud-privacy-notice", why: "Runs our server, in the United States. What our server keeps is stored there, as described above." },
     ],
     ads: false,
     analytics: false,
     tracking: false,
     minimumAge: 13,
     retention:
-      "Flights stay on your device until you remove them. Our server forgets the airports and time of an opened forecast 30 days after the flight. It keeps the random number and the store's purchase number, without any flight, so that flights are counted correctly. In Settings, **Erase everything** deletes your flights from your phone and your routes from our server right away.",
+      "Flights stay on your device until you remove them. Our server forgets the airports and time of an opened forecast 30 days after the flight. It keeps the random number and the store's purchase number, without any flight, so that flights are counted correctly. In Settings, **Erase everything** deletes your flights from your phone and your routes from our server right away. The safety copies our server makes once a day are deleted after 30 days.",
     extraSections: [
       {
         title: "Our server",
         paragraphs: [
-          "Like every server, ours sees the internet address of a phone that connects to it. We use the address only to stop floods of requests, and we don't save it with your flights.",
-          "{app} hasn't been released yet. Before it is, this policy will name the company that runs the server for us.",
+          "Our server is a computer we rent from Google Cloud in the United States. Like every server, it sees the internet address of a phone that connects to it. We use the address only to stop floods of requests, and we don't save it with your flights.",
+          "Once a day we make a safety copy of the random numbers, the store's purchase numbers and the opened flights, so nobody loses a flight they paid for. The copies are private and are deleted after 30 days.",
         ],
       },
       {
