@@ -19,7 +19,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Evenair](https://venzora-apps.github.io/evenair/): Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
 - [Notekept](https://venzora-apps.github.io/notekept/): Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
 - [Pennywhisk](https://venzora-apps.github.io/pennywhisk/): Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
-- [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
+- [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people build straight stairs and railings by turning one height into steps, marks and a guide for the whole work.
 - [Replaymate](https://venzora-apps.github.io/replaymate/): Replaymate is a video delay camera that helps people who train alone, and coaches, see their own movement by showing what the camera saw a few seconds ago.
 - [Ticktrue](https://venzora-apps.github.io/ticktrue/): Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
 - [Fairbeat](https://venzora-apps.github.io/fairbeat/): Fairbeat is a golf tempo trainer that helps golfers who rush their swing keep the same rhythm every time, with three sounds: one for the start, one for the top and one for the hit.
@@ -584,8 +584,8 @@ Use Save a copy in Settings. It makes one file with your recipes, prices and pho
 
 ## Treadwright
 
-Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
-Most stair calculators show a page full of numbers. Treadwright shows one mark at a time, very large, with a picture of where it goes on the board. Your phone can read it out loud while you hold the pencil.
+Treadwright is a stair calculator that helps people build straight stairs and railings by turning one height into steps, marks and a guide for the whole work.
+Most stair calculators show a page full of numbers. Treadwright goes on from there: what to buy, where every pencil mark goes, and how each piece is put up. One step at a time, with a picture of what is new. Your phone can read it out loud while you hold the pencil.
 Everything works offline and stays on your phone. There is no account, and the app is free.
 
 - Kind of app: Utilities
@@ -595,12 +595,14 @@ Everything works offline and stays on your phone. There is no account, and the a
 - Ads: none
 - Status: Coming soon
 - Steps that add up: Fractions are rounded so that the steps always add up to the whole height.
-- One mark at a time: The next number fills the screen. Close the app, and it goes on where you stopped.
+- A guide for the whole work: Seven parts, from buying the wood to the last check. Close the app, and it goes on where you stopped.
+- Every mark on the tape: The pencil marks for the stringer, close up, with the exact line in blue.
+- Only the numbers: Built stairs before? See the lengths, counts and marks without the lessons, or look for one step by its name.
 - Read out loud: Hear the next number while your hands are full.
-- Checked against the rules: United States, Canada, England and Australia, or your own limits. A warning says what is wrong and how to fix it.
+- Checked against the rules: United States, Canada, England and Australia, or your own limits. A warning says what is wrong and how to fix it, and every rule has a page that explains it.
 - Fit a space: Only so much room on the floor? The app works out how deep each step can be.
-- Railings too: Posts and balusters, on the level or beside stairs, with even gaps.
-- What to buy: How many boards and treads, and how long.
+- Railings too: On a deck or beside stairs, with even gaps and a guide of their own: posts, bolts, rails, balusters and the board on top.
+- What to buy: Every board, screw and tool, counted for you, in a list to tick.
 - Inches or metric: Feet and inches down to 1/32, centimetres or millimetres.
 
 ### Questions people ask

@@ -4,17 +4,17 @@ export default {
   // ── Basics ────────────────────────────────────────────────────────────────
   name: "Treadwright",
   slug: "treadwright",
-  tagline: "Plan stairs from one height, then mark the board one number at a time.",
+  tagline: "Plan stairs from one height, and build them one step at a time.",
   category: "Utilities",
   accent: "#1F5BC4",
   theme: { highlight: "#E3B778" },
 
   // ── How the app is shown ──────────────────────────────────────────────────
-  pitch: "Every cut, before you saw.",
+  pitch: "Build your own stairs.",
   lede: "For people who build stairs, a deck or a railing.",
   points: [
     "Type how high it is and get the steps, the marks and what to buy.",
-    "See one mark at a time, large enough to read from the sawhorse, or have it read out loud.",
+    "See how to build it, from the first pencil mark to the last baluster, or look at the numbers only.",
     "Works offline. No account, no ads, nothing locked.",
   ],
   ui: { screen: "#F5F5F5", surface: "#FFFFFF", text: "#111111", muted: "#5F5F5F", primary: "#1F5BC4", onPrimary: "#FFFFFF", secondary: "#E3B778", success: "#1F5BC4", line: "#E2E2E2" },
@@ -22,7 +22,7 @@ export default {
   howItWorks: [
     { title: "Measure the height", text: "From the top of one floor to the top of the next." },
     { title: "Choose the steps", text: "The app starts with the fewest steps the rules allow, and shows what one more would change." },
-    { title: "Mark the board", text: "One mark at a time. It goes on where you stopped." },
+    { title: "Build it part by part", text: "Cut the stringers, put them up, lay the treads, add the railing. It goes on where you stopped." },
     { title: "Take it with you", text: "Every number on one page, to print or send." },
   ],
   icon: "icons/treadwright.png",
@@ -35,26 +35,28 @@ export default {
 
   // ── App page ──────────────────────────────────────────────────────────────
   description: [
-    "Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.",
-    "Most stair calculators show a page full of numbers. Treadwright shows one mark at a time, very large, with a picture of where it goes on the board. Your phone can read it out loud while you hold the pencil.",
+    "Treadwright is a stair calculator that helps people build straight stairs and railings by turning one height into steps, marks and a guide for the whole work.",
+    "Most stair calculators show a page full of numbers. Treadwright goes on from there: what to buy, where every pencil mark goes, and how each piece is put up. One step at a time, with a picture of what is new. Your phone can read it out loud while you hold the pencil.",
     "Everything works offline and stays on your phone. There is no account, and the app is free.",
   ],
   features: [
     { title: "Steps that add up", text: "Fractions are rounded so that the steps always add up to the whole height." },
-    { title: "One mark at a time", text: "The next number fills the screen. Close the app, and it goes on where you stopped." },
+    { title: "A guide for the whole work", text: "Seven parts, from buying the wood to the last check. Close the app, and it goes on where you stopped." },
+    { title: "Every mark on the tape", text: "The pencil marks for the stringer, close up, with the exact line in blue." },
+    { title: "Only the numbers", text: "Built stairs before? See the lengths, counts and marks without the lessons, or look for one step by its name." },
     { title: "Read out loud", text: "Hear the next number while your hands are full." },
-    { title: "Checked against the rules", text: "United States, Canada, England and Australia, or your own limits. A warning says what is wrong and how to fix it." },
+    { title: "Checked against the rules", text: "United States, Canada, England and Australia, or your own limits. A warning says what is wrong and how to fix it, and every rule has a page that explains it." },
     { title: "Fit a space", text: "Only so much room on the floor? The app works out how deep each step can be." },
-    { title: "Railings too", text: "Posts and balusters, on the level or beside stairs, with even gaps." },
-    { title: "What to buy", text: "How many boards and treads, and how long." },
+    { title: "Railings too", text: "On a deck or beside stairs, with even gaps and a guide of their own: posts, bolts, rails, balusters and the board on top." },
+    { title: "What to buy", text: "Every board, screw and tool, counted for you, in a list to tick." },
     { title: "Inches or metric", text: "Feet and inches down to 1/32, centimetres or millimetres." },
   ],
   screenshots: [
-    { src: "screenshots/treadwright/01.jpg", caption: "One mark at a time" },
-    { src: "screenshots/treadwright/02.jpg", caption: "The steps, from one height" },
-    { src: "screenshots/treadwright/03.jpg", caption: "Every new project starts with one question" },
+    { src: "screenshots/treadwright/01.jpg", caption: "It shows you where to cut" },
+    { src: "screenshots/treadwright/02.jpg", caption: "The whole work, part by part" },
+    { src: "screenshots/treadwright/03.jpg", caption: "The steps, from one height" },
     { src: "screenshots/treadwright/04.jpg", caption: "Railings with even gaps" },
-    { src: "screenshots/treadwright/05.jpg", caption: "Dark mode" },
+    { src: "screenshots/treadwright/05.jpg", caption: "Only the numbers, for people who have built before" },
   ],
 
   faq: [
@@ -70,8 +72,8 @@ export default {
   // ── Privacy policy ────────────────────────────────────────────────────────
   // Matches Treadwright 1.0.0: src/data/ (what is saved), app.json (permissions). The app makes no network requests.
   privacy: {
-    effectiveDate: "2026-12-28",
-    lastUpdated: "2026-12-28",
+    effectiveDate: "2026-12-29",
+    lastUpdated: "2026-12-29",
 
     // The iPhone app is Aivana LLC's.
     publishers: { appStore: "Aivana LLC" },
@@ -83,7 +85,7 @@ export default {
     account: { required: false },
 
     collected: [
-      { data: "Your projects: their names, the measurements you type and how far you are with marking the board", why: "To work out the steps and to go on where you stopped.", where: "Only on your device" },
+      { data: "Your projects: their names, the measurements you type, what you ticked and how far you are with the work", why: "To work out the steps and to go on where you stopped.", where: "Only on your device" },
       { data: "Your settings, like the units and the country you build in", why: "To remember your choices.", where: "Only on your device" },
     ],
     uses: [
