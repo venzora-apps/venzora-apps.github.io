@@ -64,7 +64,7 @@ const VERSION = Date.now().toString(36);
 // ── Checks ──────────────────────────────────────────────────────────────────
 const problems = [];
 const warnings = [];
-const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "plane", "game", "sleep"];
+const ICON_NAMES = ["moon", "heart", "coin", "people", "tools", "book", "leaf", "spark", "wave", "plane", "sport", "game", "sleep"];
 const CAT_NAMES = (site.categories || []).map((c) => c.name);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const need = (ok, file, msg) => { if (!ok) problems.push(`${file}: ${msg}`); };
@@ -263,6 +263,7 @@ const ICONS = {
   spark: `<path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2Z"/>`,
   plane: `<path d="M20.5 3.5 3.5 10.200l6.800 3.300 3.300 6.800ZM20.5 3.5l-10.200 10"/>`,
   wave: `<path d="M3 9.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0M3 15.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/>`,
+  sport: `<path d="M7.2 7v10M4.2 9.2v5.6M16.8 7v10M19.8 9.2v5.6M7.2 12h9.6"/>`,
   game: `<rect x="2.8" y="7" width="18.4" height="11" rx="5.5"/><path d="M7.5 10.6v3.8M5.6 12.5h3.8"/><circle cx="15.6" cy="11.4" r=".6"/><circle cx="17.6" cy="13.6" r=".6"/>`,
   sleep: `<path d="M3.5 6.5h7.5l-7.5 9h7.5M14 11.5h6l-6 7h6"/>`,
 };

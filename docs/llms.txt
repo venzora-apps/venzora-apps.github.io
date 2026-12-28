@@ -20,6 +20,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Notekept](https://venzora-apps.github.io/notekept/): Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
 - [Pennywhisk](https://venzora-apps.github.io/pennywhisk/): Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
 - [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
+- [Replaymate](https://venzora-apps.github.io/replaymate/): Replaymate is a video delay camera that helps people who train alone, and coaches, see their own movement by showing what the camera saw a few seconds ago.
 
 ## Privacy policies
 
@@ -37,6 +38,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Notekept privacy policy](https://venzora-apps.github.io/notekept/privacy/): Notekept works without a connection. What you write, and every photo and file you add, is saved only on your phone. We never receive it, so we can't see it, sell it or share it.
 - [Pennywhisk privacy policy](https://venzora-apps.github.io/pennywhisk/privacy/): Pennywhisk works without a connection. Your recipes, prices and photos are saved only on your phone. We never receive them, so we can't see, sell or share them.
 - [Treadwright privacy policy](https://venzora-apps.github.io/treadwright/privacy/): Treadwright works without a connection. Your projects are saved only on your phone. We never receive them, so we can't see, sell or share them.
+- [Replaymate privacy policy](https://venzora-apps.github.io/replaymate/privacy/): Replaymate works without a connection. What the camera sees stays on your phone. We never receive it, so we can't see, sell or share it.
 
 ## Quran Widget
 
@@ -619,3 +621,47 @@ No. It helps you plan and mark. Ask your building office what you need before yo
 
 **What happens to my projects if I change my phone?**
 Use Save a copy in Settings. It makes one file with your projects, and you can bring it back on the new phone. We have no copy.
+
+## Replaymate
+
+Replaymate is a video delay camera that helps people who train alone, and coaches, see their own movement by showing what the camera saw a few seconds ago.
+Lean your phone on something and train in front of it. The picture comes a few seconds late, so you do your jump, lift or swing, look up and see it. Or choose “Only my tries”: the app finds each try, plays it at half speed again and again, and is ready when you are.
+Everything stays on your phone, and nothing is saved until you ask. There is no account, and the app is free.
+
+- Kind of app: Sports
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- 1 to 60 seconds late: Turn the dial until the delay fits your sport. The number is large enough to read from far away.
+- Only your tries: The app sees when you move and when you stop. It leaves out the walking and plays the try.
+- Slow motion: Half, a quarter or an eighth of the speed. Or go picture by picture.
+- Every try in a row: Up to 30 tries wait below the picture. Tap one to see it again.
+- Cut and keep: Take away the start and the end, then keep the try in Photos or send it.
+- Hands off: The buttons go away after six seconds, so nobody changes anything by accident.
+- Your music goes on: The app never uses the microphone, and music from your phone keeps playing.
+- Any way up: Upright, on its side or upside down, on phones and tablets.
+
+### Questions people ask
+
+**Is there a free video delay app without ads?**
+Yes. Replaymate is free, has no ads and nothing to buy inside the app. No part of it is locked.
+
+**What is a video delay camera?**
+It shows the live picture some seconds late. You do a jump or a swing, look at the screen, and see yourself do it, without pressing anything.
+
+**Does Replaymate save everything it films?**
+No. A little more than the last minute, and your last tries, are in the phone's memory and gone when you close the app. Only a try you choose to keep goes to Photos.
+
+**Does Replaymate record sound?**
+No. It has no access to the microphone, so your music goes on and nobody's voice is recorded.
+
+**How does Replaymate know when I do a try?**
+It compares how much of the picture changes from one moment to the next. Stand still, do your try, and stand still again. It doesn't look for faces.
+
+**Which sports does Replaymate work for?**
+Everything where you stay in front of the camera: gymnastics, dance, weights, golf, tennis serves, throws and jumps. With a delay, a coach can use it with a whole group.
+
+**Does Replaymate work offline?**
+Yes. The Android app has no internet permission at all, and the iPhone app needs no connection.
