@@ -21,6 +21,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Pennywhisk](https://venzora-apps.github.io/pennywhisk/): Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
 - [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
 - [Replaymate](https://venzora-apps.github.io/replaymate/): Replaymate is a video delay camera that helps people who train alone, and coaches, see their own movement by showing what the camera saw a few seconds ago.
+- [Ticktrue](https://venzora-apps.github.io/ticktrue/): Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
 
 ## Privacy policies
 
@@ -39,6 +40,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Pennywhisk privacy policy](https://venzora-apps.github.io/pennywhisk/privacy/): Pennywhisk works without a connection. Your recipes, prices and photos are saved only on your phone. We never receive them, so we can't see, sell or share them.
 - [Treadwright privacy policy](https://venzora-apps.github.io/treadwright/privacy/): Treadwright works without a connection. Your projects are saved only on your phone. We never receive them, so we can't see, sell or share them.
 - [Replaymate privacy policy](https://venzora-apps.github.io/replaymate/privacy/): Replaymate works without a connection. What the camera sees stays on your phone. We never receive it, so we can't see, sell or share it.
+- [Ticktrue privacy policy](https://venzora-apps.github.io/ticktrue/privacy/): Ticktrue works without a connection. It listens to your watch, and the sound never leaves the phone. It isn't even saved. We receive nothing, so we can't see, sell or share it.
 
 ## Quran Widget
 
@@ -665,3 +667,47 @@ Everything where you stay in front of the camera: gymnastics, dance, weights, go
 
 **Does Replaymate work offline?**
 Yes. The Android app has no internet permission at all, and the iPhone app needs no connection.
+
+## Ticktrue
+
+Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
+Lay the watch against the lower edge of your phone. After a short while you see how many seconds it gains or loses in a day, how sure the app is, and whether that is very exact, normal, or something for a watchmaker. When the room is too loud or the watch too quiet, the app says so instead of showing a made-up number.
+Every watch with a second hand can also be checked by eye, with three taps today and three tomorrow. There is no account, nothing leaves your phone, and the app is free.
+
+- Kind of app: Utilities
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- One clear number: Seconds a day, with a line that shows where your watch stands between too slow and too fast.
+- Honest: It shows a number only when it is sure, and always says how far off it could be.
+- By eye: Tap when the second hand is on 12, 3 and 6. Do it again a day later. Works for quartz watches too.
+- Tick and tock: See how many times your watch beats in an hour, and how even it is.
+- Every check kept: A small chart shows how a watch changes over the months.
+- Set the time: A countdown says which time to set and when to push the crown in.
+- Your own watches: Each one is drawn the way it looks, with its second hand running.
+- Private: The microphone is on only while you listen. The sound is never saved.
+
+### Questions people ask
+
+**Can a phone really measure how accurate a watch is?**
+Often, yes. A mechanical watch ticks 5 to 10 times a second, and over a minute those ticks show its speed very exactly. The microphone has to hear them, so a quiet room helps, and some watches are too quiet for a phone. Ticktrue tells you when it can't hear yours.
+
+**What is a timegrapher?**
+A machine that listens to a watch and shows how fast it runs. Ticktrue does the main part of that with the microphone of your phone: seconds a day, beats an hour, and how even tick and tock are. It does not measure amplitude.
+
+**How many seconds a day are normal for an automatic watch?**
+Many good automatic watches stay between −35 and +45 seconds a day, which is what Seiko promises for its usual ones. The Swiss office COSC asks −4 to +6 seconds a day of the best movements.
+
+**Does Ticktrue work with quartz watches?**
+By eye, yes. Tap when the second hand is on 12, 3 and 6, and do the same some days later. Listening is only for mechanical watches.
+
+**Does Ticktrue record or save the sound?**
+No. The sound is turned into a curve of how loud it is, and forgotten at once. Nothing is saved or sent, and the Android app has no internet permission at all.
+
+**Is there a free timegrapher app without ads?**
+Yes. Ticktrue is free, has no ads and nothing to buy inside the app. No part of it is locked.
+
+**Why do I get a different number each time?**
+A watch runs a little faster or slower when it lies another way, when it is cold, or when it is not fully wound. Compare checks where the watch lies the same way.
