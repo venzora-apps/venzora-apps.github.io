@@ -19,6 +19,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Evenair](https://venzora-apps.github.io/evenair/): Evenair is a turbulence forecast app that helps nervous flyers see when their flight may get bumpy by reading NOAA's turbulence forecast along their route.
 - [Notekept](https://venzora-apps.github.io/notekept/): Notekept is a private custody journal that helps separated parents keep a dated record of their child's care by saving notes and photos on their phone and turning them into a clear PDF.
 - [Pennywhisk](https://venzora-apps.github.io/pennywhisk/): Pennywhisk is a recipe cost calculator that helps people who bake at home and sell it set a price by adding up ingredients, packing, the oven and their own time.
+- [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
 
 ## Privacy policies
 
@@ -35,6 +36,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Evenair privacy policy](https://venzora-apps.github.io/evenair/privacy/): Evenair is free and has no accounts, ads or tracking. Your flights are saved only on your phone. To make a forecast, the app sends our server the two airports and the time of the flight, and nothing about you. The server answers and keeps no record of it.
 - [Notekept privacy policy](https://venzora-apps.github.io/notekept/privacy/): Notekept works without a connection. What you write, and every photo and file you add, is saved only on your phone. We never receive it, so we can't see it, sell it or share it.
 - [Pennywhisk privacy policy](https://venzora-apps.github.io/pennywhisk/privacy/): Pennywhisk works without a connection. Your recipes, prices and photos are saved only on your phone. We never receive them, so we can't see, sell or share them.
+- [Treadwright privacy policy](https://venzora-apps.github.io/treadwright/privacy/): Treadwright works without a connection. Your projects are saved only on your phone. We never receive them, so we can't see, sell or share them.
 
 ## Quran Widget
 
@@ -573,3 +575,47 @@ No. Pennywhisk doesn't add sales tax or income tax. Ask someone who knows the ru
 
 **What happens to my recipes if I change my phone?**
 Use Save a copy in Settings. It makes one file with your recipes, prices and photos, and you can bring it back on the new phone. We have no copy.
+
+## Treadwright
+
+Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
+Most stair calculators show a page full of numbers. Treadwright shows one mark at a time, very large, with a picture of where it goes on the board. Your phone can read it out loud while you hold the pencil.
+Everything works offline and stays on your phone. There is no account, and the app is free.
+
+- Kind of app: Utilities
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Steps that add up: Fractions are rounded so that the steps always add up to the whole height.
+- One mark at a time: The next number fills the screen. Close the app, and it goes on where you stopped.
+- Read out loud: Hear the next number while your hands are full.
+- Checked against the rules: United States, Canada, England and Australia, or your own limits. A warning says what is wrong and how to fix it.
+- Fit a space: Only so much room on the floor? The app works out how deep each step can be.
+- Railings too: Posts and balusters, on the level or beside stairs, with even gaps.
+- What to buy: How many boards and treads, and how long.
+- Inches or metric: Feet and inches down to 1/32, centimetres or millimetres.
+
+### Questions people ask
+
+**Is there a free stair calculator without ads?**
+Yes. Treadwright is free, has no ads and nothing to buy inside the app. Your projects are never locked.
+
+**Does Treadwright work offline?**
+Yes. The sums happen on your phone and nothing needs the internet, so it works in a basement or on a building site.
+
+**Why don't the steps from other calculators add up to my height?**
+Rounding every step the same way adds a small error each time. Treadwright rounds the height of each step from the floor, so the steps always add up to the whole height.
+
+**Does Treadwright know the building rules where I live?**
+It has common rules for private houses in the United States, Canada, England and Australia, with the year and the source. Your town can ask for something else, so check there before you build.
+
+**Can Treadwright plan stairs with a landing?**
+It plans one straight flight at a time. Plan the part below the landing and the part above it as two projects. Round stairs are not possible.
+
+**Does Treadwright replace an engineer or a building permit?**
+No. It helps you plan and mark. Ask your building office what you need before you start.
+
+**What happens to my projects if I change my phone?**
+Use Save a copy in Settings. It makes one file with your projects, and you can bring it back on the new phone. We have no copy.
