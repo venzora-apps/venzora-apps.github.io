@@ -22,6 +22,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Treadwright](https://venzora-apps.github.io/treadwright/): Treadwright is a stair calculator that helps people who build stairs plan and mark straight stairs by turning one height into steps, marks and a list of boards.
 - [Replaymate](https://venzora-apps.github.io/replaymate/): Replaymate is a video delay camera that helps people who train alone, and coaches, see their own movement by showing what the camera saw a few seconds ago.
 - [Ticktrue](https://venzora-apps.github.io/ticktrue/): Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
+- [Fairbeat](https://venzora-apps.github.io/fairbeat/): Fairbeat is a golf tempo trainer that helps golfers who rush their swing keep the same rhythm every time, with three sounds: one for the start, one for the top and one for the hit.
 
 ## Privacy policies
 
@@ -41,6 +42,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Treadwright privacy policy](https://venzora-apps.github.io/treadwright/privacy/): Treadwright works without a connection. Your projects are saved only on your phone. We never receive them, so we can't see, sell or share them.
 - [Replaymate privacy policy](https://venzora-apps.github.io/replaymate/privacy/): Replaymate works without a connection. What the camera sees stays on your phone. We never receive it, so we can't see, sell or share it.
 - [Ticktrue privacy policy](https://venzora-apps.github.io/ticktrue/privacy/): Ticktrue works without a connection. It listens to your watch, and the sound never leaves the phone. It isn't even saved. We receive nothing, so we can't see, sell or share it.
+- [Fairbeat privacy policy](https://venzora-apps.github.io/fairbeat/privacy/): Fairbeat works without a connection. Your swings and your videos stay on your phone. We receive nothing, so we can't see, sell or share it.
 
 ## Quran Widget
 
@@ -711,3 +713,47 @@ Yes. Ticktrue is free, has no ads and nothing to buy inside the app. No part of 
 
 **Why do I get a different number each time?**
 A watch runs a little faster or slower when it lies another way, when it is cold, or when it is not fully wound. Compare checks where the watch lies the same way.
+
+## Fairbeat
+
+Fairbeat is a golf tempo trainer that helps golfers who rush their swing keep the same rhythm every time, with three sounds: one for the start, one for the top and one for the hit.
+You choose how long a swing takes, how that time is shared between the way back and the way down, and how long the pause is until the next ball. The sounds go on when the screen is off, also with headphones.
+You can also take the rhythm of your own swing. Choose a video of one good swing, mark three moments picture by picture, and practice to exactly that. The video stays on your phone. There is no account, and the app is free.
+
+- Kind of app: Sports
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Any speed: From 0.60 to 3.00 seconds from start to hit, in small steps. Slow and quick are both fine.
+- Your own rhythm: Mark the start, the top and the hit in a video of your swing. Slow motion works too.
+- A pause that fits: Between 2 and 30 seconds from one swing to the next, so there is time for the next ball.
+- Never surprised: Two quiet ticks before every swing. You can turn them off.
+- In your pocket: The sounds go on with the screen off. Stop from the locked screen or with your headphones.
+- Feel it too: The phone taps with each sound, while the screen is on.
+- See it change: Every swing you measure is kept with its date, next to the rhythm you practice.
+- Left-handed too: The golfer on the screen swings the way you do.
+
+### Questions people ask
+
+**What is golf tempo?**
+How long your swing takes, and how that time is shared between the way back and the way down. Many full swings take about three times as long back as down, and many putts and chips about twice as long. Fairbeat lets you practice any of it.
+
+**Which golf swing tempo is the right one?**
+There is no single right one. Good players swing slowly and quickly. What helps is that it is the same every time. Start with what Fairbeat suggests, or measure a swing that felt good and practice to that.
+
+**How can I measure the tempo of my own swing?**
+Take a video of one swing with your phone, in slow motion if it has that. Choose it in Fairbeat and mark three moments: when the club starts, when it turns around, and when it hits the ball. The app then shows how long you took back and down.
+
+**Does Fairbeat work at the range without internet?**
+Yes. Everything is on your phone. There is no account and nothing to load.
+
+**Can I use it with headphones and the screen off?**
+Yes. The sounds go on, and you can stop them from the locked screen or with your headphones. Some wireless headphones play everything a little late, but the time between the three sounds stays exact.
+
+**Is there a free golf tempo app without a subscription?**
+Yes. Fairbeat is free, has no ads and nothing to buy inside the app. No part of it is locked.
+
+**Are my videos uploaded?**
+No. Fairbeat only shows the one video you choose, on your phone. The copy it gets is deleted when you close the page, and the Android app has no internet permission at all.
