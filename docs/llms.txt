@@ -675,7 +675,7 @@ Yes. The Android app has no internet permission at all, and the iPhone app needs
 ## Ticktrue
 
 Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
-Lay the watch against the lower edge of your phone. After a short while you see how many seconds it gains or loses in a day, how sure the app is, and whether that is very exact, normal, or something for a watchmaker. When the room is too loud or the watch too quiet, the app says so instead of showing a made-up number.
+Lay the watch against the lower edge of your phone. After a short while you see how many seconds it gains or loses in a day, how sure the app is, and whether that is very good, normal, or something for a watchmaker. When the room is too loud or the watch too quiet, the app says so instead of showing a made-up number.
 Every watch with a second hand can also be checked by eye, with three taps today and three tomorrow. There is no account, nothing leaves your phone, and the app is free.
 
 - Kind of app: Utilities
@@ -684,13 +684,15 @@ Every watch with a second hand can also be checked by eye, with three taps today
 - Account: not needed
 - Ads: none
 - Status: Coming soon
-- One clear number: Seconds a day, with a line that shows where your watch stands between too slow and too fast.
+- One clear number: Seconds a day, with what it means: very good, normal, too slow or too fast.
 - Honest: It shows a number only when it is sure, and always says how far off it could be.
 - By eye: Tap when the second hand is on 12, 3 and 6. Do it again a day later. Works for quartz watches too.
 - Tick and tock: See how many times your watch beats in an hour, and how even it is.
-- Every check kept: A small chart shows how a watch changes over the months.
+- When to set it again: It says how far off your watch is after a week, and in how many days it is a minute off.
+- Every check kept: A chart shows how a watch changes over the months.
 - Set the time: A countdown says which time to set and when to push the crown in.
-- Your own watches: Each one is drawn the way it looks, with its second hand running.
+- Your own photos: A photo of each watch fills the page. It stays on your phone.
+- Reminders: Once a month, or for the second look by eye. Only if you switch them on.
 - Private: The microphone is on only while you listen. The sound is never saved.
 
 ### Questions people ask

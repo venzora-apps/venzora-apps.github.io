@@ -6,23 +6,23 @@ export default {
   slug: "ticktrue",
   tagline: "Lay your watch against the phone, and see how many seconds a day it gains or loses.",
   category: "Utilities",
-  accent: "#BF450E",
-  theme: { highlight: "#2D5A94" },
+  accent: "#8A5A14",
+  theme: { highlight: "#33271E" },
 
   // ── How the app is shown ──────────────────────────────────────────────────
-  pitch: "Is your watch on time?",
+  pitch: "Is your watch fast or slow?",
   lede: "For people who love mechanical watches.",
   points: [
     "Lay your watch against the phone. It listens to the ticking and counts what it gains or loses in a day.",
-    "One number in plain words, and an honest answer when it can't hear the watch.",
+    "One large number with what it means, and an honest answer when it can't hear the watch.",
     "Works offline. No account, no ads, nothing locked. The sound is never saved.",
   ],
-  ui: { screen: "#F2F2F2", surface: "#FFFFFF", text: "#111111", muted: "#666666", primary: "#BF450E", onPrimary: "#FFFFFF", secondary: "#2D5A94", success: "#F0641E", line: "#E3E3E3" },
+  ui: { screen: "#33271E", surface: "#4F3D30", text: "#FFF8EE", muted: "#E3D7C9", primary: "#FBEFDD", onPrimary: "#2A1D12", secondary: "#F0C27A", success: "#A6DBA4", line: "#5C4A3C" },
   showcase: [],
   howItWorks: [
-    { title: "Draw your watch", text: "Choose the dial, the case and the strap, until it looks like yours." },
-    { title: "Lay it down", text: "Against the lower edge of the phone, in a quiet room." },
-    { title: "Wait for the ring", text: "Between 20 seconds and two minutes. It stops by itself when it is sure." },
+    { title: "Take a photo", text: "Of your watch, so you see at once which one is which. You can skip this." },
+    { title: "Put it against the phone", text: "The crown touches the middle of the lower edge, in a quiet room." },
+    { title: "Let it listen", text: "Usually about a minute. It stops by itself when it is sure." },
     { title: "Read one number", text: "+4.8 means that your watch gains 4.8 seconds in a day." },
   ],
   icon: "icons/ticktrue.png",
@@ -36,23 +36,25 @@ export default {
   // ── App page ──────────────────────────────────────────────────────────────
   description: [
     "Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.",
-    "Lay the watch against the lower edge of your phone. After a short while you see how many seconds it gains or loses in a day, how sure the app is, and whether that is very exact, normal, or something for a watchmaker. When the room is too loud or the watch too quiet, the app says so instead of showing a made-up number.",
+    "Lay the watch against the lower edge of your phone. After a short while you see how many seconds it gains or loses in a day, how sure the app is, and whether that is very good, normal, or something for a watchmaker. When the room is too loud or the watch too quiet, the app says so instead of showing a made-up number.",
     "Every watch with a second hand can also be checked by eye, with three taps today and three tomorrow. There is no account, nothing leaves your phone, and the app is free.",
   ],
   features: [
-    { title: "One clear number", text: "Seconds a day, with a line that shows where your watch stands between too slow and too fast." },
+    { title: "One clear number", text: "Seconds a day, with what it means: very good, normal, too slow or too fast." },
     { title: "Honest", text: "It shows a number only when it is sure, and always says how far off it could be." },
     { title: "By eye", text: "Tap when the second hand is on 12, 3 and 6. Do it again a day later. Works for quartz watches too." },
     { title: "Tick and tock", text: "See how many times your watch beats in an hour, and how even it is." },
-    { title: "Every check kept", text: "A small chart shows how a watch changes over the months." },
+    { title: "When to set it again", text: "It says how far off your watch is after a week, and in how many days it is a minute off." },
+    { title: "Every check kept", text: "A chart shows how a watch changes over the months." },
     { title: "Set the time", text: "A countdown says which time to set and when to push the crown in." },
-    { title: "Your own watches", text: "Each one is drawn the way it looks, with its second hand running." },
+    { title: "Your own photos", text: "A photo of each watch fills the page. It stays on your phone." },
+    { title: "Reminders", text: "Once a month, or for the second look by eye. Only if you switch them on." },
     { title: "Private", text: "The microphone is on only while you listen. The sound is never saved." },
   ],
   screenshots: [
     { src: "screenshots/ticktrue/01.jpg", caption: "One number, and what it means" },
     { src: "screenshots/ticktrue/02.jpg", caption: "Listening to the watch" },
-    { src: "screenshots/ticktrue/03.jpg", caption: "Your watches" },
+    { src: "screenshots/ticktrue/03.jpg", caption: "Your own watch fills the page" },
     { src: "screenshots/ticktrue/04.jpg", caption: "Check it by eye" },
     { src: "screenshots/ticktrue/05.jpg", caption: "Set the time to the second" },
   ],
@@ -68,10 +70,10 @@ export default {
   ],
 
   // ── Privacy policy ────────────────────────────────────────────────────────
-  // Matches Ticktrue 1.0.0: modules/watch-ear (what is heard and what is kept), src/data/, app.json (permissions). The app makes no network requests.
+  // Matches Ticktrue 1.0.0: modules/watch-ear (what is heard and what is kept), src/data/ (photos.ts, remind.ts), app.json (permissions). The app makes no network requests.
   privacy: {
-    effectiveDate: "2026-12-28",
-    lastUpdated: "2026-12-28",
+    effectiveDate: "2026-12-30",
+    lastUpdated: "2026-12-30",
 
     // The iPhone app is Aivana LLC's.
     publishers: { appStore: "Aivana LLC" },
@@ -84,7 +86,8 @@ export default {
 
     collected: [
       { data: "What the microphone hears, while the page “Listen” is open", why: "To work out how your watch runs.", where: "Turned into a curve of how loud it is, in your phone's memory. The sound is forgotten at once, the curve when you close the page" },
-      { data: "Your watches: the names you type, how they look, and the results you keep", why: "To show you how each watch runs and how it changes.", where: "Only on your device" },
+      { data: "Your watches: the names you type, and the results you keep", why: "To show you how each watch runs and how it changes.", where: "Only on your device" },
+      { data: "Photos of your watches, if you take or choose one", why: "To show you at once which watch is which.", where: "Only on your device. The app sees only the photo you take or choose, and keeps the part around the watch" },
       { data: "Your settings, and how exact your phone's clock for sound is", why: "To remember your choices and to correct the results.", where: "Only on your device" },
     ],
     uses: [
@@ -94,11 +97,14 @@ export default {
     notCollected: [
       "The sound itself. It is never saved and never sent",
       "An account, name, email address or phone number",
-      "Your photos, your contacts, or where you are",
+      "Other photos on your phone, your contacts, or where you are",
       "Advertising IDs, analytics, crash reports or usage tracking",
     ],
     permissions: [
       { name: "Microphone", why: "To hear the ticking of your watch, only while the page “Listen” is open in front of you. You can say no and still check your watches by eye." },
+      { name: "Camera", why: "Only when you tap “Take a photo”. You can say no, choose a photo you already have, or use no photo at all." },
+      { name: "Notifications", why: "Only if you switch on a reminder. Your phone keeps the reminders itself, and nothing goes online for them." },
+      { name: "Storage (Android 9 and older)", why: "These versions need it to open the camera. The app reads nothing else with it." },
       { name: "Vibration (Android)", why: "For small touch feedback, and to tap every second when you set a watch." },
     ],
     services: [],
@@ -111,7 +117,7 @@ export default {
       "Your watches and results stay on your phone until you delete them, or remove the app. Because we never receive a copy, we can't recover anything for you. You can save a copy as a file yourself.",
 
     security:
-      "Your watches are in the app's own private storage, which other apps can't read. A copy you save goes where you choose, and is not locked with a password. There is no sound in it.",
+      "Your watches are in the app's own private storage, which other apps can't read. A copy you save goes where you choose, and is not locked with a password. It holds the photos of your watches, and no sound.",
 
     extraSections: [
       {
