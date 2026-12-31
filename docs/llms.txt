@@ -24,6 +24,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Ticktrue](https://venzora-apps.github.io/ticktrue/): Ticktrue is a timegrapher app that helps people with mechanical watches find out how well their watch keeps time by listening to the ticking.
 - [Fairbeat](https://venzora-apps.github.io/fairbeat/): Fairbeat is a golf tempo trainer that helps golfers who rush their swing keep the same rhythm every time, with three sounds: one for the start, one for the top and one for the hit.
 - [Quilt](https://venzora-apps.github.io/quilt/): Quilt is a quilting calculator that helps people make their own quilt by turning one size into the fabric to buy, the pieces to cut and a guide for the whole work.
+- [Deck](https://venzora-apps.github.io/deck/): Deck is a deck calculator that helps people build their own wooden deck by turning one size into a shopping list, a 3D picture and a guide for the whole work.
 
 ## Privacy policies
 
@@ -45,6 +46,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Ticktrue privacy policy](https://venzora-apps.github.io/ticktrue/privacy/): Ticktrue works without a connection. It listens to your watch, and the sound never leaves the phone. It isn't even saved. We receive nothing, so we can't see, sell or share it.
 - [Fairbeat privacy policy](https://venzora-apps.github.io/fairbeat/privacy/): Fairbeat works without a connection. Your swings and your videos stay on your phone. We receive nothing, so we can't see, sell or share it.
 - [Quilt privacy policy](https://venzora-apps.github.io/quilt/privacy/): Quilt works without a connection. Your quilts are saved only on your phone. We never receive them, so we can't see, sell or share them.
+- [Deck privacy policy](https://venzora-apps.github.io/deck/privacy/): Deck works without a connection. Your decks are saved only on your phone. We never receive them, so we can't see, sell or share them.
 
 ## Quran Widget
 
@@ -808,3 +810,51 @@ Yes. Choose centimetres for your ruler and metres for your shop. Blocks and seam
 
 **What happens to my quilts if I change my phone?**
 Use Save a copy in Settings. It makes one file with your quilts, and you can bring it back on the new phone. We have no copy.
+
+## Deck
+
+Deck is a deck calculator that helps people build their own wooden deck by turning one size into a shopping list, a 3D picture and a guide for the whole work.
+Most deck calculators stop at the number of boards. Deck goes on from there: how to set out the strings, how deep to dig, how long to cut each piece, and where the screws go. One step at a time, with a picture that shows the movement. Your phone can read it out loud while your hands are busy.
+Everything works offline and stays on your phone. There is no account, and the app is free. It does not replace a building permit or an engineer, so show your plan to your building office first.
+
+- Kind of app: Utilities
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- Sizes from printed tables: Joists, beam, posts and feet come from tables that building offices in the United States use. Tap a size to see its row.
+- Your deck in 3D: Turn it with a finger, and tap a piece to see how long it is and how many you need.
+- A list for the shop: Wood in the lengths a shop sells, metal parts, screws, concrete and tools, with room for your prices.
+- A guide for the whole work: Up to eleven parts, from the building office to the last check. Close the app, and it goes on where you stopped.
+- The whole guide as a PDF: Your sizes, plans, cuts, steps and checks, on Letter or A4 paper. Or only the shopping list.
+- Few presses: Once for each kind of work, not once for each piece.
+- Only the numbers: Built one before? All lengths stand on one page. Tap one to see how it is done.
+- Read out loud: Hear the next step while your hands are busy.
+- Eight small calculators: Deck boards, joist reach, beam reach, concrete, stairs, uprights, house board screws and square corners.
+
+### Questions people ask
+
+**Is there a free deck calculator without ads?**
+Yes. Deck is free, has no ads and nothing to buy inside the app. Your decks are never locked.
+
+**Does Deck work offline?**
+Yes. The sums, the 3D view and the PDF are made on your phone, and nothing needs the internet. It works in the garden without a signal too.
+
+**Can a beginner use Deck?**
+The guide is written for beginners. Every page is one thing to do, with a picture and the length for it. Your building office still has to look at the plan before you begin.
+
+**Do I need a permit for a deck?**
+In most places, yes, when the deck is fixed to the house. Ask your building office before you buy anything. Deck does not replace the permit or an engineer.
+
+**Where do the sizes come from?**
+From printed tables that many building offices in the United States use. Other countries have their own rules, so ask there first.
+
+**Which decks can I plan?**
+Decks with one level that are fixed to a house, 6 to 32 ft wide, 6 to 16 ft deep and up to 8 ft high. Stairs are planned up to 5 ft 2 in.
+
+**Does Deck work with millimetres?**
+Yes. The wood stays the same American wood, only the way the lengths are written changes.
+
+**What happens to my decks if I change my phone?**
+Use Save a copy in Settings. It makes one file with your decks, and you can bring it back on the new phone. We have no copy.
