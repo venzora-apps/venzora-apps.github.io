@@ -25,6 +25,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Fairbeat](https://venzora-apps.github.io/fairbeat/): Fairbeat is a golf tempo trainer that helps golfers who rush their swing keep the same rhythm every time, with three sounds: one for the start, one for the top and one for the hit.
 - [Quilt](https://venzora-apps.github.io/quilt/): Quilt is a quilting calculator that helps people make their own quilt by turning one size into the fabric to buy, the pieces to cut and a guide for the whole work.
 - [Deck](https://venzora-apps.github.io/deck/): Deck is a deck calculator that helps people build their own wooden deck by turning one size into a shopping list, a 3D picture and a guide for the whole work.
+- [Bench](https://venzora-apps.github.io/bench/): Bench is a playing time app that helps coaches of youth teams give every player the same minutes by planning all substitutions and calling each one on time.
 
 ## Privacy policies
 
@@ -47,6 +48,7 @@ Venzora is run by Saleem Ishaq, an independent developer. Company: VENZORA LABS 
 - [Fairbeat privacy policy](https://venzora-apps.github.io/fairbeat/privacy/): Fairbeat works without a connection. Your swings and your videos stay on your phone. We receive nothing, so we can't see, sell or share it.
 - [Quilt privacy policy](https://venzora-apps.github.io/quilt/privacy/): Quilt works without a connection. Your quilts are saved only on your phone. We never receive them, so we can't see, sell or share them.
 - [Deck privacy policy](https://venzora-apps.github.io/deck/privacy/): Deck works without a connection. Your decks are saved only on your phone. We never receive them, so we can't see, sell or share them.
+- [Bench privacy policy](https://venzora-apps.github.io/bench/privacy/): Bench works without a connection. The names and games are saved only on your phone. We never receive them, so we can't see, sell or share them.
 
 ## Quran Widget
 
@@ -858,3 +860,47 @@ Yes. The wood stays the same American wood, only the way the lengths are written
 
 **What happens to my decks if I change my phone?**
 Use Save a copy in Settings. It makes one file with your decks, and you can bring it back on the new phone. We have no copy.
+
+## Bench
+
+Bench is a playing time app that helps coaches of youth teams give every player the same minutes by planning all substitutions and calling each one on time.
+You say who came and press start. A big clock counts down to the next change. When it is time, the phone whistles and turns into a board: red comes off, green goes on, one press for all. If you press late, the minutes are still right. If somebody comes late, is hurt or has to leave, the plan is made new and stays fair.
+Everything works offline and stays on your phone. There is no account, and the app is free. It is made for adults who coach, and a first name or a nickname is enough for each player.
+
+- Kind of app: Sports
+- Works on: Android and iPhone
+- Price: Free
+- Account: not needed
+- Ads: none
+- Status: Coming soon
+- A fair plan: All changes are planned before the game. You see how long everybody will play.
+- A board for the change: Red comes off, green goes on, with names and numbers. One press when they have changed.
+- A whistle on time: Also when your phone is locked, with the names in the message.
+- Made for real games: Somebody came late, is hurt or leaves, extra time, another goalkeeper, a change pressed too late. And Undo.
+- Minutes for everybody: One list after the game. Send it to the parents with or without names, or save it as a PDF.
+- Stats: Who has played more and who less this season, and who starts next time.
+- Calendar: Games and practices with the place and the time, and a reminder if you want one.
+- Several sports: Soccer, indoor soccer, basketball, ice hockey, field hockey, or another sport with your own numbers.
+
+### Questions people ask
+
+**Is there a free playing time app without ads?**
+Yes. Bench is free, has no ads and nothing to buy inside the app. Your teams and games are never locked.
+
+**Does Bench work offline?**
+Yes. The plan, the whistle and the PDF are made on your phone, and nothing needs the internet. It works on a field without a signal too.
+
+**Does it whistle when my phone is locked?**
+Yes, if you allow notifications. The message has the names of who goes on and who comes off.
+
+**What if I press too late?**
+The minutes stay right. You can say that they changed earlier, and the next changes move with it.
+
+**Which sports can I use Bench for?**
+Soccer, indoor soccer, basketball, ice hockey and field hockey. You can also set up another sport with your own number of players and minutes. Baseball and softball count innings, so they are not in the app.
+
+**Who can see the names of my players?**
+Only you. The names stay on your phone, and we never receive them. A first name or a nickname is enough.
+
+**What happens to my team if I change my phone?**
+Use Save a copy in Settings. It makes one file with your teams and games, and you can bring it back on the new phone. We have no copy.
